@@ -1,297 +1,435 @@
 # Business Decisions Log
 
 **Project:** AI Automation Startup  
-**Document:** Business Decisions Log  
-**Version:** 1.0  
-**Status:** Active  
-**Purpose:** Maintain a centralized record of important business decisions.
+**Document Type:** Business Governance & Decision Register  
+**Document Version:** 1.0  
+**Document Status:** Draft for Review  
+**Created:** 2026-11-29  
+**Last Updated:** 2026-11-29  
+**Primary Objective:** Maintain a clear, traceable record of important business, strategic, operational, and technical decisions.
 
 ---
 
 ## 1. Purpose
 
-This document is the central record of important decisions made during the planning, development, operation, and growth of our AI Automation Business.
+This document serves as the central record of important decisions made during the planning, launch, and growth of our AI Automation Startup.
 
-The purpose is to preserve decision history so that we can:
+It helps us:
 
-- Understand why a particular direction was chosen.
-- Track important business decisions over time.
-- Avoid repeatedly discussing already-settled topics.
 - Maintain consistency across business planning and execution.
-- Review previous decisions when new information becomes available.
-- Understand when and why a decision was changed.
-
-**Core Principle:** Every important business decision should be documented with its date, context, and source.
-
-## 2. Decision Recording Format
-
-Use the following format for every important decision.
-
-### Decision Entry Template
-
-```markdown
-## YYYY-MM-DD — Decision Title
-
-**Decision:** What was decided?
-
-**Reason:** Why was this decision made?
-
-**Source:** Where did the decision come from?
-
-**Status:** Active / Under Review / Superseded
-
-**Notes:** Additional context, if necessary.
-```
-
-For simple decisions, a one-line entry is acceptable:
-
-```text
-2026-11-28: A central business planning document will be maintained.
-Source: Discussion with ChatGPT.
-```
-
-## 3. Business Decisions History
-
-### 2026-11-28 — Central Business Planning
-
-**Decision:** Maintain a central business planning document to define the vision, business model, target market, services, and execution strategy.
-
-**Reason:** Establish a clear foundation before starting development or client acquisition.
-
-**Source:** Discussion with ChatGPT.
-
-**Status:** Active
-
-### 2026-11-28 — Service-First Business Model
-
-**Decision:** Start as an AI Automation Service Business instead of immediately developing a large SaaS platform.
-
-**Reason:** Validate real customer problems, generate initial revenue, and understand market demand before making a major product investment.
-
-**Source:** Business strategy discussion.
-
-**Status:** Active
-
-### 2026-11-28 — Customer-First Development
-
-**Decision:** Identify and validate business problems before building automation solutions.
-
-**Reason:** Avoid developing features based on assumptions and focus on solutions that customers genuinely need.
-
-**Source:** Business planning discussion.
-
-**Status:** Active
-
-### 2026-11-28 — Customer Discovery Before Development
-
-**Decision:** Conduct customer discovery conversations with potential businesses before selecting the first automation product or feature.
-
-**Reason:** Understand actual workflows, repetitive tasks, existing tools, and operational challenges.
-
-**Source:** Market research and customer discovery planning.
-
-**Status:** Active
-
-### 2026-11-28 — Pilot-Based Validation
-
-**Decision:** Use small pilot projects to test automation solutions before expanding their scope.
-
-**Reason:** Validate technical feasibility, reliability, customer satisfaction, and measurable business value with limited risk.
-
-**Source:** Pilot project planning discussion.
-
-**Status:** Active
-
-### 2026-11-28 — Global Market Approach
-
-**Decision:** Build the business with a global market mindset from the beginning rather than limiting the long-term business to Bangladesh.
-
-**Reason:** AI automation services can be delivered remotely, creating opportunities to serve international businesses.
-
-**Implementation Note:** Bangladesh remains a potential initial market, but the first client does not have to be from Bangladesh. Initial market selection will depend on customer access, demand, delivery feasibility, and commercial opportunities.
-
-**Source:** Market positioning discussion.
-
-**Status:** Active
-
-### 2026-11-28 — Online-First Client Acquisition
-
-**Decision:** Prioritize online customer acquisition while using local networking and personal connections as additional channels.
-
-**Reason:** Remote automation services can be delivered to customers across different locations and countries.
-
-**Source:** Client acquisition strategy discussion.
-
-**Status:** Active
-
-### 2026-11-28 — Customer Data and Trust
-
-**Decision:** Treat customer data privacy, security, access control, and ownership as important parts of service delivery.
-
-**Reason:** Businesses must be able to trust how their systems, credentials, and operational data are handled.
-
-**Implementation Note:** Prefer least-privilege access, secure credential storage, approved integrations, appropriate logging, and clear data-handling agreements.
-
-**Source:** Business planning discussion.
-
-**Status:** Active
-
-### 2026-11-29 — Standardized Business Documentation
-
-**Decision:** Maintain separate Markdown documents for business planning, market research, customer acquisition, customer discovery, pilot projects, product development, business growth, and business decisions.
-
-**Reason:** Keep the business strategy organized and make future updates easier.
-
-**Source:** Documentation planning discussion.
-
-**Status:** Active
-
-### 2026-11-29 — First Client Acquisition from Zero
-
-**Decision:** Begin the client acquisition process from the beginning rather than assuming that existing clients or contacts are available.
-
-**Reason:** The immediate business priority is to identify potential customers, understand their problems, and secure the first pilot or paying client.
-
-**Source:** Client acquisition discussion.
-
-**Status:** Active
-
-### 2026-11-29 — Small-Scale Product Development
-
-**Decision:** Develop small automation features based on validated customer problems instead of building a complete platform immediately.
-
-**Reason:** Reduce development risk, validate individual features, and identify reusable components through actual customer projects.
-
-**Source:** Product development roadmap discussion.
-
-**Status:** Active
-
-### 2026-11-29 — Gradual Productization
-
-**Decision:** Move gradually from custom automation services toward reusable modules, standardized packages, and eventually a SaaS platform when repeated customer demand justifies it.
-
-**Reason:** Build a scalable product using validated requirements rather than assumptions.
-
-**Source:** Product development and business growth planning.
-
-**Status:** Active
-
----
-
-## 4. Important Decisions Pending
-
-The following decisions have not yet been finalized.
-
-They should be updated when sufficient research and customer feedback are available.
-
-| Area | Pending Decision | Current Status |
-|---|---|---|
-| Initial Target Industry | Which industry should we focus on first? | Pending |
-| Ideal Customer Profile | What business size and customer profile should we prioritize? | Pending |
-| First Automation Solution | Which problem should become our first solution? | Pending |
-| Technology Stack | Which tools and technologies should become our standard stack? | Pending |
-| Automation Platform | Should we standardize on n8n, Make, or another platform? | Pending |
-| AI Provider | Which AI provider best fits our use cases and costs? | Pending |
-| Pricing | What should our initial service pricing be? | Pending |
-| First Client Market | Which country or market offers the best first-client opportunity? | Pending |
-| Deployment Strategy | When should we offer hosted, customer-owned, or hybrid deployment? | Pending |
-| SaaS Direction | What repeated customer demand would justify a SaaS product? | Pending |
-
-Do not mark a pending decision as finalized until it has been properly evaluated.
-
-## 5. Decision Status Definitions
-
-Use these status labels consistently.
+- Understand why specific decisions were made.
+- Avoid repeatedly discussing or reversing previously settled decisions without new evidence.
+- Track pending decisions that require further research or validation.
+- Document changes in strategy as the business evolves.
+- Keep future collaborators aligned with the company's direction.
+
+This is a living document. Decisions should be updated when new evidence, customer feedback, operational experience, or business requirements justify a change.
+
+## 2. Decision-Making Principles
+
+All important decisions should follow these principles:
+
+1. **Evidence-Based:** Prefer customer feedback, market research, measurable results, and validated information over assumptions.
+2. **Customer-Focused:** Prioritize decisions that solve real customer problems and create measurable business value.
+3. **Financially Responsible:** Consider implementation costs, operating expenses, profitability, and cash flow.
+4. **Operationally Practical:** Choose approaches that can be delivered and supported with available resources.
+5. **Security and Trust:** Protect customer data, credentials, business information, and system access.
+6. **Flexible and Scalable:** Avoid unnecessary complexity while keeping reasonable opportunities for future growth.
+7. **Documented and Traceable:** Record the reasoning, implications, and status of significant decisions.
+
+## 3. Decision Status Definitions
 
 | Status | Meaning |
 |---|---|
-| Active | The decision is currently valid and being followed |
-| Pending | The decision has not yet been finalized |
-| Under Review | The decision is being reconsidered |
-| Superseded | A newer decision has replaced it |
-| Rejected | The proposal was evaluated and not accepted |
+| Confirmed | The decision has been agreed upon and is currently accepted. |
+| Provisional | A working direction has been selected but may change after validation. |
+| Under Review | The decision is being reconsidered based on new information. |
+| Pending | No final decision has been made. |
+| Superseded | A newer decision has replaced the previous one. |
+| Rejected | The option was evaluated and intentionally not selected. |
 
-## 6. Decision Change Policy
+A decision marked as Confirmed does not mean it can never change. It means the decision is currently accepted until new evidence justifies a review.
 
-Business decisions may change as the company gains experience.
+## 4. Confirmed and Provisional Business Decisions
 
-When changing an existing decision:
+The following entries represent the current working direction established during startup planning. They should be updated when actual market research or customer validation changes the direction.
 
-1. Do not silently delete the previous decision.
-2. Record the new decision with its date.
-3. Explain why the change was necessary.
-4. Reference the previous decision when possible.
-5. Mark the previous decision as Superseded.
-6. Update relevant business documents.
+### D-001: Start as an AI Automation Service Business
 
-Example:
+**Decision Date:** 2026-11-28  
+**Category:** Business Model  
+**Status:** Confirmed
 
-```markdown
-## 2027-01-15 — Updated Technology Strategy
+**Decision:**
 
-**Decision:** Adopt a different workflow automation platform for new projects.
+Start by providing AI automation services to businesses rather than immediately building a large SaaS platform.
 
-**Reason:** The previous platform did not meet our integration and operational requirements.
+**Reasoning:**
 
-**Previous Decision:** 2026-11-28 — Initial Technology Strategy.
+- Services allow us to work directly with real customer problems.
+- We can validate demand before investing heavily in product development.
+- Initial projects can generate revenue and practical experience.
+- Customer workflows can reveal opportunities for reusable solutions.
 
-**Source:** Technical evaluation and client project experience.
+**Implications:**
 
-**Status:** Active
-```
+Our initial focus will be customer discovery, lead generation, workflow analysis, solution demonstrations, and pilot delivery.
 
-## 7. What Should Be Recorded?
+**Related Documents:**
+- [Business Planning & Strategic Foundation](../01-business-planning.md)
+- [Client Acquisition & Lead Generation Playbook](../03-client-acquisition-playbook.md)
+- [Pilot Project Plan](../05-pilot-project-plan.md)
 
-Record decisions that materially affect:
+### D-002: Follow a Service-First, Product-Later Growth Model
 
-- Business direction and positioning.
-- Target markets and customer segments.
-- Business model and revenue strategy.
-- Service offerings and pricing.
-- Technology and architecture.
-- Product development priorities.
-- Data security and deployment strategy.
-- Client acquisition and partnerships.
-- Hiring and operational processes.
-- Major financial commitments.
+**Decision Date:** 2026-11-28  
+**Category:** Business Strategy  
+**Status:** Confirmed
 
-Routine daily tasks do not need to be recorded unless they lead to an important strategic decision.
+**Decision:**
 
-## 8. Decision Review Process
+Follow this progression:
 
-Review this document periodically.
+1. AI Automation Services
+2. Problem and Market Validation
+3. Reusable Automation Solutions
+4. Productized Services
+5. SaaS Platform Development
 
-Recommended review schedule:
+**Reasoning:**
 
-- Weekly: Review decisions made during the week.
-- Monthly: Check whether active decisions are still appropriate.
-- Quarterly: Review major business assumptions and strategic direction.
-- When necessary: Update decisions immediately if important new information changes the situation.
+Building a product before understanding repeated customer needs creates unnecessary development and business risk.
 
-## 9. Decision Sources
+We will use real service delivery experience to identify problems worth standardizing and eventually productizing.
 
-Possible sources include:
+**Implications:**
 
-- Business planning discussions.
-- Customer discovery interviews.
-- Client meetings.
-- Pilot project results.
-- Market research.
-- Technical evaluations.
-- Financial analysis.
-- Team discussions.
-- Industry research.
+SaaS development will depend on validated demand, repeatable workflows, customer willingness to pay, and a sustainable business case.
 
-Always identify the actual source. Do not attribute a decision to a meeting or customer unless it happened.
+**Related Documents:**
+- [Business Growth Strategy](../07-business-growth-strategy.md)
+- [Product Development Roadmap](../06-product-development-roadmap.md)
 
-## 10. Final Principle
+### D-003: Validate Customer Problems Before Building Solutions
 
-**This document is the single source of truth for important business decisions.**
+**Decision Date:** 2026-11-28  
+**Category:** Product and Customer Strategy  
+**Status:** Confirmed
 
-Every major decision should be documented clearly, reviewed when necessary, and updated transparently.
+**Decision:**
 
-As the business grows, this log will help us preserve the reasoning behind our strategy and maintain consistency across future projects.
+Do not build automation solutions based only on assumptions. First understand the customer's existing workflow, challenges, business impact, and willingness to pay.
+
+**Reasoning:**
+
+A technically successful automation is not necessarily a valuable business solution.
+
+**Implications:**
+
+- Conduct customer discovery interviews.
+- Document existing workflows.
+- Identify measurable problems.
+- Evaluate feasibility and business impact.
+- Recommend a solution only when there is sufficient evidence.
+
+**Related Documents:**
+- [Market Research & Opportunity Analysis](../02-market-research.md)
+- [Customer Discovery Playbook](../04-customer-discovery.md)
+
+### D-004: Use Pilot Projects for Practical Validation
+
+**Decision Date:** 2026-11-28  
+**Category:** Delivery Strategy  
+**Status:** Confirmed
+
+**Decision:**
+
+Use small, clearly scoped pilot projects to validate proposed automation solutions before expanding implementation.
+
+**Reasoning:**
+
+Pilots reduce delivery risk and help establish whether a solution works in the customer's actual business environment.
+
+**Implications:**
+
+Every pilot should have:
+
+- A clearly defined scope.
+- Agreed deliverables and responsibilities.
+- Baseline measurements where possible.
+- Testing and acceptance criteria.
+- Data protection and access requirements.
+- A documented outcome and next-step recommendation.
+
+**Related Document:**
+- [Pilot Project Plan](../05-pilot-project-plan.md)
+
+### D-005: Build for Global Customers from Day One
+
+**Decision Date:** 2026-11-28  
+**Category:** Market Strategy  
+**Status:** Confirmed
+
+**Decision:**
+
+Position the business for international customers from the beginning. The first customer may be located in Bangladesh or another country.
+
+**Reasoning:**
+
+Restricting the business to a single geographic market too early could limit customer opportunities.
+
+**Implications:**
+
+- Use professional English for official business documentation and international communication.
+- Evaluate customers based on access, demand, commercial feasibility, delivery capability, and support requirements.
+- Consider payment methods, time zones, integrations, and applicable compliance requirements.
+- Select initial geographic focus based on research rather than assumption.
+
+**Related Documents:**
+- [Business Planning & Strategic Foundation](../01-business-planning.md)
+- [Market Research & Opportunity Analysis](../02-market-research.md)
+
+### D-006: Use Online-First Customer Acquisition
+
+**Decision Date:** 2026-11-28  
+**Category:** Marketing and Sales  
+**Status:** Provisional
+
+**Decision:**
+
+Prioritize online customer acquisition while keeping referrals, partnerships, and local business networking as supporting channels.
+
+**Reasoning:**
+
+Online channels provide access to businesses across different markets without requiring an established physical presence.
+
+**Implications:**
+
+Initial acquisition activities may include:
+
+- LinkedIn prospecting.
+- Targeted email outreach.
+- Relevant business communities.
+- Facebook and other business networks.
+- Referrals and strategic partnerships.
+- Educational content and practical demonstrations.
+
+Channel performance should be measured and adjusted based on qualified conversations and customer conversion.
+
+**Related Document:**
+- [Client Acquisition & Lead Generation Playbook](../03-client-acquisition-playbook.md)
+
+### D-007: Prioritize Data Security and Customer Trust
+
+**Decision Date:** 2026-11-28  
+**Category:** Security and Operations  
+**Status:** Confirmed
+
+**Decision:**
+
+Treat customer data, credentials, business information, and system access as critical responsibilities in every engagement.
+
+**Reasoning:**
+
+Automation systems may interact with sensitive business workflows and third-party services. Poor data handling can create operational, legal, and reputational risks.
+
+**Implications:**
+
+- Request only the access and data required for delivery.
+- Avoid collecting unnecessary customer information.
+- Never request passwords or credentials through insecure communication channels.
+- Use appropriate access controls and secure credential storage.
+- Define data ownership, retention, and deletion expectations.
+- Review risks before enabling automated actions.
+- Keep appropriate human approval for sensitive or irreversible actions.
+
+**Related Documents:**
+- [Pilot Project Plan](../05-pilot-project-plan.md)
+- [Client Handling Playbook](../08-client-handling-playbook.md)
+
+### D-008: Acquire the First Customer Through a Structured Process
+
+**Decision Date:** 2026-11-29  
+**Category:** Customer Acquisition  
+**Status:** Confirmed
+
+**Decision:**
+
+Build the initial customer base through structured research, targeted outreach, discovery conversations, demonstrations, and pilot opportunities.
+
+**Reasoning:**
+
+The business is starting without an established client base. A repeatable acquisition process is more useful than relying entirely on random outreach.
+
+**Initial Planning Targets:**
+
+| Activity | Initial Target |
+|---|---:|
+| Research potential businesses | 30–50 |
+| Contact relevant prospects | 20–30 |
+| Initial conversations | 8–10 |
+| Detailed discovery interviews | 5–8 |
+| Solution demonstrations | 2–3 |
+| Pilot opportunities | 1–2 |
+
+These are planning targets, not guaranteed outcomes. Actual performance should guide future targets.
+
+**Implications:**
+
+Maintain a lead database, record outreach activity, track follow-ups, qualify prospects, and review conversion results.
+
+**Related Documents:**
+- [Client Acquisition & Lead Generation Playbook](../03-client-acquisition-playbook.md)
+- [Customer Discovery Playbook](../04-customer-discovery.md)
+
+### D-009: Standardize Client Communication and Project Handling
+
+**Decision Date:** 2026-11-29  
+**Category:** Client Operations  
+**Status:** Confirmed
+
+**Decision:**
+
+Use a structured client handling process covering qualification, discovery, proposals, agreements, onboarding, execution, delivery, and support.
+
+**Reasoning:**
+
+Clear communication and documented expectations reduce misunderstandings, uncontrolled scope changes, and delivery disputes.
+
+**Implications:**
+
+- Record important client requirements and agreements.
+- Define project scope and deliverables before implementation.
+- Document changes to agreed scope.
+- Communicate progress and risks proactively.
+- Establish acceptance and handover criteria.
+- Define support responsibilities and boundaries.
+
+**Related Document:**
+- [Client Handling Playbook](../08-client-handling-playbook.md)
+
+### D-010: Maintain a Lean and Validation-Driven Technology Approach
+
+**Decision Date:** 2026-11-29  
+**Category:** Technology Strategy  
+**Status:** Provisional
+
+**Decision:**
+
+Prefer reliable, cost-effective tools and integrations for early customer projects. Introduce custom software when the workflow, scale, security, or integration requirements justify it.
+
+**Reasoning:**
+
+Prematurely building a complex technical platform can increase cost and slow down customer validation.
+
+**Implications:**
+
+- Evaluate automation platforms such as n8n, Make, and Zapier where appropriate.
+- Use APIs and existing business systems when practical.
+- Introduce custom Node.js services when needed.
+- Select frontend, backend, database, hosting, and AI providers based on actual requirements.
+- Avoid locking the business into a technology before its value is established.
+
+**Related Document:**
+- [Product Development Roadmap](../06-product-development-roadmap.md)
+
+## 5. Pending Decisions
+
+The following items require research, customer feedback, technical evaluation, or commercial validation before a final decision can be made.
+
+| Decision ID | Topic | Required Evaluation | Status |
+|---|---|---|---|
+| P-001 | Initial target industry | Research demand, workflow problems, accessibility, and willingness to pay | Pending |
+| P-002 | Ideal Customer Profile | Identify business size, roles, operational needs, and buying authority | Pending |
+| P-003 | First automation service | Select a solution based on validated customer problems | Pending |
+| P-004 | Initial geographic focus | Compare market access, demand, payment feasibility, and delivery requirements | Pending |
+| P-005 | Pricing model | Evaluate project-based, recurring, retainer, and value-based pricing | Pending |
+| P-006 | Standard technology stack | Validate tools through real project requirements | Pending |
+| P-007 | AI provider strategy | Evaluate reliability, cost, privacy, and model suitability | Pending |
+| P-008 | Deployment model | Compare customer-owned, hosted, and hybrid deployments | Pending |
+| P-009 | Support and maintenance packages | Define sustainable support scope and pricing | Pending |
+| P-010 | SaaS product opportunity | Validate repeated problems and product demand before investment | Pending |
+
+Pending decisions should not be treated as established business facts or commitments.
+
+## 6. Decision Review Process
+
+Every significant new business or technical decision should follow this process:
+
+1. **Identify:** Clearly describe the question or problem requiring a decision.
+2. **Research:** Collect relevant customer feedback, market evidence, technical information, and financial considerations.
+3. **Evaluate:** Compare available options, benefits, limitations, costs, and risks.
+4. **Decide:** Select an option and document the reasoning.
+5. **Record:** Add the decision to this document with a unique ID and status.
+6. **Communicate:** Update related documents and inform relevant collaborators.
+7. **Review:** Revisit the decision when meaningful new evidence or business requirements emerge.
+
+Minor implementation details do not need separate decision entries unless they have a meaningful impact on cost, architecture, security, customer commitments, or business direction.
+
+## 7. Decision Entry Template
+
+Use the following template for future decisions:
+
+### D-XXX: Decision Title
+
+**Decision Date:** YYYY-MM-DD  
+**Category:** Business / Market / Customer / Finance / Operations / Technology / Security  
+**Status:** Confirmed / Provisional / Under Review / Pending / Superseded / Rejected
+
+**Context:**
+
+Describe the situation or problem that requires a decision.
+
+**Decision:**
+
+Clearly state what has been decided.
+
+**Options Considered:**
+
+List the relevant alternatives and explain why they were accepted or rejected.
+
+**Reasoning:**
+
+Document the evidence, assumptions, constraints, and reasoning behind the decision.
+
+**Implications:**
+
+Explain how the decision affects business operations, customers, technology, budget, or future plans.
+
+**Review Conditions:**
+
+Describe what new evidence or circumstances would justify reviewing this decision.
+
+**Related Documents:**
+
+Link to relevant documents.
+
+## 8. Change History
+
+| Date | Change | Description |
+|---|---|---|
+| 2026-11-29 | Initial Draft | Created the central business decisions register and documented the current strategic direction. |
+
+Future updates should briefly describe new decisions, status changes, superseded decisions, and significant revisions.
+
+## 9. Related Documents
+
+- [README](../../README.md)
+- [Business Planning & Strategic Foundation](../01-business-planning.md)
+- [Market Research & Opportunity Analysis](../02-market-research.md)
+- [Client Acquisition & Lead Generation Playbook](../03-client-acquisition-playbook.md)
+- [Customer Discovery Playbook](../04-customer-discovery.md)
+- [Pilot Project Plan](../05-pilot-project-plan.md)
+- [Product Development Roadmap](../06-product-development-roadmap.md)
+- [Business Growth Strategy](../07-business-growth-strategy.md)
+- [Client Handling Playbook](../08-client-handling-playbook.md)
 
 ---
 
-**Document Maintenance:** Update this file whenever an important business decision is made or an existing decision changes.
+## Final Principle
+
+We will make decisions based on evidence, customer value, financial responsibility, and practical execution.
+
+This register should reflect what the business has actually decided—not what we merely intend, assume, or hope to achieve.
+
+As the startup grows, this document will help preserve strategic clarity while allowing the business to adapt to real market conditions.
