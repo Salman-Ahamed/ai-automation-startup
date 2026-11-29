@@ -1133,6 +1133,8 @@ Use this checklist to verify that important client management activities are com
 
 ## 23. Related Documents
 
+**Operational Template:** [Client Meeting Notes](templates/client-meeting-notes.md)
+
 The following documents support our client management and service delivery process.
 
 | Document | Purpose |
