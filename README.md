@@ -174,7 +174,19 @@ All major business strategies, processes, and decisions are maintained in the `d
 
 Important business decisions are recorded separately to maintain a history of strategic choices.
 
-- [Business Decisions Log](decisions/business-decisions.md)
+- [Business Decisions Log](docs/decisions/business-decisions.md)
+
+### Operational Templates
+
+Reusable working templates are maintained separately from the strategy documents:
+
+- [Customer Discovery Template](docs/templates/customer-discovery-template.md)
+- [Client Meeting Notes](docs/templates/client-meeting-notes.md)
+- [Pilot Project Template](docs/templates/pilot-project-template.md)
+
+### Operations
+
+- [Operations Documentation Index](docs/operations/README.md)
 
 ## 9. Current Business Stage
 
