@@ -50,7 +50,7 @@
 **Questions and Clarifications:**  
 [Open questions and answers.]
 
-**Topic 2: [Topic]
+**Topic 2: [Topic]**
 
 **Summary:**  
 [Notes.]
