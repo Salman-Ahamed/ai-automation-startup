@@ -216,6 +216,8 @@ Initial acquisition activities may include:
 
 Channel performance should be measured and adjusted based on qualified conversations and customer conversion.
 
+This remains a provisional operating approach. Review it after the initial outreach cycle using qualified conversations, response quality, conversion, effort, and cost. Adjust the channel mix based on the results.
+
 **Related Document:**
 - [Client Acquisition & Lead Generation Playbook](../03-client-acquisition-playbook.md)
 
@@ -349,6 +351,9 @@ The following items require research, customer feedback, technical evaluation, o
 | P-008 | Deployment model | Compare customer-owned, hosted, and hybrid deployments | Pending |
 | P-009 | Support and maintenance packages | Define sustainable support scope and pricing | Pending |
 | P-010 | SaaS product opportunity | Validate repeated problems and product demand before investment | Pending |
+| P-011 | Business name and brand identity | Evaluate naming, positioning, domain availability, and relevant legal considerations | Pending |
+| P-012 | Initial operating budget | Estimate setup costs, recurring expenses, delivery costs, and available working capital | Pending |
+| P-013 | Legal and business registration | Identify applicable business structure, registration, tax, contract, and compliance requirements | Pending |
 
 Pending decisions should not be treated as established business facts or commitments.
 
