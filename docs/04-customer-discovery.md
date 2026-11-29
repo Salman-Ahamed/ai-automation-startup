@@ -1,351 +1,913 @@
-# 04 — Customer Discovery
+# Customer Discovery Playbook
 
 **Project:** AI Automation Startup  
-**Document:** Customer Discovery Playbook  
-**Version:** 1.0  
-**Status:** Initial Strategy  
-**Purpose:** Understand real business problems before building automation solutions.
+**Document ID:** 04  
+**Document Version:** 1.1  
+**Document Status:** Draft for Review  
+**Created:** 2026-11-29  
+**Last Updated:** 2026-11-29  
+**Primary Objective:** Understand and Validate Real Business Problems
 
 ---
 
 ## 1. Purpose
 
-Customer Discovery is the process of understanding how businesses operate, what challenges they face, which tools they currently use, and where automation could create meaningful value.
+The purpose of this document is to establish a structured customer discovery process for understanding how businesses operate, identifying their operational challenges, and evaluating opportunities for automation.
 
-Our goal is not to convince businesses to purchase AI automation. Our goal is to discover genuine problems that are worth solving.
+Customer discovery is a critical step in our business strategy. Before building or recommending an automation solution, we must understand the customer's current workflow, the problems they experience, the tools they use, and the outcomes they expect.
 
-Before developing any solution, we must understand:
+Our objective is not to convince every business to purchase AI automation.
 
-- How the business currently operates.
-- How customers interact with the business.
-- Which tasks are repetitive or time-consuming.
-- Which tools and systems are currently being used.
-- Where mistakes, delays, or operational bottlenecks occur.
-- Whether automation could realistically improve the process.
+Instead, we want to discover genuine business problems, understand their impact, and determine whether a practical automation solution can create measurable value.
 
-**Core Principle:** Discover the problem first. Build the solution second.
+This playbook defines how we will:
+
+1. Prepare for customer discovery conversations.
+2. Identify relevant people to interview.
+3. Conduct structured but natural interviews.
+4. Understand existing business workflows.
+5. Identify repetitive tasks and operational bottlenecks.
+6. Document customer-reported problems.
+7. Evaluate problem importance and automation feasibility.
+8. Understand current alternatives and willingness to pay.
+9. Decide which problems deserve further validation.
+10. Prepare inputs for demonstrations and pilot projects.
+
+**Core Principle: Understand how customers work today before deciding what we should build tomorrow.**
 
 ## 2. Customer Discovery Objectives
 
-The primary objectives are:
+Each discovery conversation should help us understand one or more of the following areas.
 
-1. Understand the business model and daily operations.
-2. Identify repetitive manual tasks.
-3. Understand the existing customer communication process.
-4. Discover operational inefficiencies and bottlenecks.
-5. Understand the tools and software currently in use.
-6. Identify potential AI and workflow automation opportunities.
-7. Evaluate whether the problem is important enough for the business to invest in solving it.
+### 2.1 Business Understanding
 
-## 3. Target Businesses
+- What does the business do?
+- Who are its customers?
+- How does it generate revenue?
+- Which activities are important to its daily operations?
+- How is work distributed across the team?
 
-Initially, we will conduct discovery conversations with businesses from different industries.
+### 2.2 Workflow Understanding
 
-Potential segments include:
+- How are customer inquiries received?
+- How are orders, requests, or leads processed?
+- Which applications and tools are used?
+- How is business information recorded?
+- Which activities require manual coordination?
 
-- E-commerce and Facebook-based businesses.
-- Restaurants and food delivery businesses.
-- Clothing and fashion businesses.
-- Wholesale and distribution businesses.
-- Digital marketing and service agencies.
-- Retail and local businesses.
-- Manufacturing and agricultural businesses.
+### 2.3 Problem Identification
 
-We should not assume that every industry has the same problems.
+- Which tasks consume the most time?
+- Which processes are repeated frequently?
+- Where do delays or mistakes occur?
+- Which activities create unnecessary employee workload?
+- Which problems become more difficult as the business grows?
 
-Our objective is to discover which industry has the most frequent, valuable, and repeatable automation opportunities.
+### 2.4 Existing Solution Evaluation
 
-## 4. Customer Discovery Questions
+- How does the business currently handle each problem?
+- Does it use spreadsheets, software, or manual processes?
+- Has it previously attempted automation?
+- Why are existing solutions insufficient, if they are?
+- What limitations does the current process have?
 
-Questions should feel like a natural conversation, not a formal interview or questionnaire.
+### 2.5 Opportunity Validation
 
-### 4.1 Business Background
+- Is the problem important to the business?
+- How frequently does it occur?
+- What is its operational impact?
+- Can the process be improved through automation?
+- Is the business interested in evaluating a solution?
+- Is there evidence of willingness to pay?
 
-Understand the basic business structure.
+## 3. Discovery Scope and Participants
 
-1. How long has your business been operating?
-2. What products or services do you offer?
-3. Who are your primary customers?
-4. How many people are involved in daily operations?
-5. Which activities take most of your team's time?
+Customer discovery should focus on businesses and people who understand the workflow being investigated.
 
-### 4.2 Customer Communication
+### 3.1 Potential Participants
 
-Understand how the business communicates with customers.
+Depending on the business structure, we may interview:
 
-1. Where do most of your customer inquiries come from?
-2. Do customers contact you through Facebook, WhatsApp, phone calls, your website, or other channels?
-3. Who usually responds to customer messages?
-4. Approximately how many inquiries do you receive daily?
-5. Do you face difficulties responding to customers on time?
-6. Are the same questions asked repeatedly?
+- Business Owners.
+- Founders.
+- Operations Managers.
+- E-commerce Managers.
+- Sales Managers.
+- Customer Support Managers.
+- Department Heads.
+- Employees directly performing the relevant tasks.
 
-### 4.3 Order and Operational Workflow
+Whenever possible, we should understand both the management perspective and the experience of employees who perform the actual work.
 
-Understand the actual process from receiving an order to completing it.
+A business owner may describe the expected process, while an employee may reveal how the process works in practice.
 
-1. How do you receive and record customer orders?
-2. What happens after an order is received?
-3. How do you verify customer and order information?
-4. How do you manage inventory or product availability?
-5. How do you track order status and delivery?
-6. Which steps require manual work?
-7. Where do delays or mistakes usually happen?
+### 3.2 Geographic Scope
 
-### 4.4 Repetitive Tasks and Challenges
+Our customer discovery process will support both local and international businesses.
 
-Identify the most significant operational problems.
+We will not assume that a particular country must produce our first customer.
 
-1. Which daily task takes more time than it should?
-2. Which tasks do you or your employees repeat every day?
-3. Which activities are difficult to manage when business volume increases?
-4. Do you sometimes forget customer follow-ups or pending tasks?
-5. Where do you experience the most errors or delays?
-6. If you could eliminate one repetitive task, which one would you choose?
+Interviews may be conducted remotely or in person, depending on customer availability and practical requirements.
 
-### 4.5 Existing Tools and Systems
+For international interviews, we should consider:
 
-Understand the business's current technology.
+- Language preferences.
+- Time-zone differences.
+- Communication channels.
+- Business terminology.
+- Regional operating practices.
+- Data protection expectations.
 
-1. What software or tools do you currently use?
-2. Do you use spreadsheets, Google Sheets, CRM systems, or management software?
-3. Do different tools need to be updated manually?
-4. Are there any systems that do not communicate with each other?
-5. Have you previously tried any automation tools?
+### 3.3 Recommended Conversation Duration
 
-### 4.6 Automation Expectations
+| Conversation Type | Recommended Duration | Purpose |
+|---|---:|---|
+| Initial Conversation | 10–15 minutes | Understand the business and identify possible problems |
+| Detailed Discovery Interview | 20–30 minutes | Understand workflows and evaluate a specific problem |
+| Follow-up Discussion | As required | Clarify missing information or review a potential solution |
 
-Understand their attitude toward automation.
+These durations are guidelines. The conversation should remain focused and respectful of the participant's time.
 
-1. Have you considered automating any part of your business?
-2. Which task would you most like to automate?
-3. What would an ideal automated process look like?
-4. Would you prefer a fully automated process or one that requires human approval?
-5. What concerns would you have about using AI or automation?
-6. What kind of improvement would make an automation solution valuable to your business?
+## 4. Preparation Before an Interview
 
-**Important:** Do not ask every question in every conversation. Choose relevant questions based on the business and let the conversation flow naturally.
+Preparation improves the quality of discovery conversations and prevents unnecessary questions.
 
-## 5. Discovery Conversation Process
+### 4.1 Research the Business
 
-Each initial discovery conversation should take approximately 10–15 minutes.
+Before contacting the participant:
 
-For deeper discussions, a separate 20–30 minute meeting can be arranged.
+- Review the business website or public profile.
+- Understand its products or services.
+- Identify its industry and business model.
+- Review publicly available customer channels.
+- Understand the basic customer journey.
+- Identify possible workflows worth discussing.
 
-### Step 1 — Introduction
+Do not assume that a visible business activity represents an actual operational problem.
 
-Briefly introduce yourself and explain why you are reaching out.
+Research should help us ask better questions, not make unsupported conclusions.
 
-Explain that you are researching how businesses manage their daily operations and identifying repetitive tasks that could potentially be simplified through automation.
+### 4.2 Define the Interview Objective
 
-Do not immediately pitch a product or service.
+Before each interview, write down:
+
+- Which business process do we want to understand?
+- Why is this process relevant to our research?
+- Which questions are most important?
+- What information is still unknown?
+- What evidence would help validate the problem?
+
+Avoid conducting an interview without a clear learning objective.
+
+### 4.3 Prepare a Note-Taking Structure
+
+Prepare a discovery record with sections for:
+
+- Business background.
+- Participant role.
+- Current workflow.
+- Existing tools.
+- Repetitive activities.
+- Reported problems.
+- Supporting examples.
+- Business impact.
+- Existing alternatives.
+- Desired improvements.
+- Potential automation opportunities.
+- Follow-up actions.
+
+Do not collect unnecessary personal or confidential business information.
+
+## 5. Customer Discovery Conversation Process
+
+Every interview should follow a flexible structure.
+
+The objective is to maintain a natural conversation rather than interrogate the participant with a fixed questionnaire.
+
+### Step 1 — Introduction and Context
+
+Begin by introducing yourself and explaining the purpose of the conversation.
+
+**Suggested Introduction:**
+
+"Thank you for taking the time to speak with us.
+
+We are researching how businesses manage their daily operations, customer communication, and repetitive tasks.
+
+Our goal is to understand the challenges businesses experience and explore where practical automation could make their work easier.
+
+This is an exploratory conversation, not a sales presentation. We would like to learn from your experience."
 
 ### Step 2 — Understand the Business
 
-Ask about the business, its customers, and its daily operations.
+Start with general questions about the business.
 
-Focus on understanding how work actually happens rather than how the process is supposed to happen.
+Understand its operating model, customers, products, services, and team structure.
 
-### Step 3 — Explore Challenges
+### Step 3 — Explore Daily Workflows
 
-Ask about time-consuming tasks, repetitive work, operational delays, and common mistakes.
+Ask the participant to explain how important business activities are performed.
 
-Encourage the business owner to explain specific examples.
+Focus on actual steps, tools, people involved, and information movement.
 
-### Step 4 — Understand Existing Solutions
+### Step 4 — Identify Operational Problems
 
-Find out how they currently manage those problems.
+Explore repetitive tasks, delays, mistakes, and activities that require unnecessary manual effort.
 
-Determine whether they use manual processes, spreadsheets, software, or a combination of tools.
+Ask for specific examples rather than accepting general statements.
 
-### Step 5 — Explore Automation Opportunities
+### Step 5 — Understand Current Alternatives
 
-Ask which task they would most like to simplify.
+Find out how the business currently handles each problem and whether existing solutions are sufficient.
 
-Do not promise that AI can solve everything. First evaluate whether automation is technically and commercially practical.
+### Step 6 — Explore Desired Improvements
 
-### Step 6 — Close the Conversation
+Understand what the participant would like to improve and what a successful outcome would look like.
 
-Thank them for their time.
+Do not immediately suggest AI or automation before understanding the problem.
 
-If an interesting problem is identified, ask whether they would be open to discussing a possible solution in a separate conversation.
+### Step 7 — Evaluate Commercial Interest
 
-Never pressure them to purchase anything.
+When the problem is sufficiently understood, explore whether solving it is a business priority and whether the customer would consider investing in a suitable solution.
 
-## 6. Information Collection Template
+Avoid pressuring the participant for a budget commitment during an early research conversation.
 
-Record the following information after each conversation.
+### Step 8 — Close the Conversation
 
-| Field | Information to Record |
+Summarize what you learned and confirm whether your understanding is accurate.
+
+Thank the participant and ask whether they would be open to a follow-up discussion when a relevant opportunity is identified.
+
+## 6. Customer Discovery Question Framework
+
+The following questions provide a structured interview guide.
+
+They are not a mandatory checklist. Select questions based on the participant's role, business type, and the workflow being investigated.
+
+### 6.1 Business Background
+
+**Objective:** Understand the business and its operating environment.
+
+Suggested questions:
+
+1. Could you briefly explain what your business does?
+2. How long has the business been operating?
+3. What are your main products or services?
+4. Who are your primary customers?
+5. How large is your operational team?
+6. Which activities take most of your team's time?
+7. Has the business changed significantly as it has grown?
+
+**Follow-up Questions:**
+
+- Has your workload increased recently?
+- Which responsibilities are handled directly by you?
+- Which activities depend on specific employees?
+
+### 6.2 Customer Communication
+
+**Objective:** Understand how the business interacts with customers.
+
+Suggested questions:
+
+1. Which channels do customers use to contact your business?
+2. Who is responsible for responding to customer inquiries?
+3. Approximately how many inquiries do you receive during a normal day?
+4. What types of questions do customers ask repeatedly?
+5. How do you manage unanswered or pending messages?
+6. Do you experience delays in responding to customers?
+7. How do you transfer complex questions to the appropriate employee?
+
+**Follow-up Questions:**
+
+- What happens during busy periods?
+- How do you ensure that customer messages are not missed?
+- Are responses prepared manually or through existing templates?
+- Which customer communication tasks are most difficult to manage?
+
+### 6.3 Order and Operational Workflows
+
+**Objective:** Understand how important business processes work from beginning to end.
+
+Suggested questions:
+
+1. How do customers place orders or service requests?
+2. What happens after an order is received?
+3. Who verifies the customer and order information?
+4. Where is order information recorded?
+5. How do you check product availability or service capacity?
+6. How do you update order or delivery status?
+7. Which steps require information to be transferred between different tools?
+8. What happens when information is missing or incorrect?
+
+**Follow-up Questions:**
+
+- Could you walk me through a recent example?
+- Which step requires the most manual effort?
+- Where do delays usually occur?
+- Which employees are involved in the process?
+
+### 6.4 Repetitive Tasks and Operational Challenges
+
+**Objective:** Identify tasks that create recurring operational effort.
+
+Suggested questions:
+
+1. Which daily tasks take more time than they should?
+2. Which activities do employees repeat most frequently?
+3. Which tasks require copying information between applications?
+4. Where do mistakes or delays happen most often?
+5. Are there activities that depend heavily on manual follow-ups?
+6. Which processes become difficult when business volume increases?
+7. If you could improve one operational process today, which one would you choose?
+
+**Follow-up Questions:**
+
+- How frequently does this happen?
+- Approximately how much time does it consume?
+- Who is responsible for handling it?
+- What happens if the task is delayed or missed?
+- How do you currently prevent mistakes?
+
+### 6.5 Existing Tools and Systems
+
+**Objective:** Understand the business's current technology environment.
+
+Suggested questions:
+
+1. Which software and applications do you currently use?
+2. Do you manage records through spreadsheets or databases?
+3. Do you use any CRM or business management software?
+4. Are different applications connected to each other?
+5. Do employees update information manually across multiple systems?
+6. Have you previously tried any automation tools?
+7. What limitations do you experience with your current systems?
+
+**Follow-up Questions:**
+
+- Which tools are most important to your operations?
+- Are there any systems that you find difficult to use?
+- Do you need to maintain duplicate records?
+- Are integrations available for the tools you use?
+
+### 6.6 Desired Improvements
+
+**Objective:** Understand what the customer considers a valuable improvement.
+
+Suggested questions:
+
+1. Which task would you most like to simplify?
+2. What would an improved process look like?
+3. What would you like your employees to spend less time doing?
+4. What outcome would make a solution valuable to your business?
+5. Would you prefer full automation or employee approval before important actions?
+6. What concerns would you have about introducing automation?
+
+**Follow-up Questions:**
+
+- How would you measure whether the process improved?
+- What would make your team comfortable using the solution?
+- Which limitations would be unacceptable?
+
+### 6.7 Commercial Interest and Willingness to Pay
+
+**Objective:** Understand whether solving the problem is a meaningful business priority.
+
+These questions should be introduced naturally after the problem and its impact are understood.
+
+Suggested questions:
+
+1. Have you previously invested in solving this problem?
+2. Do you currently spend money on software or services related to this process?
+3. Is improving this workflow a priority for your business?
+4. Would you consider evaluating a solution if it demonstrated clear business value?
+5. Would you be open to a limited pilot before making a larger commitment?
+
+**Follow-up Questions:**
+
+- What would you need to see before considering a solution?
+- Who would be involved in approving the investment?
+- Are there any budget or procurement requirements?
+- What would make the investment worthwhile?
+
+We should not interpret polite interest as purchasing commitment.
+
+Actual commercial validation requires stronger evidence, such as pilot participation, budget confirmation, proposal acceptance, or payment.
+
+## 7. Workflow Mapping
+
+One of the most important outputs of customer discovery is understanding the current workflow.
+
+A workflow should be documented as a sequence of activities, decisions, tools, and outputs.
+
+### 7.1 Current-State Workflow
+
+For the selected process, record:
+
+| Component | Information to Capture |
 |---|---|
-| Business Name | Business or organization name |
-| Industry | Business category |
-| Country | Business location |
-| Contact Role | Owner, manager, operations team, etc. |
-| Business Size | Small, medium, or large |
-| Customer Channels | Facebook, WhatsApp, website, phone, etc. |
-| Current Tools | Software and tools currently used |
-| Main Activities | Important daily business activities |
-| Repetitive Tasks | Tasks performed repeatedly |
-| Main Challenges | Problems mentioned by the business |
-| Current Workaround | How they currently handle those problems |
-| Desired Improvement | What they would like to improve |
-| Automation Opportunity | Potential automation use case |
-| Interest Level | Low, medium, or high |
-| Follow-up Required | Yes or no |
-| Notes | Additional observations |
+| Trigger | What starts the process? |
+| Input | What information is received? |
+| Responsible Person | Who performs the task? |
+| Activity | What action is performed? |
+| Tool or System | Which application is used? |
+| Decision | What conditions must be checked? |
+| Output | What is produced? |
+| Next Step | Where does the information go? |
+| Exception | What happens when something fails? |
 
-Do not collect unnecessary personal information.
+### 7.2 Example: Manual Order Processing
 
-## 7. Problem Categorization
+The following is an illustrative example, not a confirmed customer workflow.
 
-After collecting information, organize the identified problems into categories.
+1. Customer sends an order inquiry.
+2. Employee reads the message.
+3. Employee collects product and customer details.
+4. Employee checks product availability.
+5. Employee records the order.
+6. Employee confirms the order with the customer.
+7. Employee updates the order status.
+
+During discovery, we must verify which steps actually exist and whether the sequence differs across businesses.
+
+### 7.3 Identify Workflow Bottlenecks
+
+After mapping the process, identify:
+
+- Repeated data entry.
+- Unnecessary information transfer.
+- Delayed employee responses.
+- Duplicate work.
+- Manual verification.
+- Missing information.
+- Unclear responsibilities.
+- Frequent exceptions.
+- Processes dependent on one employee.
+
+Not every manual step should be automated. Some steps require human judgment, authorization, or customer interaction.
+
+## 8. Problem Documentation and Evidence
+
+Every meaningful problem identified during an interview should be documented separately.
+
+### 8.1 Problem Statement Format
+
+Use this structure:
+
+**Problem:** What is happening?
+
+**Affected Process:** Which workflow is involved?
+
+**Affected People:** Who experiences the problem?
+
+**Frequency:** How often does it occur?
+
+**Impact:** What operational or business consequence does it create?
+
+**Current Alternative:** How is it currently handled?
+
+**Evidence:** What examples, observations, or information support the problem?
+
+**Desired Outcome:** What improvement does the customer want?
+
+**Potential Opportunity:** Could workflow automation, software integration, or AI help?
+
+### 8.2 Evidence Classification
+
+Separate information into the following categories.
+
+| Evidence Type | Meaning |
+|---|---|
+| Customer Statement | The participant directly reported the issue |
+| Specific Example | The participant described an actual situation |
+| Direct Observation | We observed the workflow or activity |
+| Measured Data | A measurable value was provided or verified |
+| Research Assumption | An interpretation that still needs validation |
+
+We must never present assumptions as confirmed facts.
+
+### 8.3 Problem Confidence
+
+Use a simple confidence level for each documented problem.
+
+**Low Confidence**
+
+The problem is based on a general statement with little supporting information.
+
+**Medium Confidence**
+
+The participant provided a specific example or described repeated experiences.
+
+**High Confidence**
+
+The problem is supported by multiple examples, direct workflow observation, measurable information, or consistent evidence from relevant businesses.
+
+Confidence reflects the strength of evidence, not the financial value of the opportunity.
+
+## 9. Problem Validation Framework
+
+After discovery, each problem should be evaluated before investing development effort.
+
+### 9.1 Problem Frequency
+
+Determine how often the problem occurs.
+
+Consider:
+
+- Occurrences per day or week.
+- Number of employees involved.
+- Changes in volume during busy periods.
+- Whether the problem is seasonal or continuous.
+
+### 9.2 Business Impact
+
+Understand the consequences.
+
+Potential impact areas:
+
+- Employee time.
+- Operating costs.
+- Delayed processing.
+- Customer experience.
+- Revenue opportunities.
+- Data quality.
+- Operational reliability.
+
+Use measurable information wherever possible.
+
+### 9.3 Existing Alternatives
+
+Determine:
+
+- How the problem is currently managed.
+- Whether the existing solution is effective.
+- Why the customer wants a different approach.
+- Whether the problem can be addressed without custom software.
+
+### 9.4 Automation Feasibility
+
+Assess whether the workflow is suitable for automation.
+
+Consider:
+
+- Process structure.
+- Required data.
+- API and integration availability.
+- Data quality.
+- Human judgment requirements.
+- Error-handling needs.
+- Security and privacy risks.
+- Ongoing maintenance requirements.
+
+Possible outcomes:
+
+- Suitable for workflow automation.
+- Suitable for AI-assisted automation.
+- Suitable for partial automation with human approval.
+- Better addressed through conventional software.
+- Not suitable for automation.
+
+### 9.5 Willingness to Pay
+
+Evaluate commercial evidence.
+
+Consider:
+
+- Existing spending on the process.
+- Budget availability.
+- Interest in a demonstration.
+- Willingness to participate in a pilot.
+- Acceptance of a commercial proposal.
+- Actual purchasing commitment.
+
+A customer saying "That sounds useful" is not sufficient proof of willingness to pay.
+
+### 9.6 Repeatability
+
+Determine whether the same problem appears in other businesses.
+
+Evaluate:
+
+- Similarity of workflows.
+- Common tools and integrations.
+- Differences in business requirements.
+- Potential for reusable components.
+- Customization and maintenance effort.
+
+The objective is to identify opportunities that can become repeatable services or future products.
+
+### 9.7 Opportunity Scoring
+
+Use the weighted scoring framework defined in:
+
+`02-market-research.md`
+
+Do not create a separate scoring system for the same criteria.
+
+The discovery record should contain the evidence required to complete that evaluation.
+
+## 10. Customer Discovery Rules
+
+All discovery conversations must follow these standards.
+
+1. Listen more than you speak.
+2. Ask open-ended questions.
+3. Allow participants to describe their processes in their own words.
+4. Ask for specific examples instead of accepting vague statements.
+5. Understand current behavior before discussing future solutions.
+6. Avoid leading questions that encourage positive answers.
+7. Do not assume that every manual process needs automation.
+8. Do not immediately pitch a product during research interviews.
+9. Avoid making technical or commercial promises before evaluation.
+10. Respect the participant's time and communication preferences.
+11. Document findings accurately.
+12. Separate facts, opinions, observations, and assumptions.
+13. Record follow-up actions clearly.
+14. Thank participants for their time and contribution.
+
+## 11. Customer Privacy and Data Protection
+
+Customer discovery must be conducted responsibly.
+
+We will follow these rules:
+
+- Explain the purpose of the conversation.
+- Collect only information needed for research.
+- Do not request passwords, API keys, or unrestricted system access.
+- Do not request confidential customer databases.
+- Do not collect sensitive personal information unnecessarily.
+- Obtain explicit permission before recording a conversation.
+- Obtain approval before using identifiable customer quotations.
+- Store discovery notes securely.
+- Restrict access to authorized team members.
+- Avoid sharing customer information outside the agreed purpose.
+- Respect applicable privacy requirements.
+- Honor reasonable requests to stop processing or remove research contact information.
+
+If a workflow requires deeper technical investigation, that activity must be separately approved and scoped.
+
+## 12. Customer Discovery Record Template
+
+Create one discovery record for each meaningful interview.
+
+The following template can be copied into a Markdown file, CRM, or research database.
+
+### 12.1 Interview Information
+
+| Field | Details |
+|---|---|
+| Interview ID | Unique identifier |
+| Business Name | Business or organization |
+| Industry | Industry category |
+| Country | Country of operation |
+| Participant Role | Owner, manager, employee, etc. |
+| Interview Date | Date of conversation |
+| Interview Type | Initial or Detailed |
+| Interview Method | Online or In Person |
+| Research Owner | Responsible team member |
+| Consent Notes | Relevant permission details |
+
+### 12.2 Business Overview
+
+- What does the business do?
+- Who are its primary customers?
+- What are its main operational activities?
+- Which channels does it use?
+- How is the team structured?
+
+### 12.3 Current Workflow
+
+- Selected process:
+- Process trigger:
+- Main activities:
+- Responsible people:
+- Tools and systems:
+- Inputs and outputs:
+- Manual steps:
+- Exceptions and bottlenecks:
+
+### 12.4 Identified Problems
+
+For each problem, record:
+
+- Problem ID:
+- Problem description:
+- Affected workflow:
+- Frequency:
+- Time consumption:
+- Business impact:
+- Existing alternative:
+- Supporting examples:
+- Evidence type:
+- Confidence level:
+
+### 12.5 Desired Improvements
+
+- What would the participant like to improve?
+- What outcome would be valuable?
+- Which activities should remain under human control?
+- What concerns or limitations were mentioned?
+
+### 12.6 Commercial Signals
+
+- Existing spending:
+- Budget information:
+- Interest in a demonstration:
+- Interest in a pilot:
+- Decision-maker:
+- Next commercial step:
+
+Do not invent financial information when it is not provided.
+
+### 12.7 Interview Summary
+
+- Key findings:
+- Most important problem:
+- Potential automation opportunity:
+- Missing information:
+- Further validation required:
+- Recommended next action:
+- Follow-up date:
+
+## 13. Post-Interview Analysis
+
+Each discovery conversation should be reviewed shortly after completion.
+
+### Step 1 — Review Interview Notes
+
+Confirm that all important information has been recorded accurately.
+
+### Step 2 — Extract Problems
+
+Identify specific problems instead of recording only general business challenges.
+
+### Step 3 — Map the Workflow
+
+Document the relevant process and identify repeated activities or bottlenecks.
+
+### Step 4 — Separate Evidence and Assumptions
+
+Identify which statements are supported by examples or observations and which require additional validation.
+
+### Step 5 — Categorize Problems
+
+Use consistent categories:
 
 | Category | Example Problems |
 |---|---|
-| Customer Communication | Repeated questions, delayed replies, missed messages |
-| Order Management | Manual order entry, duplicate orders, incorrect information |
-| Data Management | Repeated spreadsheet updates, scattered information |
-| Marketing | Manual follow-ups, repetitive campaign tasks |
-| Inventory | Manual stock updates, inventory tracking difficulties |
-| Reporting | Time-consuming reports and manual calculations |
-| Scheduling | Manual appointment booking and reminders |
-| Internal Operations | Repetitive employee tasks and approval workflows |
-| Customer Support | Repeated support requests and difficulty finding answers |
+| Customer Communication | Repeated inquiries and delayed responses |
+| Order Management | Manual order entry and incomplete information |
+| Lead Management | Disorganized leads and missed follow-ups |
+| Data Management | Repeated updates and scattered records |
+| Reporting | Manual report preparation |
+| Inventory | Delayed stock updates |
+| Scheduling | Manual appointment coordination |
+| Internal Operations | Repetitive administrative tasks |
+| Document Processing | Manual information extraction |
+| System Integration | Disconnected applications |
 
-One business may have multiple problems across different categories.
+### Step 6 — Compare Across Businesses
 
-## 8. Problem Validation
+Identify repeated problems and important differences between similar businesses.
 
-Not every problem is a good automation opportunity.
+A problem reported by one business may be unique. Repeated evidence across relevant businesses provides stronger support for broader opportunities.
 
-Evaluate each identified problem using the following criteria:
+### Step 7 — Recommend the Next Action
 
-### 8.1 Problem Frequency
+Choose one of the following:
 
-- Does the problem occur daily, weekly, or occasionally?
-- How many employees are affected?
-- How frequently does the task need to be repeated?
+- Further discovery required.
+- Additional market research required.
+- Technical feasibility assessment.
+- Demonstration preparation.
+- Pilot opportunity.
+- No further action.
 
-### 8.2 Business Impact
+## 14. Initial Discovery Targets
 
-- Does it waste significant employee time?
-- Does it create operational delays?
-- Does it increase mistakes or business costs?
-- Does it negatively affect customer experience?
-
-### 8.3 Automation Feasibility
-
-- Can the process be standardized?
-- Are the required tools accessible through APIs, integrations, or webhooks?
-- Does the process require human judgment?
-- Can AI improve the process reliably?
-
-### 8.4 Willingness to Pay
-
-- Does the business consider this a meaningful problem?
-- Have they already invested in solving it?
-- Would solving it create measurable business value?
-- Are they interested in exploring a paid solution?
-
-### 8.5 Repeatability
-
-- Do other businesses face the same problem?
-- Can the solution be reused with minimal customization?
-- Could this become a repeatable service or future SaaS feature?
-
-## 9. Customer Discovery Rules
-
-Follow these rules during every conversation.
-
-1. Listen more than you speak.
-2. Never assume you already understand the business.
-3. Ask open-ended questions.
-4. Encourage real examples instead of accepting vague answers.
-5. Never force AI or automation into a problem that does not need it.
-6. Do not promise 100% accuracy or guaranteed business results.
-7. Do not ask for passwords, API keys, customer databases, or confidential business documents.
-8. Never request sensitive financial or customer information during initial discovery.
-9. Do not record conversations without permission.
-10. Respect the customer's time and decision.
-11. Keep discovery notes organized.
-12. Follow up only when the customer agrees or there is a reasonable business context.
-
-## 10. Customer Privacy and Trust
-
-Trust is essential when discussing business processes and automation.
-
-During discovery:
-
-- Collect only information necessary to understand the workflow.
-- Use generalized examples instead of requesting real customer records.
-- Do not copy or store confidential information without explicit permission.
-- Explain why any requested information is needed.
-- Use sample or dummy data when preparing demonstrations.
-- Obtain clear approval before accessing business systems or integrating tools.
-
-Customer data must never be treated as free development material.
-
-## 11. Discovery Results and Deliverables
-
-After completing discovery conversations, prepare the following outputs:
-
-- A list of businesses interviewed.
-- A summary of each business's operational workflow.
-- A categorized list of identified problems.
-- A list of repetitive tasks.
-- Potential AI automation use cases.
-- An assessment of problem frequency and business impact.
-- A shortlist of problems worth validating further.
-- A list of businesses interested in seeing a demonstration.
-
-### Initial Discovery Targets
-
-These are planning targets, not guaranteed outcomes.
+The first discovery cycle should follow the planning targets established in the Business Planning and Market Research documents.
 
 | Activity | Initial Target |
 |---|---:|
-| Businesses contacted | 30–50 |
-| Discovery conversations | 8–10 |
-| Detailed interviews | 5–8 |
-| Problems identified | 15–20 |
-| Promising problem candidates | 3–5 |
-| Shortlisted automation opportunities | 1–2 |
+| Initial Business Conversations | 8–10 |
+| Detailed Discovery Interviews | 5–8 |
+| Identified Problems | 15–20 |
+| Promising Problem Candidates | 3–5 |
+| Shortlisted Automation Opportunities | 1–2 |
 
-## 12. Final Evaluation
+These are planning targets, not guaranteed outcomes.
 
-At the end of the discovery phase, answer these questions:
+The quality of evidence and customer understanding is more important than completing a fixed number of interviews.
 
-1. Which industry showed the strongest interest?
-2. What problems appeared repeatedly?
-3. Which problems have the highest business impact?
-4. Which problems are technically feasible to automate?
-5. Which businesses are willing to explore a solution?
-6. Can the same solution work for multiple businesses?
-7. Which problem should we select for our first demo?
+## 15. Discovery Success Criteria
 
-The answers should guide our next development decisions.
+The discovery phase should produce useful business knowledge.
 
-## 13. Next Steps
+It will be considered successful when:
 
-Once customer discovery is complete:
+- We understand the business's relevant workflows.
+- Important operational problems are documented.
+- Supporting examples or evidence are recorded.
+- Existing solutions and workarounds are understood.
+- Problem frequency and business impact are evaluated.
+- Customer interest and commercial signals are documented.
+- Potential automation opportunities are identified.
+- Additional research requirements are clear.
+- There is a justified recommendation for the next step.
 
-1. Review and categorize all collected information.
-2. Identify recurring problems across different businesses.
-3. Select one high-value automation opportunity.
-4. Validate the problem with additional potential customers.
-5. Prepare a small demonstration using sample data.
-6. Present the demonstration to interested businesses.
-7. If there is genuine interest, propose a limited pilot project.
+A discovery interview does not need to produce a sales opportunity to be useful.
 
-The next stage is documented in:
+Learning that a problem is unimportant or unsuitable for automation is also a valuable outcome.
 
-`docs/05-pilot-project-plan.md`
+## 16. Handoff to the Next Stage
+
+Once a problem has sufficient supporting evidence, it may move to technical evaluation and pilot planning.
+
+### 16.1 Technical Evaluation
+
+Before preparing a solution, evaluate:
+
+- Required inputs and outputs.
+- Available APIs and integrations.
+- Data access requirements.
+- Existing systems.
+- Process exceptions.
+- Human approval needs.
+- Security and privacy requirements.
+- Estimated development and operating costs.
+
+### 16.2 Demonstration Preparation
+
+Where justified:
+
+- Define one specific use case.
+- Prepare a limited workflow.
+- Use sample or approved test data.
+- Demonstrate the core improvement.
+- Explain limitations.
+- Collect customer feedback.
+
+### 16.3 Pilot Handoff
+
+If the customer wants to proceed, prepare a pilot with:
+
+- Confirmed problem.
+- Defined scope.
+- Expected deliverables.
+- Timeline.
+- Customer responsibilities.
+- Access and privacy requirements.
+- Success criteria.
+- Commercial terms.
+
+The implementation process is defined in:
+
+`05-pilot-project-plan.md`
+
+## 17. Research Risks and Mitigation
+
+| Risk | Potential Impact | Mitigation |
+|---|---|---|
+| Leading Questions | Biased interview findings | Use open-ended questions |
+| Limited Interviews | Weak market conclusions | Compare findings across relevant businesses |
+| Incomplete Notes | Important details may be lost | Use a consistent interview template |
+| Assumption-Based Analysis | Incorrect problem prioritization | Separate evidence from assumptions |
+| Premature Selling | Reduced trust and biased feedback | Understand the workflow before proposing a solution |
+| Confidential Data Collection | Privacy and trust risks | Minimize data collection and obtain permission |
+| Technology-First Thinking | Unnecessary automation | Compare automation with simpler alternatives |
+| Unverified Commercial Interest | False demand signals | Look for budget, pilot, and purchase evidence |
+
+## 18. Related Documents
+
+The following documents support this customer discovery process.
+
+| Document | Purpose |
+|---|---|
+| [01 — Business Planning](01-business-planning.md) | Defines business strategy, target market principles, and operating direction |
+| [02 — Market Research](02-market-research.md) | Provides the market research and problem evaluation framework |
+| [03 — Client Acquisition Playbook](03-client-acquisition-playbook.md) | Defines lead generation, outreach, and discovery handoff |
+| [05 — Pilot Project Plan](05-pilot-project-plan.md) | Defines the process for testing validated automation opportunities |
+| [06 — Product Development Roadmap](06-product-development-roadmap.md) | Defines how validated requirements become automation solutions |
+
+Important strategic decisions are maintained in:
+
+`decisions/business-decisions.md`
+
+## 19. Final Principle
+
+Customer discovery is not about collecting as many answers as possible or convincing businesses to adopt AI.
+
+It is about understanding how businesses actually work, identifying problems that matter, and gathering enough evidence to make responsible business and technical decisions.
+
+Every conversation should improve our understanding of customer needs and help us decide what is worth solving.
+
+**Our Customer Discovery Approach:**
+
+**Prepare → Listen → Understand → Map → Identify → Validate → Document → Prioritize**
 
 ---
 
-## Final Principle
-
-**We are not building AI automation solutions based on assumptions. We are building them based on real business problems.**
-
-Our first objective is not to sell AI. It is to understand businesses, identify valuable problems, and develop solutions that create measurable improvements.
+**Document ID:** 04  
+**Document Version:** 1.1  
+**Document Status:** Draft for Review  
+**Last Updated:** 2026-11-29
