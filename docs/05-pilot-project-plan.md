@@ -1150,6 +1150,8 @@ Use this checklist before and during each pilot.
 
 ## 21. Related Documents
 
+**Operational Template:** [Pilot Project Template](templates/pilot-project-template.md)
+
 The following documents support the pilot project lifecycle.
 
 | Document | Purpose |
