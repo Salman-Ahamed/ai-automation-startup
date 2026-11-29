@@ -1,684 +1,922 @@
 # AI Automation Startup
+
 ## Business Planning & Strategic Foundation
 
-**Document Version:** 1.0  
-**Created:** 28 November 2026  
-**Business Stage:** Idea Validation & Planning  
-**Initial Target Market:** Bangladesh  
-**Business Model:** Service First → Product Later
+**Project:** AI Automation Startup  
+**Document ID:** 01  
+**Document Version:** 1.1  
+**Document Status:** Draft for Review  
+**Created:** 2026-11-28  
+**Last Updated:** 2026-11-29  
+**Business Model:** Service First → Product Later  
+**Market Strategy:** Global-Ready from Day One
 
 ---
 
-# 1. Executive Summary
+## 1. Executive Summary
 
-আমাদের মূল লক্ষ্য হলো একটি AI Automation Business তৈরি করা, যা বিভিন্ন ব্যবসার দৈনন্দিন Manual ও Repetitive কাজগুলো Artificial Intelligence এবং Automation Technology ব্যবহার করে সহজ, দ্রুত এবং কার্যকরভাবে সম্পন্ন করতে সাহায্য করবে।
+AI Automation Startup is a business initiative focused on helping organizations improve their operations through practical Artificial Intelligence (AI), workflow automation, system integrations, and custom software solutions.
 
-বর্তমানে অনেক ব্যবসা Customer Support, Order Management, Data Entry, Reporting, Lead Management, Inventory Tracking এবং অন্যান্য Operational কাজ ম্যানুয়ালি পরিচালনা করে।
+Many businesses depend on repetitive manual processes to manage customer communication, sales activities, orders, data, reporting, internal operations, and other business functions. These processes can consume valuable time, create operational inefficiencies, and become increasingly difficult to manage as a business grows.
 
-এসব কাজে অনেক সময় ও জনবল প্রয়োজন হয়। অনেক ক্ষেত্রে একই কাজ বারবার করতে হয়, ভুল হয় এবং ব্যবসার কার্যক্রম বড় করার সময় অতিরিক্ত কর্মী নিয়োগ করতে হয়।
+Our goal is to identify these operational challenges and develop reliable automation solutions that create measurable business value.
 
-আমরা এসব সমস্যা চিহ্নিত করে AI এবং Automation-এর মাধ্যমে বাস্তবসম্মত সমাধান তৈরি করব।
+We will begin as an **AI Automation Service Business**, working directly with businesses to understand their workflows, identify valuable automation opportunities, and implement solutions based on their actual requirements.
 
-তবে শুরুতেই বড় কোনো SaaS Platform তৈরি করব না। প্রথমে বিভিন্ন ব্যবসার সঙ্গে কাজ করে তাদের প্রকৃত সমস্যা বুঝব, Automation Service প্রদান করব এবং বাস্তব অভিজ্ঞতা অর্জন করব।
+We will not invest in building a large SaaS platform before validating customer demand.
 
-পরবর্তীতে যেসব সমস্যার সমাধান একাধিক ব্যবসার জন্য কার্যকর প্রমাণিত হবে, সেগুলোকে Reusable Software Solution এবং SaaS Product-এ রূপান্তর করব।
+Instead, our business will evolve through the following stages:
 
-আমাদের মূল Business Strategy:
+**Service Delivery → Problem Validation → Reusable Solutions → Productized Services → SaaS Platform**
 
-**Service First → Problem Validation → Reusable Solutions → Product Development → SaaS Platform**
+This approach will allow us to gain practical market experience, generate initial revenue, establish customer relationships, and gradually develop products based on proven business needs.
 
-# 2. Business Vision
+We will follow a global market approach from the beginning. Our first customer may come from Bangladesh or another country. Geographic priorities will be determined by customer access, market demand, delivery feasibility, and commercial opportunities rather than a predetermined country preference.
 
-আমাদের Vision হলো এমন একটি AI-powered Business Automation Ecosystem তৈরি করা, যা ছোট, মাঝারি এবং বড় ব্যবসাকে কম Manual Effort-এ আরও দক্ষতার সঙ্গে পরিচালিত হতে সাহায্য করবে।
+## 2. Business Vision
 
-দীর্ঘমেয়াদে আমরা এমন একটি Platform তৈরি করতে চাই, যেখানে একটি ব্যবসা তার প্রয়োজন অনুযায়ী বিভিন্ন AI Agent এবং Automation Workflow ব্যবহার করে ব্যবসার দৈনন্দিন কার্যক্রম পরিচালনা করতে পারবে।
+Our vision is to build a global AI Automation Company that helps businesses operate more efficiently through intelligent automation, connected systems, and AI-powered workflows.
 
-আমাদের লক্ষ্য শুধু AI Tool বিক্রি করা নয়; বরং ব্যবসার বাস্তব সমস্যা সমাধান করা।
+In the long term, we aim to develop an AI Automation Platform that enables organizations to manage and automate repetitive business processes through configurable workflows, AI agents, and reusable integrations.
 
-# 3. Business Mission
+We want to become a trusted technology partner for businesses that need practical automation solutions—not simply another company selling AI tools.
 
-আমাদের Mission:
+## 3. Business Mission
 
-- ব্যবসার Repetitive এবং Manual কাজ চিহ্নিত করা।
-- AI এবং Automation ব্যবহার করে কাজগুলো সহজ করা।
-- ব্যবসার Operational Cost এবং সময় কমাতে সাহায্য করা।
-- Customer Support এবং Business Operations উন্নত করা।
-- কম জনবল দিয়ে বেশি কাজ করার সুযোগ তৈরি করা।
-- নিরাপদ ও নির্ভরযোগ্য Automation System তৈরি করা।
-- ছোট ব্যবসার জন্যও AI Technology সহজলভ্য করা।
+Our mission is to:
 
-# 4. Business Opportunity
+1. Identify repetitive and time-consuming business processes.
+2. Understand the operational challenges businesses face.
+3. Develop practical automation solutions using AI and software technology.
+4. Reduce unnecessary manual effort and operational inefficiencies.
+5. Improve customer communication and internal workflows.
+6. Connect disconnected business applications and systems.
+7. Deliver secure, reliable, and maintainable solutions.
+8. Build reusable capabilities from validated customer requirements.
+9. Make useful automation accessible to businesses of different sizes.
 
-## 4.1 Current Market Problems
+## 4. Business Opportunity
 
-বাংলাদেশের অনেক ব্যবসা এখনো Manual Process-এর ওপর নির্ভরশীল।
+### 4.1 The Opportunity
 
-বিশেষ করে:
+Businesses use an increasing number of digital tools to communicate with customers, manage orders, coordinate employees, process information, and monitor performance.
 
-- Facebook এবং Messenger-এর মাধ্যমে Order গ্রহণ।
-- WhatsApp এবং Phone Call-এর মাধ্যমে Customer Support।
-- Google Sheets বা Excel-এ Order Management।
-- Manual Data Entry।
-- Customer Follow-up।
-- Inventory Tracking।
-- Invoice এবং Report তৈরি।
-- Lead Collection এবং Management।
-- Employee Task Monitoring।
-- বিভিন্ন Platform থেকে তথ্য সংগ্রহ করে এক জায়গায় পরিচালনা করা।
+However, many workflows still depend on employees manually transferring information between systems, responding to repeated requests, updating records, preparing reports, and coordinating routine activities.
 
-এসব কাজের অনেকগুলো Automation-এর মাধ্যমে সহজ করা সম্ভব।
+These situations create opportunities for workflow automation, system integration, and AI-assisted processes.
 
-## 4.2 Potential AI Automation Solutions
+We will investigate these opportunities through market research and direct conversations with business owners and operational teams.
 
-আমরা প্রয়োজন অনুযায়ী নিচের ধরনের সমাধান তৈরি করতে পারি:
+We will not assume that a process needs AI simply because AI technology is available. Traditional automation, software integration, or a small custom application may be a more suitable solution.
 
-### AI Customer Support Agent
+### 4.2 Potential Business Problems
 
-- Customer-এর সাধারণ প্রশ্নের উত্তর দেওয়া।
-- Product এবং Service সম্পর্কে তথ্য দেওয়া।
-- Customer-এর প্রয়োজন বুঝে উত্তর দেওয়া।
-- প্রয়োজন হলে Human Agent-এর কাছে Conversation Transfer করা।
+The following areas represent potential problems to investigate:
 
-### AI Sales & Lead Management
+| Business Area | Potential Operational Challenges |
+|---|---|
+| Customer Support | Repeated questions, delayed responses, and missed inquiries |
+| Sales and Lead Management | Manual lead collection, qualification, and follow-ups |
+| Order Management | Manual order entry, incomplete information, and status updates |
+| Data Management | Repeated data entry and information distributed across tools |
+| Inventory Operations | Manual stock updates and delayed notifications |
+| Reporting | Time-consuming report preparation and data consolidation |
+| Internal Operations | Repetitive administrative tasks and approval processes |
+| Document Processing | Manual information extraction and document handling |
+| Scheduling | Manual appointment management and reminders |
+| System Integration | Business applications that do not exchange information effectively |
 
-- সম্ভাব্য Customer শনাক্ত করা।
-- Lead Information সংগ্রহ করা।
-- Lead Qualification করা।
-- Follow-up Reminder তৈরি করা।
-- Sales Team-কে প্রয়োজনীয় তথ্য দেওয়া।
+These challenges are research areas, not confirmed market findings.
 
-### AI Order Management
+### 4.3 Potential Solution Categories
 
-- বিভিন্ন Channel থেকে Order Information সংগ্রহ।
-- Customer Information যাচাই।
-- Order Management System-এ তথ্য যুক্ত করা।
-- Order Status Update।
-- Delivery এবং Customer Notification।
+Depending on customer requirements, we may develop solutions in the following categories.
 
-### AI Back-office Automation
+**AI Customer Support**
 
-- Data Entry Automation।
-- Document Processing।
-- Report Generation।
-- Email Processing।
-- Internal Task Automation।
-- Data Synchronization।
+- Answer frequently asked questions using approved business information.
+- Assist customers with product and service inquiries.
+- Classify and route customer requests.
+- Prepare response drafts for employees.
+- Escalate uncertain or complex conversations to human agents.
 
-### AI Business Assistant
+**Sales and Lead Automation**
 
-- Business Data বিশ্লেষণ।
-- প্রয়োজনীয় Summary তৈরি।
-- Daily এবং Weekly Report।
-- Operational Insights।
-- ব্যবসার বিভিন্ন তথ্য সহজে খুঁজে পাওয়া।
+- Capture incoming leads from approved channels.
+- Organize lead information.
+- Apply predefined qualification rules.
+- Generate follow-up reminders.
+- Synchronize lead information with CRM systems.
 
-### Industry-specific Automation
+**Order Management Automation**
 
-ভবিষ্যতে নির্দিষ্ট Industry অনুযায়ী Solution তৈরি করা যেতে পারে।
+- Capture order information from approved sources.
+- Extract structured data from messages or forms.
+- Validate required order fields.
+- Send order information to approved systems.
+- Notify employees when human confirmation is required.
 
-যেমন:
+**Back-office Automation**
 
-- E-commerce Automation।
-- Restaurant Automation।
-- Agriculture এবং Dairy Farm Management।
-- Healthcare Administration।
-- Wholesale এবং Distribution Management।
-- Agency Operations Automation।
+- Automate repetitive data entry.
+- Process structured business documents.
+- Synchronize information between applications.
+- Generate routine reports.
+- Coordinate internal workflows.
 
-এগুলো সম্ভাব্য Solution Category; এখনো কোনো একটি Industry-কে আমাদের চূড়ান্ত Target Market হিসেবে নির্বাচন করা হয়নি।
+**AI Business Assistants**
 
-# 5. Target Market
+- Search approved business knowledge sources.
+- Summarize business information.
+- Assist with internal information retrieval.
+- Prepare operational summaries.
+- Support employees in routine information-related tasks.
 
-## 5.1 Initial Market
+**Industry-Specific Automation**
 
-আমাদের প্রাথমিক Target Market হবে বাংলাদেশ।
+Potential future opportunities may include:
 
-আমরা এমন ব্যবসাগুলোকে অগ্রাধিকার দেব, যাদের দৈনন্দিন কার্যক্রমে প্রচুর Manual এবং Repetitive কাজ রয়েছে।
+- E-commerce and online retail automation.
+- Restaurant and food business automation.
+- Wholesale and distribution workflows.
+- Marketing agency operations.
+- Manufacturing operations.
+- Agriculture and dairy business management.
+- Professional service workflows.
 
-সম্ভাব্য Customer Segment:
+No industry has been selected as the final target segment at this stage.
 
-1. Facebook-based E-commerce Business।
-2. Clothing এবং Fashion Business।
-3. Cosmetics এবং Beauty Product Business।
-4. Online Grocery Business।
-5. Restaurant এবং Food Business।
-6. Wholesale এবং Distribution Business।
-7. Digital Marketing Agency।
-8. বিভিন্ন Service-based Business।
+## 5. Target Market Strategy
 
-## 5.2 Target Customer Characteristics
+### 5.1 Global Market Approach
 
-আমাদের জন্য সম্ভাবনাময় Customer হলো এমন ব্যবসা:
+Our business will be designed to serve customers internationally from the beginning.
 
-- যারা প্রতিদিন নিয়মিত Customer Query পায়।
-- যাদের Order বা Lead ম্যানুয়ালি পরিচালিত হয়।
-- যাদের একাধিক Employee একই ধরনের কাজ করে।
-- যাদের তথ্য বিভিন্ন Platform-এ ছড়িয়ে আছে।
-- যাদের Business Operation বড় হওয়ার সঙ্গে সঙ্গে Manual Work বাড়ছে।
-- যারা Automation-এর মাধ্যমে সময় এবং খরচ বাঁচাতে আগ্রহী।
+We will not limit our long-term positioning to Bangladesh or assume that our first customer must come from a particular country.
 
-## 5.3 Market Selection Strategy
+Our initial market selection will be based on:
 
-শুরুতেই একটি Industry নির্বাচন করে সীমাবদ্ধ হয়ে যাব না।
+- Access to potential customers.
+- Evidence of operational problems.
+- Customer willingness to pay.
+- Ability to communicate and deliver services effectively.
+- Availability of required integrations.
+- Payment and contractual feasibility.
+- Data protection and regulatory requirements.
+- Potential for repeatable solutions.
 
-প্রথমে বিভিন্ন Industry থেকে ৮–১০টি ব্যবসার সঙ্গে কথা বলে তাদের Operational Problem বুঝব।
+Bangladesh will remain an important potential market because it can provide accessible business relationships and opportunities for local validation. However, international prospects will also be researched and evaluated.
 
-এরপর যে সমস্যাগুলো একাধিক ব্যবসার মধ্যে পাওয়া যাবে, সেগুলোকে গুরুত্ব দিয়ে বিশ্লেষণ করব।
+**Market Strategy:** Global-ready positioning with focused, evidence-based customer acquisition.
 
-আমাদের লক্ষ্য হবে এমন একটি Problem খুঁজে বের করা, যার জন্য ব্যবসাগুলো বাস্তবিক অর্থে টাকা দিয়ে Solution নিতে আগ্রহী।
+### 5.2 Potential Industry Segments
 
-# 6. Business Model
+We will initially investigate multiple industries rather than committing to one without sufficient research.
 
-আমাদের Business Model হবে ধাপে ধাপে তৈরি।
+| Industry | Potential Automation Opportunities |
+|---|---|
+| E-commerce | Order processing, customer support, and inventory workflows |
+| Restaurants | Order management, customer communication, and reservations |
+| Wholesale and Distribution | Order processing, stock updates, and reporting |
+| Digital Agencies | Lead management, reporting, and client workflows |
+| Retail | Customer communication and inventory operations |
+| Manufacturing | Internal workflows and operational reporting |
+| Professional Services | Client onboarding, document processing, and scheduling |
+| Agriculture and Dairy | Record management, reporting, and operational notifications |
 
-## Phase 1: AI Automation Service
+These segments will be evaluated through customer discovery and market research.
 
-প্রথম পর্যায়ে আমরা Client-এর প্রয়োজন অনুযায়ী Custom AI Automation Solution তৈরি এবং Implement করব।
+### 5.3 Ideal Customer Profile
 
-সম্ভাব্য Service:
+Our initial Ideal Customer Profile (ICP) will focus on businesses that:
 
-- AI Agent Development।
-- Workflow Automation।
-- Business Process Automation।
-- Customer Support Automation।
-- CRM Automation।
-- Data Processing Automation।
-- API Integration।
-- AI-powered Internal Tools।
+- Have recurring operational or administrative tasks.
+- Receive regular customer inquiries, leads, or transactions.
+- Depend on manual processes to manage important workflows.
+- Use multiple applications that require manual coordination.
+- Experience delays, errors, or unnecessary operational effort.
+- Have a clearly identifiable business problem.
+- Have a decision-maker willing to evaluate a solution.
+- Can provide the minimum information and cooperation required for implementation.
+- Are willing to invest in solutions that provide measurable value.
 
-Revenue Model:
+Potential decision-makers include:
 
-- One-time Setup Fee।
-- Monthly Maintenance Fee।
-- Monthly Support Fee।
-- Usage-based AI Cost।
+- Business Owners.
+- Founders.
+- Operations Managers.
+- E-commerce Managers.
+- Customer Support Managers.
+- Agency Owners.
+- Department Heads.
 
-## Phase 2: Reusable Automation Solutions
+The ICP will be refined after collecting actual customer feedback.
 
-একাধিক Client-এর জন্য একই ধরনের Problem এবং Solution পাওয়া গেলে সেগুলোকে Reusable Module হিসেবে তৈরি করব।
+### 5.4 Market Selection Principles
 
-এর ফলে:
+We will compare potential industries and customer segments using the following considerations:
 
-- Development Time কমবে।
-- Implementation সহজ হবে।
-- Maintenance Cost কমবে।
-- নতুন Client Onboarding দ্রুত হবে।
+1. Problem frequency.
+2. Business impact.
+3. Customer willingness to pay.
+4. Automation feasibility.
+5. Solution repeatability.
+6. Customer accessibility.
+7. Implementation and maintenance costs.
 
-## Phase 3: Product Development
+We will use the Market Research document's evaluation framework to prioritize opportunities rather than selecting an industry based on personal preference alone.
 
-যেসব Automation Solution বাস্তবে কার্যকর প্রমাণিত হবে, সেগুলোকে Product হিসেবে তৈরি করব।
+## 6. Business Model
 
-এ পর্যায়ে Common Features, Dashboard, User Management, Workflow Configuration এবং Reporting System তৈরি করা যেতে পারে।
+Our business model will evolve gradually as we gain customers, experience, and validated market knowledge.
 
-## Phase 4: AI Automation SaaS Platform
+### 6.1 Stage One: AI Automation Services
 
-দীর্ঘমেয়াদে একটি AI Automation Platform তৈরি করব।
+**Objective:** Acquire initial customers, solve real business problems, and generate revenue.
 
-সম্ভাব্য Features:
+We will provide custom automation services based on individual business requirements.
 
-- Multi-tenant Architecture।
-- AI Agent Management।
-- Workflow Builder।
-- Integration Management।
-- Customer Dashboard।
-- Usage Monitoring।
-- Analytics এবং Reporting।
-- Subscription Management।
-- Role-based Access Control।
-- Automation Marketplace।
+Potential services include:
 
-তবে এই Platform-এর Feature এবং Architecture বাস্তব Customer Requirement ও Validation-এর ওপর ভিত্তি করে নির্ধারণ করা হবে।
+- AI Agent Development.
+- Workflow Automation.
+- Business Process Automation.
+- Customer Support Automation.
+- Lead and CRM Automation.
+- Data Processing Automation.
+- API and Webhook Integration.
+- Internal Business Tools.
+- Custom AI Integrations.
 
-# 7. Customer Value Proposition
+**Potential Revenue Sources:**
 
-আমরা Customer-কে শুধু AI Technology প্রদান করব না; বরং তাদের Business Operation উন্নত করতে সাহায্য করব।
+- One-time implementation fees.
+- Custom development fees.
+- Integration and deployment fees.
+- Monthly maintenance and support.
+- Agreed usage-based charges.
 
-আমাদের মূল Value Proposition:
+At this stage, each project will have a defined scope, timeline, deliverables, and commercial agreement.
 
-**"We help businesses reduce repetitive manual work through practical, secure, and reliable AI automation."**
+### 6.2 Stage Two: Reusable Automation Solutions
 
-বাংলায়:
+**Objective:** Reduce repeated development effort and improve delivery efficiency.
 
-আমরা ব্যবসার নিয়মিত ম্যানুয়াল কাজগুলো AI ও Automation-এর মাধ্যমে সহজ করে সময়, শ্রম এবং পরিচালন ব্যয় কমাতে সাহায্য করি।
+When similar requirements appear across multiple customers, we will identify opportunities to create reusable components.
 
-Customer-এর সম্ভাব্য সুবিধা:
+Examples may include:
 
-- Manual Workload কমানো।
-- দ্রুত Customer Response।
-- Repetitive কাজ Automation।
-- Operational Error কমানোর সুযোগ।
-- Employee Productivity বৃদ্ধি।
-- Business Process সহজ করা।
-- Business Growth-এর জন্য Scalable System তৈরি।
+- Lead capture modules.
+- Notification services.
+- Customer communication workflows.
+- Data extraction components.
+- Reporting workflows.
+- Common application integrations.
+- Approval and monitoring modules.
 
-আমরা কোনো Automation-কে ১০০% Error-free বা সম্পূর্ণ Autonomous বলে দাবি করব না। বাস্তব ফলাফল Pilot এবং Performance Measurement-এর মাধ্যমে যাচাই করব।
+Benefits may include:
 
-# 8. Customer Data & Infrastructure Strategy
+- Reduced implementation time.
+- More consistent delivery.
+- Easier maintenance.
+- Faster customer onboarding.
+- Better project profitability.
 
-Customer-এর Data Security এবং Privacy আমাদের Business-এর গুরুত্বপূর্ণ অংশ হবে।
+Reusable components will be introduced when repeated requirements justify them.
 
-অনেক ব্যবসা তাদের Database, Customer Information এবং Internal Business Data Third-party Platform-এ দিতে স্বাচ্ছন্দ্যবোধ নাও করতে পারে।
+### 6.3 Stage Three: Productized Services
 
-তাই আমরা একাধিক Deployment Model সমর্থন করার পরিকল্পনা রাখব।
+**Objective:** Turn validated solutions into standardized service offerings.
 
-## 8.1 Customer-owned Infrastructure
+We may create packages with:
 
-Customer-এর নিজস্ব Server বা Infrastructure-এ Automation Deploy করা হবে।
+- Clearly defined functionality.
+- Standard implementation steps.
+- Defined scope and exclusions.
+- Transparent pricing.
+- Standard support arrangements.
+- Optional customization.
 
-সম্ভাব্য সুবিধা:
+This stage will help make our services easier to understand, sell, implement, and maintain.
 
-- Customer-এর Data তাদের নিয়ন্ত্রণে থাকবে।
-- Internal Infrastructure ব্যবহার করা যাবে।
-- Customer-এর Security Policy অনুসরণ করা সহজ হবে।
+### 6.4 Stage Four: AI Automation Platform / SaaS
 
-Revenue Model:
+**Objective:** Develop a scalable product when customer demand and business economics support the investment.
 
-- Setup Fee।
-- Deployment Fee।
-- Maintenance এবং Support Fee।
+Potential platform capabilities may include:
 
-## 8.2 Hosted SaaS
+- Multi-tenant architecture.
+- AI Agent Management.
+- Workflow Configuration.
+- Integration Management.
+- Customer Dashboard.
+- Execution Monitoring.
+- Usage Tracking.
+- Analytics and Reporting.
+- Role-based Access Control.
+- Subscription Management.
 
-আমাদের নিজস্ব Cloud Infrastructure-এ Solution Host করা হবে।
+The final product scope, architecture, and pricing will be determined through validated customer requirements.
 
-সম্ভাব্য সুবিধা:
+Building a SaaS platform is a long-term objective, not an immediate development priority.
 
-- সহজ Onboarding।
-- Centralized Management।
-- দ্রুত Update।
-- Subscription-based Service।
+## 7. Value Proposition
 
-Revenue Model:
+Our value proposition is:
 
-- Monthly Subscription।
-- Usage-based Pricing।
-- Additional Service Fee।
+**"We help businesses reduce repetitive manual work and improve operational efficiency through practical, secure, and reliable automation."**
 
-## 8.3 Hybrid Deployment
+We aim to create value by helping businesses:
 
-কিছু Sensitive Data এবং Workflow Customer-এর Infrastructure-এ থাকবে, অন্যদিকে প্রয়োজনীয় Management, Monitoring বা AI Processing আমাদের Hosted System-এর মাধ্যমে পরিচালিত হতে পারে।
+- Reduce unnecessary manual effort.
+- Improve the speed of routine processes.
+- Organize information more consistently.
+- Reduce avoidable data-entry mistakes.
+- Improve customer response workflows.
+- Connect disconnected business applications.
+- Improve visibility into operational activities.
+- Support business growth without unnecessarily increasing repetitive workloads.
 
-এটি Customer-এর Requirement এবং Security Policy অনুযায়ী নির্ধারিত হবে।
+We will communicate value using measurable results wherever possible.
 
-## 8.4 Security Principles
+We will not promise guaranteed financial savings, perfect AI accuracy, or complete elimination of human involvement.
 
-আমাদের সব Solution-এ নিচের বিষয়গুলো গুরুত্ব পাবে:
+## 8. Customer Data and Deployment Strategy
 
-- API এবং Webhook-based Integration-কে অগ্রাধিকার।
-- Least-privilege Access।
-- Data Encryption।
-- Secure Credential Management।
-- Audit Logging।
-- Role-based Permission।
-- Sensitive Action-এর জন্য Human Approval।
-- Customer Data Ownership।
-- Data Retention এবং Deletion Policy।
-- Workflow Export এবং Portability।
+Customer trust is essential to our business model.
 
-কোনো Customer-এর Database Access প্রয়োজন হলে সেটি নির্দিষ্ট অনুমতি এবং প্রয়োজনীয় সীমাবদ্ধতার মধ্যে রাখা হবে।
+Businesses may have different requirements regarding data ownership, infrastructure, security, and access to internal systems.
 
-# 9. Customer Acquisition Strategy
+We will evaluate deployment options according to each customer's needs and our ability to support them securely.
 
-আমাদের Initial Customer Acquisition Strategy হবে Online-first।
+### 8.1 Customer-Owned Infrastructure
 
-কারণ AI Automation Service দূর থেকেই প্রদান করা সম্ভব। তাই শুধু স্থানীয় ব্যবসার মধ্যে সীমাবদ্ধ থাকার প্রয়োজন নেই।
+Where technically and commercially practical, automation may be deployed within infrastructure controlled by the customer.
 
-## 9.1 Online Lead Generation
+Potential benefits:
 
-সম্ভাব্য Lead Generation Channel:
+- Greater control over deployment.
+- Alignment with internal security requirements.
+- Direct control over selected business data.
+- Integration with existing internal systems.
 
-- Facebook Business Pages।
-- Facebook Business Groups।
-- LinkedIn।
-- Google Maps।
-- e-CAB এবং অন্যান্য Business Directory।
-- Existing Professional Network।
-- Referral।
+Potential commercial models:
 
-## 9.2 Offline Networking
+- Setup and implementation fee.
+- Deployment fee.
+- Maintenance and support fee.
 
-স্থানীয় Business Owner, Entrepreneur এবং Business Community-এর সঙ্গে সম্পর্ক তৈরি করব।
+### 8.2 Hosted Deployment
 
-এটি Trust Building এবং Referral পাওয়ার জন্য সহায়ক হবে।
+We may host selected solutions on infrastructure managed by our business.
 
-## 9.3 Initial Acquisition Approach
+Potential benefits:
 
-প্রথমে:
+- Simplified onboarding.
+- Centralized maintenance.
+- Consistent deployment processes.
+- Faster updates.
+- Potential subscription-based revenue.
 
-1. সম্ভাব্য ব্যবসার একটি তালিকা তৈরি।
-2. তাদের Business এবং Online Presence পর্যবেক্ষণ।
-3. সম্ভাব্য Operational Problem শনাক্ত।
-4. Personalized Message পাঠানো।
-5. সংক্ষিপ্ত Discovery Conversation।
-6. বিস্তারিত Problem Analysis।
-7. প্রয়োজন অনুযায়ী Demo তৈরি।
-8. Pilot Project প্রস্তাব।
-9. ফলাফল যাচাই।
-10. Paid Service-এ রূপান্তর।
+This model requires appropriate customer data isolation, access controls, monitoring, and security practices.
 
-আমাদের লক্ষ্য Spam Message পাঠানো নয়; বরং প্রাসঙ্গিক এবং ব্যক্তিগতভাবে যোগাযোগ করা।
+### 8.3 Hybrid Deployment
 
-# 10. Customer Discovery Strategy
+Some components may operate within customer-owned infrastructure while other approved components run on hosted services.
 
-Solution তৈরি করার আগে Customer-এর বাস্তব Problem বুঝতে হবে।
+The final arrangement must consider:
 
-আমরা শুরুতেই নিজের Product বা Service বিক্রি করার চেষ্টা করব না।
+- Data sensitivity.
+- System architecture.
+- Integration requirements.
+- Customer policies.
+- Applicable legal and contractual obligations.
+- Operational and infrastructure costs.
 
-প্রথমে Business Owner-এর কাজের ধরন এবং তাদের সমস্যাগুলো বুঝব।
+### 8.4 Security and Data Protection Principles
 
-## 10.1 Discovery Topics
+All projects should follow these principles:
 
-### Business Overview
+1. Obtain explicit permission before accessing customer systems.
+2. Use least-privilege access.
+3. Store credentials securely.
+4. Avoid exposing API keys in source code or public repositories.
+5. Use encrypted communication and appropriate data protection controls.
+6. Maintain suitable audit logs.
+7. Restrict access to authorized users.
+8. Apply human approval to consequential actions.
+9. Define customer data ownership and permitted usage.
+10. Establish data retention and deletion procedures.
+11. Avoid collecting unnecessary customer information.
+12. Document relevant security responsibilities.
 
-- Business কী ধরনের?
-- কতদিন ধরে পরিচালিত হচ্ছে?
-- Customer কারা?
-- কোন Channel থেকে Customer আসে?
+Customer data will not be reused for unrelated purposes without appropriate permission.
 
-### Daily Operations
+We will only offer deployment models that we can operate and maintain responsibly.
 
-- প্রতিদিনের সবচেয়ে সময়সাপেক্ষ কাজ কোনটি?
-- Customer Query কীভাবে Handle করা হয়?
-- Order কীভাবে গ্রহণ এবং Process করা হয়?
-- কোন কাজগুলো বারবার করতে হয়?
+## 9. Customer Acquisition Strategy
 
-### Current Problems
+Our acquisition approach will be online-first while remaining open to local networking, referrals, and partnerships.
 
-- কোথায় সবচেয়ে বেশি সময় নষ্ট হয়?
-- কোন কাজে ভুল বেশি হয়?
-- কোন কাজ Employee-এর ওপর বেশি নির্ভরশীল?
-- Business বড় হলে কোন Process-এ সমস্যা হয়?
+Because automation services can often be delivered remotely, we can work with businesses across different locations when communication, payment, technical access, and support requirements are manageable.
 
-### Existing Tools
+### 9.1 Potential Acquisition Channels
 
-- বর্তমানে কোন Software বা Tool ব্যবহার করা হয়?
-- Google Sheets, Excel, CRM বা অন্য কোনো System আছে কি?
-- বিভিন্ন Platform-এর মধ্যে Data আদান-প্রদান কীভাবে হয়?
+**LinkedIn**
 
-### Solution Validation
+- Identify founders, business owners, and operations managers.
+- Research relevant companies.
+- Share practical automation insights.
+- Build professional relationships.
+- Conduct personalized outreach.
 
-- কোন কাজ Automation হলে সবচেয়ে বেশি উপকার হবে?
-- এমন Solution ব্যবহার করতে আগ্রহী কি না?
-- কার্যকর হলে এর জন্য Payment করতে আগ্রহী কি না?
+**Facebook**
 
-প্রথম পর্যায়ে Confidential Business Data, Password বা Customer Personal Information চাওয়া হবে না।
+- Research business pages.
+- Participate in relevant business communities.
+- Identify businesses with potential operational challenges.
+- Build relationships with business owners.
 
-# 11. Initial Validation Targets
+**Google Maps and Business Directories**
 
-প্রথম পর্যায়ে আমাদের লক্ষ্য হবে Market এবং Customer Problem সম্পর্কে বাস্তব ধারণা অর্জন করা।
+- Discover businesses by industry and location.
+- Build prospect lists.
+- Research business websites and public information.
 
-প্রস্তাবিত Initial Targets:
+**Professional Networks and Referrals**
 
-| Activity | Target |
+- Connect with entrepreneurs and existing professional contacts.
+- Request relevant introductions.
+- Explore referral opportunities.
+
+**Partnerships**
+
+- Web development agencies.
+- Digital marketing agencies.
+- CRM consultants.
+- IT service providers.
+- Software implementation specialists.
+
+Channel priorities will be determined by lead quality and customer acquisition results.
+
+### 9.2 Initial Acquisition Process
+
+Our initial process will be:
+
+1. Research potential businesses.
+2. Build a qualified prospect list.
+3. Review their public business information.
+4. Identify a possible operational challenge.
+5. Send personalized outreach.
+6. Arrange a discovery conversation.
+7. Document the customer's workflow and problems.
+8. Evaluate automation opportunities.
+9. Prepare a relevant demonstration when justified.
+10. Propose a limited pilot project.
+
+The objective is to start useful business conversations, not send mass promotional messages.
+
+## 10. Customer Discovery and Problem Validation
+
+Customer discovery will guide our business and product decisions.
+
+We will understand customer workflows before deciding what to build.
+
+### 10.1 Discovery Topics
+
+Our conversations may cover:
+
+**Business Background**
+
+- Business type and operating model.
+- Main products or services.
+- Customer channels.
+- Team structure.
+
+**Operational Workflow**
+
+- How customer inquiries are handled.
+- How orders or requests are processed.
+- How information is recorded.
+- Which tools are used.
+- Which activities require manual coordination.
+
+**Business Challenges**
+
+- Repetitive work.
+- Delayed processes.
+- Common mistakes.
+- Manual data handling.
+- Communication gaps.
+- Operational bottlenecks.
+
+**Automation Opportunities**
+
+- Tasks the business wants to simplify.
+- Expected business improvements.
+- Technical requirements.
+- Existing tools and integrations.
+- Concerns about automation.
+
+### 10.2 Problem Validation Principles
+
+A potential problem should be evaluated based on:
+
+- How frequently it occurs.
+- How much time or effort it consumes.
+- Its impact on the business.
+- Whether the workflow can be automated reliably.
+- Whether the customer is willing to pay for a solution.
+- Whether a similar solution could help other businesses.
+
+We will avoid building solutions based only on assumptions or isolated feature requests.
+
+### 10.3 Customer Research Targets
+
+Our initial planning targets are:
+
+| Activity | Initial Target |
 |---|---:|
-| Business Lead Research | ৩০–৫০ |
-| Personalized Outreach | ২০–৩০ |
-| Initial Conversations | ৮–১০ |
-| Detailed Discovery | ৫–৮ |
-| Demo Solutions | ২–৩ |
-| Pilot Customers | ১–২ |
+| Business Lead Research | 30–50 |
+| Personalized Outreach | 20–30 |
+| Initial Conversations | 8–10 |
+| Detailed Discovery Interviews | 5–8 |
+| Demonstrations | 2–3 |
+| Pilot Opportunities | 1–2 |
 
-এগুলো আমাদের প্রাথমিক পরিকল্পনার Target, নিশ্চিত ফলাফল নয়।
+These are planning targets, not guaranteed outcomes.
 
-প্রয়োজন অনুযায়ী বাস্তব অভিজ্ঞতার ভিত্তিতে Target পরিবর্তন করা হবে।
+We will adjust them based on actual response rates, customer availability, and research quality.
 
-# 12. Pilot Project Strategy
+## 11. Pilot Project Strategy
 
-কোনো Solution তৈরি করার পর সরাসরি বড় Investment না করে প্রথমে সীমিত পরিসরে Pilot Project পরিচালনা করব।
+Once a promising problem has been validated, we will test a small automation solution through a controlled pilot.
 
-Pilot হতে পারে:
+A pilot should have:
 
-- Free Pilot।
-- Low-cost Pilot।
-- Paid Pilot।
+- One clearly defined business problem.
+- A limited workflow.
+- Agreed deliverables.
+- A defined testing period.
+- Clear responsibilities.
+- Measurable success criteria.
+- Appropriate access permissions.
+- A documented feedback process.
 
-তবে Free Pilot-এর Scope এবং Duration নির্দিষ্ট থাকবে।
+Potential pilot arrangements include:
 
-প্রস্তাবিত Pilot Duration: ১৪–৩০ দিন।
+- Free pilot with a limited scope.
+- Low-cost pilot.
+- Paid pilot.
 
-Pilot-এর সময় যাচাই করব:
+The pilot duration will be agreed according to the complexity of the workflow. Small initial pilots will generally follow the short testing approach described in the Pilot Project Plan.
 
-- Automation সঠিকভাবে কাজ করছে কি না।
-- Customer-এর সময় কতটা বাঁচছে।
-- Manual Work কতটা কমছে।
-- Error Rate কেমন।
-- Employee এবং Customer Experience কেমন।
-- Solution-এর Maintenance Cost কত।
-- Customer নিয়মিত ব্যবহার করতে আগ্রহী কি না।
-- Customer এর জন্য Payment করতে প্রস্তুত কি না।
+During a pilot, we will evaluate:
 
-Pilot শেষে ফলাফল বিশ্লেষণ করে পরবর্তী সিদ্ধান্ত নেওয়া হবে।
+- Workflow reliability.
+- Processing time.
+- Manual effort saved.
+- Error rate.
+- Human intervention requirements.
+- User experience.
+- Operating costs.
+- Customer satisfaction.
 
-# 13. Revenue Strategy
+A technically successful demonstration does not automatically prove commercial value.
 
-আমাদের Revenue Model একাধিক উৎসের ওপর ভিত্তি করে তৈরি হবে।
+We will use actual results and customer feedback to decide whether to improve, expand, commercialize, or stop a solution.
 
-## Initial Revenue Sources
+## 12. Revenue Strategy
 
-1. Automation Setup Fee।
-2. Custom Development Fee।
-3. Monthly Maintenance Fee।
-4. Technical Support Fee।
-5. API এবং AI Usage Fee।
-6. Integration Service Fee।
+Our revenue strategy will evolve with the business.
 
-## Future Revenue Sources
+### 12.1 Initial Revenue Sources
 
-1. SaaS Subscription।
-2. Usage-based Pricing।
-3. Premium Features।
-4. Enterprise Plans।
-5. Custom Deployment।
-6. Additional Integrations।
+Potential initial revenue sources include:
 
-Pricing নির্ধারণের সময় বিবেচনা করব:
+1. Automation implementation fees.
+2. Custom development fees.
+3. Integration and deployment fees.
+4. Monthly maintenance and support.
+5. Agreed usage-based service charges.
 
-- Customer-এর Business Value।
-- Development Cost।
-- Infrastructure Cost।
-- AI API Cost।
-- Maintenance Cost।
-- Support Requirement।
-- Customer-এর Payment Capacity।
+### 12.2 Future Revenue Sources
 
-শুরুতেই নির্দিষ্ট Pricing অনুমান করে স্থায়ী করব না। Pilot এবং Market Feedback অনুযায়ী Pricing Model নির্ধারণ করব।
+Potential future revenue sources include:
 
-# 14. Technology Direction
+1. SaaS subscriptions.
+2. Usage-based platform pricing.
+3. Premium features.
+4. Enterprise plans.
+5. Custom deployment.
+6. Additional integrations.
+7. Productized automation packages.
 
-আমাদের Technical Background এবং বর্তমান AI Ecosystem বিবেচনায় নিচের Technology-গুলো সম্ভাব্য Option হিসেবে থাকবে।
+### 12.3 Pricing Principles
+
+Pricing will consider:
+
+- Project complexity.
+- Development and implementation effort.
+- Integration requirements.
+- Infrastructure expenses.
+- AI API usage.
+- Testing and deployment.
+- Support and maintenance commitments.
+- Business value delivered.
+- Required profit margin.
+
+We will use transparent pricing and clearly define what is included.
+
+No permanent price list will be established before evaluating actual customer requirements and delivery costs.
+
+Third-party service charges and ongoing usage costs will be communicated separately where applicable.
+
+## 13. Technology Direction
+
+We will maintain a flexible technology strategy and select tools according to the problem being solved.
+
+The following technologies are potential options, not finalized standards.
 
 | Category | Potential Technologies |
 |---|---|
 | Frontend | React, Next.js |
 | Backend | Node.js, NestJS |
 | Database | PostgreSQL, MongoDB |
-| AI Models | OpenAI, Gemini, Claude |
-| Automation | n8n, Custom Workflow Engine |
-| Agent Framework | LangGraph, Custom Runtime |
-| Vector Database | pgvector, Qdrant |
-| Integration | REST API, Webhook |
-| Messaging | WhatsApp API, Messenger, Web Chat |
-| Deployment | Docker, VPS, Cloud Infrastructure |
+| AI Providers | OpenAI, Google Gemini, Anthropic |
+| Workflow Automation | n8n, Make, Zapier |
+| Agent Frameworks | LangGraph, custom runtimes |
+| Vector Databases | pgvector, Qdrant |
+| Integration | REST APIs, Webhooks, OAuth |
+| Messaging | Approved WhatsApp APIs, Messenger integrations, Web Chat |
+| Infrastructure | Docker, VPS, Cloud Infrastructure |
 
-এগুলো প্রাথমিক Technology Direction, Final Architecture নয়।
+Technology selection will consider:
 
-প্রতিটি Project-এর Requirement, Security, Cost এবং Scalability অনুযায়ী Technology নির্বাচন করা হবে।
+- Functional requirements.
+- Integration availability.
+- Reliability.
+- Security.
+- Data privacy.
+- Development effort.
+- Operating cost.
+- Scalability.
+- Maintenance requirements.
 
-# 15. Development Philosophy
+We will avoid adopting technologies simply because they are popular or technically interesting.
 
-আমাদের Development Philosophy হবে:
+## 14. Development Principles
 
-**Build Based on Validated Problems, Not Assumptions.**
+Our development approach will follow these principles:
 
-আমরা নিচের Principles অনুসরণ করব:
+**Problem Before Technology**
 
-- আগে Problem বুঝব, পরে Solution তৈরি করব।
-- প্রয়োজন ছাড়া Complex Architecture তৈরি করব না।
-- Reusable এবং Maintainable Code লিখব।
-- Security এবং Data Privacy শুরু থেকেই বিবেচনায় রাখব।
-- প্রতিটি Automation-এর Performance Monitor করব।
-- Error Handling এবং Logging নিশ্চিত করব।
-- Human Approval প্রয়োজন এমন জায়গায় তা রাখব।
-- Customer Feedback অনুযায়ী Product উন্নত করব।
-- বাস্তব Customer ব্যবহার না করলে কোনো Feature-কে সফল বলে ধরে নেব না।
+Understand and validate the business problem before selecting a technical solution.
 
-# 16. Initial Execution Roadmap
+**Minimum Viable Implementation**
 
-## Phase 1: Business Foundation
+Build the smallest useful solution that can demonstrate and deliver the required value.
 
-- Business Planning Document তৈরি।
-- Business Model নির্ধারণ।
-- Target Market সম্পর্কে প্রাথমিক ধারণা তৈরি।
-- Documentation Structure তৈরি।
-- Initial Business Decisions সংরক্ষণ।
+**Reliability and Maintainability**
 
-## Phase 2: Market Research
+Use clear architecture, validation, error handling, logging, testing, and documentation.
 
-- বিভিন্ন Industry-এর Business Research।
-- সম্ভাব্য Lead List তৈরি।
-- Existing Business Workflow পর্যবেক্ষণ।
-- Common Operational Problem খুঁজে বের করা।
+**Security by Design**
 
-## Phase 3: Customer Acquisition
+Consider access controls, data handling, credential protection, and privacy from the beginning.
 
-- Facebook এবং LinkedIn থেকে Lead Collection।
-- Personalized Outreach।
-- Business Owner-এর সঙ্গে Conversation।
-- Discovery Interview।
-- Customer Problem Documentation।
+**Human Oversight**
 
-## Phase 4: Problem Validation
+Keep human approval where actions have financial, legal, operational, or customer-impact consequences.
 
-- Common Problem Categorization।
-- Problem Frequency Analysis।
-- Business Impact Analysis।
-- Willingness-to-pay যাচাই।
-- Initial Solution Selection।
+**Reusable Components**
 
-## Phase 5: Demo & Pilot
+Extract common functionality when repeated requirements justify the investment.
 
-- Selected Problem-এর Demo তৈরি।
-- Pilot Customer নির্বাচন।
-- Automation Implement।
-- Performance Measurement।
-- Customer Feedback সংগ্রহ।
+**Continuous Improvement**
 
-## Phase 6: Service Development
+Use customer feedback, operational results, and technical observations to improve solutions.
 
-- Initial Paid Service তৈরি।
-- Reusable Workflow তৈরি।
-- Service Delivery Process নির্ধারণ।
-- Pricing এবং Maintenance Model তৈরি।
+## 15. Business Operations and Delivery
 
-## Phase 7: Product Development
+As the business grows, we will establish consistent internal processes for:
 
-- Common Solution শনাক্ত।
-- Product Requirements তৈরি।
-- Reusable Architecture তৈরি।
-- SaaS Platform-এর প্রয়োজনীয়তা যাচাই।
-- ধাপে ধাপে Product Development।
+- Lead and prospect management.
+- Customer discovery.
+- Problem qualification.
+- Proposal preparation.
+- Scope and requirement management.
+- Project planning.
+- Development and testing.
+- Deployment and handover.
+- Client communication.
+- Support and maintenance.
+- Financial and expense tracking.
+- Business decision documentation.
 
-# 17. Key Success Metrics
+Each client project should have a documented scope, responsible contact, expected deliverables, timeline, and commercial agreement.
 
-আমরা শুধু কতগুলো Automation তৈরি করেছি তা দিয়ে Business Success পরিমাপ করব না।
+We will not accept work that cannot be delivered within our technical, operational, or financial capabilities.
 
-Customer এবং Business Value পরিমাপ করব।
+## 16. Initial Execution Roadmap
 
-## Customer Metrics
+Our execution roadmap will prioritize market validation and the first paying customer.
 
-- Customer-এর সময় কতটা বাঁচছে।
-- Manual Task কতটা কমছে।
-- Automation Success Rate।
-- Error Rate।
-- Customer Satisfaction।
-- Customer Retention।
+### Phase 1 — Business Foundation
 
-## Business Metrics
+- Establish the business strategy.
+- Maintain the central planning documents.
+- Define initial operating principles.
+- Record important business decisions.
 
-- Qualified Leads।
-- Discovery Conversations।
-- Paid Customers।
-- Monthly Recurring Revenue (MRR)।
-- Customer Acquisition Cost (CAC)।
-- Average Revenue per Customer।
-- Gross Margin।
-- Churn Rate।
-- Support Cost per Customer।
-- AI এবং Infrastructure Cost।
+### Phase 2 — Market Research
 
-# 18. Current Strategic Decisions
+- Research potential industries.
+- Identify business segments.
+- Build an initial prospect list.
+- Study existing workflows and automation alternatives.
+- Identify possible operational challenges.
 
-এখন পর্যন্ত আমাদের আলোচনার ভিত্তিতে গৃহীত প্রাথমিক সিদ্ধান্তগুলো:
+### Phase 3 — Customer Acquisition
 
-| Topic | Current Decision |
+- Qualify potential prospects.
+- Conduct personalized outreach.
+- Arrange discovery conversations.
+- Build relationships with relevant decision-makers.
+
+### Phase 4 — Problem Validation
+
+- Document customer workflows.
+- Categorize recurring problems.
+- Evaluate business impact.
+- Assess automation feasibility.
+- Identify willingness to pay.
+- Select a promising opportunity.
+
+### Phase 5 — Demonstration and Pilot
+
+- Define the pilot scope.
+- Prepare a working demonstration.
+- Obtain customer approval.
+- Test the automation in a controlled environment.
+- Measure performance and collect feedback.
+
+### Phase 6 — Service Development
+
+- Convert successful work into a paid service.
+- Improve delivery processes.
+- Identify reusable modules.
+- Establish support and maintenance arrangements.
+
+### Phase 7 — Product Development
+
+- Identify repeated customer requirements.
+- Define product requirements.
+- Evaluate shared infrastructure.
+- Validate product-market demand.
+- Develop product capabilities incrementally.
+
+Progression between phases will depend on evidence and business readiness, not simply the passage of time.
+
+## 17. Key Success Metrics
+
+We will evaluate business performance through customer, delivery, financial, and operational indicators.
+
+### 17.1 Customer Acquisition Metrics
+
+- Qualified Leads.
+- Outreach Response Rate.
+- Discovery Conversations.
+- Discovery-to-Proposal Conversion.
+- Proposal-to-Won Conversion.
+- Customer Acquisition Cost (CAC).
+
+### 17.2 Delivery Metrics
+
+- Project Delivery Time.
+- Workflow Success Rate.
+- Automation Error Rate.
+- Manual Intervention Rate.
+- Time Saved.
+- Integration Reliability.
+- Support Requests.
+
+### 17.3 Financial Metrics
+
+- Project Revenue.
+- Monthly Recurring Revenue (MRR).
+- Average Project Value.
+- Gross Margin.
+- Operating Expenses.
+- AI and Infrastructure Costs.
+- Customer Retention.
+- Customer Lifetime Value (LTV), when sufficient data is available.
+
+### 17.4 Customer Value Metrics
+
+- Measured reduction in manual effort.
+- Improvement in processing time.
+- Reduction in avoidable errors.
+- Customer satisfaction.
+- Continued usage.
+- Repeat business.
+
+We will establish baselines before making claims about improvements.
+
+## 18. Current Strategic Decisions
+
+The following principles represent the current business direction.
+
+| Area | Current Direction |
 |---|---|
 | Business Type | AI Automation Business |
-| Initial Strategy | Service First |
-| Long-term Direction | Product-based SaaS |
-| Initial Market | Bangladesh |
-| Customer Acquisition | Online-first |
-| Initial Research | Multiple Industries |
-| Customer Discovery | ৮–১০টি Business-এর সঙ্গে কথা বলা |
-| Development Approach | Problem Validation First |
-| Initial Delivery | Custom Automation Service |
-| Pilot Strategy | Free, Low-cost অথবা Paid |
-| Data Ownership | Customer-controlled |
-| Deployment | Hosted, Customer-owned এবং Hybrid |
-| Long-term Product | AI Automation Platform |
+| Initial Business Model | Service First |
+| Long-Term Direction | Productized Solutions and SaaS |
+| Market Strategy | Global-ready from day one |
+| Initial Geographic Priority | To be determined through market research |
+| Customer Acquisition | Online-first, supported by networking and referrals |
+| Industry Selection | Research multiple industries before prioritizing |
+| Development Approach | Problem validation before major development |
+| Initial Delivery Model | Custom automation services |
+| Pilot Approach | Limited-scope, measurable testing |
+| Data Protection | Customer data ownership and controlled access |
+| Deployment Options | Customer-owned, hosted, or hybrid where feasible |
 
-# 19. Pending Decisions
+These principles will guide planning and execution until new evidence justifies a change.
 
-নিচের বিষয়গুলো এখনো Final করা হয়নি:
+## 19. Pending Strategic Decisions
 
-- Final Business Name।
-- Brand Identity।
-- প্রথমে কোন Industry-কে Target করা হবে।
-- প্রথম Commercial Solution কী হবে।
-- Service Pricing।
-- Initial Investment এবং Budget।
-- Team Structure।
-- Final Technology Stack।
-- Hosting এবং Infrastructure Architecture।
-- SaaS Platform-এর Final Scope।
-- Business Registration এবং Legal Structure।
+The following matters remain open and must be resolved through research, customer feedback, or formal evaluation.
 
-এসব সিদ্ধান্ত Market Research, Customer Feedback এবং বাস্তব অভিজ্ঞতার ভিত্তিতে নেওয়া হবে।
+- Final business name and brand identity.
+- Initial target industry.
+- Specific Ideal Customer Profile.
+- First commercial automation solution.
+- Final service packages.
+- Pricing structure.
+- Initial operating budget.
+- Preferred standard technology stack.
+- Hosting and infrastructure approach.
+- Support and maintenance model.
+- Legal and business registration requirements.
+- Conditions for investing in a SaaS platform.
 
-# 20. Immediate Next Steps
+Pending decisions must not be treated as finalized commitments.
 
-আমাদের পরবর্তী কাজের ক্রম:
+## 20. Immediate Priorities
 
-1. এই Business Planning Document GitHub Repository-তে সংরক্ষণ।
-2. Client Acquisition, Lead Generation এবং Discovery Playbook তৈরি।
-3. সম্ভাব্য Business Lead সংগ্রহ।
-4. Business Owner-এর সঙ্গে যোগাযোগ শুরু।
-5. Customer Discovery সম্পন্ন।
-6. Common Problem চিহ্নিত।
-7. প্রথম Pilot Solution নির্বাচন।
-8. Demo এবং Pilot পরিচালনা।
+The immediate priorities are:
 
-# 21. Final Strategic Direction
+1. Complete the initial market research.
+2. Identify promising customer segments.
+3. Build a qualified prospect list.
+4. Begin personalized outreach.
+5. Conduct customer discovery interviews.
+6. Document and categorize real business problems.
+7. Select one validated automation opportunity.
+8. Build a small demonstration.
+9. Secure and execute the first pilot.
+10. Evaluate the results and pursue the first paying engagement.
 
-আমাদের লক্ষ্য শুরুতেই একটি বড় Software Platform তৈরি করা নয়।
+Our immediate focus is customer validation and the first successful business engagement—not building a large software platform.
 
-আমরা প্রথমে বাস্তব ব্যবসার সমস্যা বুঝব, তাদের সঙ্গে কাজ করব এবং এমন Automation Solution তৈরি করব যার বাস্তব Business Value আছে।
+## 21. Related Documents
 
-প্রতিটি Customer Project থেকে আমরা শিখব:
+The following documents define the detailed processes that support this business plan.
 
-- কোন Problem বারবার দেখা যাচ্ছে।
-- কোন Solution একাধিক Business-এ ব্যবহার করা যায়।
-- কোন Automation-এর জন্য Customer Payment করতে আগ্রহী।
-- কোন Solution Maintain এবং Scale করা সম্ভব।
+| Document | Purpose |
+|---|---|
+| [02 — Market Research](02-market-research.md) | Research industries, evaluate opportunities, and validate market demand |
+| [03 — Client Acquisition Playbook](03-client-acquisition-playbook.md) | Generate leads, qualify prospects, and initiate customer conversations |
+| [04 — Customer Discovery](04-customer-discovery.md) | Understand business workflows and identify operational problems |
+| [05 — Pilot Project Plan](05-pilot-project-plan.md) | Plan, execute, and evaluate controlled pilot projects |
+| [06 — Product Development Roadmap](06-product-development-roadmap.md) | Develop and improve validated automation solutions |
+| [07 — Business Growth Strategy](07-business-growth-strategy.md) | Build repeatable services, revenue, and long-term growth |
+| [08 — Client Handling Playbook](08-client-handling-playbook.md) | Manage customer relationships and service delivery |
 
-এই অভিজ্ঞতার ভিত্তিতে ধীরে ধীরে Custom Automation Service-কে Reusable Product এবং পরবর্তীতে একটি Scalable AI Automation SaaS Platform-এ রূপান্তর করব।
+Important strategic decisions are maintained in:
+
+`decisions/business-decisions.md`
+
+## 22. Final Strategic Direction
+
+We will build this business through practical execution and continuous learning.
+
+Our first objective is to understand businesses, identify meaningful operational problems, and secure an opportunity to solve one of those problems.
+
+We will use service delivery and pilot projects to gain experience, generate initial revenue, and validate which solutions customers are willing to pay for.
+
+As repeated needs become clear, we will standardize our services, develop reusable components, and gradually explore product opportunities.
+
+We will invest in a scalable AI Automation Platform only when customer demand, technical feasibility, and business economics justify the investment.
 
 **Our Core Strategy:**
 
-**Understand Problems → Validate Demand → Build Solutions → Deliver Value → Standardize → Scale**
+**Understand Problems → Validate Demand → Build Solutions → Deliver Measurable Value → Standardize → Scale**
 
 ---
 
-**Document Status:** Initial Strategic Foundation  
-**Version:** 1.0  
-**Next Document:** Client Acquisition, Lead Generation & Discovery Playbook  
-**Last Updated:** 28 November 2026
+**Document ID:** 01  
+**Document Version:** 1.1  
+**Document Status:** Draft for Review  
+**Last Updated:** 2026-11-29
