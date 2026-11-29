@@ -879,6 +879,8 @@ The implementation process is defined in:
 
 ## 18. Related Documents
 
+**Operational Template:** [Customer Discovery Template](templates/customer-discovery-template.md)
+
 The following documents support this customer discovery process.
 
 | Document | Purpose |
