@@ -1,530 +1,1188 @@
-# 05 — Pilot Project Plan
+# Pilot Project Plan
 
 **Project:** AI Automation Startup  
-**Document:** Pilot Project Plan  
-**Version:** 1.0  
-**Status:** Initial Strategy  
-**Purpose:** Validate automation solutions through small, controlled real-world projects.
+**Document ID:** 05  
+**Document Version:** 1.1  
+**Document Status:** Draft for Review  
+**Created:** 2026-11-29  
+**Last Updated:** 2026-11-29  
+**Primary Objective:** Validate Automation Solutions Through Controlled Real-World Testing
 
 ---
 
 ## 1. Purpose
 
-A Pilot Project is a small-scale implementation of an automation solution with a selected business.
+The purpose of this document is to establish a structured process for planning, implementing, testing, and evaluating pilot projects.
 
-The purpose is to verify whether our proposed automation can solve a real business problem, work reliably in the client's environment, and deliver measurable value.
+A pilot project is a limited real-world implementation designed to determine whether a proposed automation solution can solve a validated business problem and deliver measurable value.
 
-We will not begin with a large system or a complex implementation.
+It provides an opportunity to evaluate technical feasibility, workflow reliability, customer experience, operational impact, and commercial potential before investing in a larger implementation.
 
-Instead, we will select one specific business problem, build a limited solution, test it with real workflows under controlled conditions, and collect feedback.
+We will not begin with a large system or attempt to automate an entire business process unless the requirements and evidence justify doing so.
 
-**Core Principle:** Start small, validate with real users, measure the results, and improve before scaling.
+Instead, we will select one specific problem, define a limited scope, build a working solution, test it with the customer, and evaluate the results.
+
+This document defines how we will:
+
+1. Select suitable pilot opportunities.
+2. Agree on the project scope and responsibilities.
+3. Document the existing business process.
+4. Establish measurable success criteria.
+5. Design and implement a limited automation.
+6. Conduct internal and customer testing.
+7. Monitor pilot performance.
+8. Collect customer feedback.
+9. Evaluate business and technical results.
+10. Decide whether to improve, expand, commercialize, or stop the solution.
+
+**Core Principle: Validate business value through controlled implementation and measurable results before scaling.**
 
 ## 2. Pilot Project Objectives
 
-The primary objectives are:
+Every pilot should have clearly defined objectives.
 
-1. Validate whether the selected automation idea works in practice.
-2. Understand how the solution fits into the client's existing workflow.
-3. Measure the time, effort, and operational improvements.
-4. Identify technical limitations and unexpected issues.
-5. Collect feedback from the client and actual users.
-6. Evaluate whether the solution is worth improving or expanding.
-7. Determine whether the solution can be reused for other businesses.
+### 2.1 Business Validation
 
-## 3. Pilot Project Scope
+- Confirm that the solution addresses the problem identified during customer discovery.
+- Evaluate whether the proposed workflow fits the customer's operations.
+- Determine whether the customer considers the improvement valuable.
+- Identify any operational limitations.
 
-Every pilot project must have a clearly defined and limited scope.
+### 2.2 Technical Validation
 
-### 3.1 Initial Scope
+- Verify that required integrations work correctly.
+- Evaluate automation reliability.
+- Identify errors and unexpected behavior.
+- Assess processing time and operating costs.
+- Understand maintenance requirements.
 
-- One selected client or business.
-- One specific business problem.
-- One small workflow or operational process.
-- Limited integrations and automation steps.
-- A short testing period.
-- Clearly defined success criteria.
+### 2.3 User Validation
 
-### 3.2 Example Use Cases
+- Determine whether employees can understand and use the solution.
+- Collect feedback from the people involved in the workflow.
+- Identify usability problems.
+- Evaluate the level of human intervention required.
 
-| Business Problem | Pilot Automation |
-|---|---|
-| Manual order collection | Capture order information from a form |
-| Repeated customer questions | Basic AI-powered FAQ assistant |
-| Manual lead management | Automatically save incoming leads to a spreadsheet or CRM |
-| Missed customer follow-ups | Automated follow-up reminders |
-| Manual reporting | Automatically generate a basic daily report |
-| Appointment management | Capture appointment requests and send confirmations |
+### 2.4 Commercial Validation
 
-These are examples, not commitments. The actual pilot must be selected based on validated customer needs.
+- Understand whether the customer is willing to continue using the solution.
+- Evaluate implementation and maintenance costs.
+- Determine whether the customer is willing to pay.
+- Identify opportunities for a larger engagement.
+- Assess whether the solution could be reused for similar businesses.
 
-### 3.3 What Is Not Included Initially
+A pilot should produce evidence that supports a business decision, not merely demonstrate that the software runs successfully.
 
-Unless explicitly agreed, the pilot will not include:
+## 3. Pilot Project Principles
 
-- A complete business management platform.
-- Multiple unrelated automation workflows.
-- Large-scale system migrations.
-- Complex custom dashboards.
-- Unnecessary third-party integrations.
-- Fully autonomous actions involving financial or sensitive business decisions.
-- Unlimited revisions or ongoing development.
+All pilot projects should follow these principles.
 
-Any additional requirement must be evaluated separately.
+### 3.1 Problem-First Implementation
 
-## 4. Pilot Project Selection
+A pilot must be connected to a real business problem that has been investigated through customer discovery.
 
-Before starting a pilot, evaluate the selected problem.
+We will not select a pilot simply because a technology or integration is interesting.
 
-### Selection Criteria
+### 3.2 Limited Scope
+
+Each initial pilot should focus on one customer and one clearly defined workflow or use case.
+
+The scope should be small enough to implement, test, monitor, and evaluate within an agreed period.
+
+### 3.3 Measurable Outcomes
+
+Success criteria must be established before testing begins.
+
+Where possible, we will compare the automated workflow against the customer's existing process.
+
+### 3.4 Controlled Execution
+
+Testing should begin in a controlled environment and move to limited real-world usage only after necessary checks and approvals are complete.
+
+### 3.5 Human Oversight
+
+Automation should not remove important human decisions without proper justification.
+
+Financial transactions, order confirmations, external commitments, sensitive data changes, and other consequential actions should require appropriate human approval.
+
+### 3.6 Transparent Communication
+
+We will explain the solution's capabilities, limitations, risks, operating costs, and expected outcomes.
+
+We will not describe an experimental pilot as a fully production-ready system.
+
+## 4. Demonstration vs. Pilot Project
+
+A demonstration and a pilot project serve different purposes.
+
+| Area | Demonstration | Pilot Project |
+|---|---|---|
+| Purpose | Show how a proposed solution works | Validate the solution in a real business workflow |
+| Data | Sample or dummy data | Approved test or limited real business data |
+| Environment | Demonstration environment | Controlled customer environment |
+| Users | Primarily the customer or internal reviewers | Selected customer employees or users |
+| Integrations | May be simulated | Required integrations are tested |
+| Duration | Usually a short session | Agreed testing period |
+| Measurement | Demonstrates functionality | Measures actual performance and business impact |
+| Outcome | Feedback and interest | Evidence for a commercial or implementation decision |
+
+A successful demonstration does not guarantee that a pilot will succeed.
+
+Similarly, a successful pilot does not automatically mean the solution is ready for unrestricted production use.
+
+## 5. Pilot Project Selection
+
+Not every identified problem should become a pilot project.
+
+Before committing development time, evaluate the opportunity.
+
+### 5.1 Entry Criteria
+
+A pilot should generally meet the following conditions:
+
+- The customer has confirmed the problem.
+- The current workflow is sufficiently understood.
+- The proposed solution has a clear purpose.
+- The scope can be limited.
+- Required integrations appear technically accessible.
+- The customer is willing to participate.
+- The required data and access can be obtained with permission.
+- Success can be measured.
+- The project can be delivered within our capabilities.
+- Commercial and security requirements are understood.
+
+### 5.2 Opportunity Evaluation
+
+Use the following criteria before approving a pilot.
 
 | Criteria | Evaluation |
 |---|---|
-| Problem Validation | Has the client confirmed that this is a real problem? |
-| Business Impact | Does solving it provide meaningful value? |
-| Automation Feasibility | Can we implement it reliably? |
-| Scope | Can it be completed within a small pilot? |
-| Data Availability | Can we access the minimum necessary information with permission? |
-| Client Commitment | Is the client willing to participate in testing? |
-| Measurability | Can we measure the results? |
-| Repeatability | Could the solution be useful to similar businesses? |
+| Problem Validation | Is there sufficient evidence of a real business problem? |
+| Business Impact | Could solving it create meaningful value? |
+| Customer Commitment | Is the customer willing to participate? |
+| Automation Feasibility | Can the workflow be automated responsibly? |
+| Scope | Can the pilot remain limited and manageable? |
+| Data Availability | Can required information be accessed with permission? |
+| Integration Readiness | Are required APIs and systems available? |
+| Measurement | Can the results be compared with a baseline? |
+| Commercial Potential | Is there a realistic path to paid implementation? |
+| Risk | Can security and operational risks be managed? |
 
-A pilot should not begin until the problem, scope, responsibilities, and expected outcomes are clear.
+The Market Research document's opportunity scoring framework may support this assessment.
 
-## 5. Pilot Project Execution Process
+A high score alone is not sufficient to approve a pilot. Customer commitment, implementation feasibility, and risk must also be considered.
 
-### Step 1 — Client Selection and Agreement
+## 6. Pilot Project Scope
 
-Select a business that:
+Each pilot must have a clearly documented scope.
 
-- Has a clearly identified operational problem.
-- Understands the proposed pilot.
-- Is interested in testing the solution.
-- Can provide reasonable access to the required workflow.
-- Is willing to provide feedback.
+### 6.1 Recommended Initial Scope
 
-Before development, agree on:
+An initial pilot should ideally include:
 
-- The problem being addressed.
-- The exact pilot scope.
-- The expected deliverables.
-- The testing period.
-- The client's responsibilities.
-- Data access and privacy requirements.
-- Any pilot fees or expenses.
-- Support and communication arrangements.
+- One customer.
+- One validated business problem.
+- One primary workflow.
+- A limited number of users.
+- Required minimum integrations.
+- A defined testing period.
+- Measurable success criteria.
+- Agreed responsibilities.
+- A documented completion decision.
 
-Obtain explicit approval before accessing systems, data, or business accounts.
+### 6.2 Potential Pilot Use Cases
 
-### Step 2 — Document the Existing Process
+| Business Area | Example Pilot |
+|---|---|
+| Order Management | Capture order information from an approved form and organize it in a spreadsheet |
+| Customer Support | Prepare responses to frequently asked questions using approved business information |
+| Lead Management | Capture incoming leads and store them in an approved CRM |
+| Customer Follow-up | Generate reminders for pending customer conversations |
+| Reporting | Generate a basic daily operational report |
+| Inventory | Notify employees when stock reaches an agreed threshold |
+| Document Processing | Extract selected fields from approved business documents |
+| Scheduling | Capture appointment requests and notify responsible employees |
 
-Before automating anything, document how the client currently performs the selected task.
+These are examples. The actual pilot must be based on a validated customer requirement.
 
-Record:
+### 6.3 Scope Exclusions
 
-1. What triggers the process?
-2. Who performs the task?
-3. Which tools or platforms are used?
-4. What information is required?
-5. What steps are performed?
-6. How long does the process usually take?
-7. Where do errors or delays occur?
-8. What happens when something goes wrong?
+Unless explicitly agreed, an initial pilot will not include:
 
-This becomes the baseline for comparing the automated workflow.
+- Complete business process replacement.
+- A full business management platform.
+- Multiple unrelated automation workflows.
+- Large-scale data migration.
+- Extensive dashboard development.
+- Unlimited customization.
+- Unrestricted access to business systems.
+- Unapproved communication with customers.
+- Autonomous financial or other high-impact actions.
+- Unlimited revisions or support.
 
-**Example: Manual Order Collection**
+Any additional requirement must go through scope review and approval.
 
-Current workflow:
+### 6.4 Scope Definition Template
 
-1. Customer sends an order through a business page.
-2. Employee reads the message.
-3. Employee manually collects customer details.
-4. Employee enters the information into a spreadsheet.
-5. Employee confirms the order.
-
-Potential automated workflow:
-
-1. Customer submits an order form.
-2. Automation captures the submitted information.
-3. Information is validated.
-4. The order is saved to the approved spreadsheet or system.
-5. The employee receives a notification.
-6. Employee reviews and confirms the order.
-
-The automated workflow should preserve necessary human approval steps.
-
-### Step 3 — Define the Pilot Requirements
-
-Translate the identified problem into a small technical requirement.
-
-Document:
-
-- Trigger or starting event.
-- Required input data.
-- Processing steps.
-- AI components, if needed.
-- External integrations.
-- Expected output.
-- Error-handling behavior.
-- Human approval requirements.
-- Security and access restrictions.
-
-Example:
-
-**Pilot:** Automated Order Information Capture
+Every pilot proposal should specify:
 
 | Item | Description |
 |---|---|
-| Trigger | Customer submits an order form |
-| Input | Customer and order information |
-| Processing | Validate and organize submitted data |
-| Output | Save the order in an approved spreadsheet |
-| Notification | Notify the responsible employee |
-| Human Review | Employee confirms the order |
-| Failure Handling | Notify the employee if processing fails |
+| Pilot Name | Name of the automation project |
+| Business Problem | Problem being addressed |
+| Current Workflow | Existing process |
+| Proposed Workflow | Planned automated process |
+| Included Features | Features covered by the pilot |
+| Excluded Features | Work explicitly outside the scope |
+| Integrations | Required systems and services |
+| Users | People participating in testing |
+| Testing Period | Agreed pilot duration |
+| Deliverables | Items to be delivered |
+| Success Criteria | Conditions for evaluating results |
+| Responsibilities | Customer and implementation responsibilities |
 
-### Step 4 — Build a Small Automation Demo
+The scope must be approved before development begins.
 
-Build the minimum working version required to demonstrate the proposed workflow.
+## 7. Pilot Project Roles and Responsibilities
+
+Every pilot should have clearly assigned responsibilities.
+
+### 7.1 Our Responsibilities
+
+We will:
+
+- Understand and document the selected problem.
+- Prepare the technical implementation plan.
+- Define measurable success criteria with the customer.
+- Develop the agreed automation.
+- Conduct internal testing.
+- Implement appropriate security controls.
+- Obtain necessary integration approvals.
+- Monitor the pilot within the agreed scope.
+- Communicate issues and limitations.
+- Collect feedback.
+- Prepare the final results report.
+
+### 7.2 Customer Responsibilities
+
+The customer should:
+
+- Explain the existing workflow.
+- Confirm the business requirements.
+- Assign an authorized contact person.
+- Provide approved access to required systems.
+- Provide appropriate test data.
+- Review the demonstration.
+- Participate in testing.
+- Report unexpected behavior.
+- Review the results.
+- Provide timely feedback and decisions.
+
+### 7.3 Responsibility Agreement
+
+Before implementation, confirm:
+
+- Who approves technical access?
+- Who provides the required information?
+- Who reviews the workflow?
+- Who participates in testing?
+- Who makes final business decisions?
+- Who receives issue notifications?
+- Who approves completion?
+
+There should be one clearly identified primary contact on each side.
+
+## 8. Pilot Execution Process
+
+Every pilot should follow a consistent implementation lifecycle.
+
+### Step 1 — Select the Pilot Customer
+
+Select a customer whose problem is sufficiently understood and whose requirements match our capabilities.
+
+Confirm:
+
+- The business problem.
+- Customer interest.
+- Operational relevance.
+- Technical feasibility.
+- Required cooperation.
+- Commercial expectations.
+
+**Expected Output:** A qualified pilot opportunity.
+
+### Step 2 — Confirm Agreement and Scope
+
+Before development, agree on:
+
+- Pilot objectives.
+- Scope and exclusions.
+- Expected deliverables.
+- Timeline.
+- Testing participants.
+- Customer responsibilities.
+- Required access.
+- Data-handling arrangements.
+- Pricing and third-party costs.
+- Support boundaries.
+- Completion criteria.
+
+Obtain written approval through an appropriate agreement or documented confirmation.
+
+**Expected Output:** An approved pilot scope.
+
+### Step 3 — Document the Existing Workflow
+
+Record how the selected task is currently performed.
+
+Understand:
+
+1. What triggers the workflow?
+2. What information is received?
+3. Who performs each step?
+4. Which tools are used?
+5. What decisions are required?
+6. What output is produced?
+7. How long does the process take?
+8. Where do errors or delays occur?
+9. What happens when something goes wrong?
+
+Where practical, collect baseline measurements over a representative period.
+
+**Expected Output:** A documented current-state workflow and baseline.
+
+### Step 4 — Define the Target Workflow
+
+Design the proposed automated process.
+
+Document:
+
+- Workflow trigger.
+- Required inputs.
+- Validation rules.
+- Processing steps.
+- AI components, if required.
+- API and integration requirements.
+- Expected outputs.
+- Notification requirements.
+- Human approval steps.
+- Exception handling.
+- Failure and recovery procedures.
+
+Do not introduce AI where conventional automation can solve the problem more reliably or economically.
+
+**Expected Output:** An approved target workflow and technical requirement.
+
+### Step 5 — Define Success Criteria
+
+Agree on how the pilot will be evaluated.
+
+Examples:
+
+- Reduce average processing time.
+- Reduce repeated manual data entry.
+- Improve workflow consistency.
+- Maintain an acceptable error rate.
+- Reduce missed notifications.
+- Improve employee experience.
+- Demonstrate reliable integration behavior.
+
+Each criterion should have a measurement method.
+
+Avoid vague success statements such as "the automation should work well."
+
+**Expected Output:** A measurable pilot success plan.
+
+### Step 6 — Build the Automation
+
+Develop the minimum implementation required to test the agreed workflow.
 
 Development principles:
 
-- Keep the implementation simple.
-- Use existing tools and APIs where practical.
+- Keep the implementation focused.
+- Use supported APIs and integrations.
+- Use sample data during initial development.
+- Validate input data.
+- Protect credentials.
+- Implement error handling.
+- Add appropriate execution logs.
+- Prevent duplicate processing where practical.
+- Include human approval where required.
 - Avoid unnecessary infrastructure.
-- Use sample or dummy data during initial development.
-- Add basic logging and error handling.
-- Protect API keys and credentials.
-- Restrict access to the minimum required permissions.
-- Keep human approval for important actions.
 
-Possible technology options include:
+**Expected Output:** A working pilot implementation.
 
-- n8n, Make, or Zapier for workflow automation.
-- Node.js for custom backend logic.
-- React or Next.js for a simple interface.
-- PostgreSQL or MongoDB when persistent storage is needed.
-- OpenAI, Gemini, or other suitable AI APIs when AI capabilities are necessary.
-- REST APIs and webhooks for integrations.
+### Step 7 — Conduct Internal Testing
 
-Technology must be selected according to the problem, not simply because it is available.
+Test the automation before connecting it to live customer operations.
 
-### Step 5 — Internal Testing
+Test scenarios should include:
 
-Before involving the client in live testing, test the workflow internally.
-
-Verify:
-
-- Normal input processing.
-- Missing or invalid information.
+- Valid input.
+- Missing input.
+- Invalid input.
+- Unexpected data formats.
 - Duplicate submissions.
 - API failures.
-- Network interruptions.
-- Unexpected data formats.
-- Incorrect AI outputs, if AI is involved.
-- Notification delivery.
-- Access permissions.
-- Logging and error reporting.
+- Network interruption.
+- Incorrect or incomplete AI output.
+- Notification failures.
+- Authorization failures.
+- Recovery after an interrupted process.
 
-Use sample data wherever possible.
+For AI-supported workflows, test uncertain cases and confirm that the system can escalate rather than invent information or perform an unsafe action.
 
-Do not move to live business operations until critical issues are resolved.
+Critical defects must be resolved before live pilot testing.
 
-### Step 6 — Client Testing and Pilot Run
+**Expected Output:** An internally tested implementation and recorded test results.
 
-Once internal testing is complete, begin the controlled pilot with the client.
+### Step 8 — Approve Pilot Readiness
 
-**Recommended initial duration: 1–2 weeks.**
+Before starting the customer pilot, confirm:
+
+- Scope is approved.
+- Internal testing is complete.
+- Critical defects are resolved.
+- Required permissions are configured.
+- Test data is approved.
+- Monitoring is available.
+- Human approval requirements are active.
+- Rollback or manual fallback is documented.
+- Customer participants understand the workflow.
+- Pilot start and end dates are confirmed.
+
+**Expected Output:** Pilot readiness approval.
+
+### Step 9 — Run the Controlled Pilot
+
+Begin testing with the agreed users and limited workflow volume.
 
 During the pilot:
 
-- Observe how the workflow performs.
-- Monitor successful and failed executions.
-- Collect user feedback.
-- Record unexpected behavior.
-- Compare results against the existing process.
-- Fix critical issues within the agreed scope.
+- Monitor automation executions.
+- Record successful and failed runs.
+- Review error logs.
+- Track manual intervention.
+- Collect employee feedback.
+- Compare results with baseline measurements.
+- Document unexpected behavior.
+- Fix issues within the agreed scope.
 
-Start with a limited number of transactions or users if necessary.
+Do not expand the pilot to additional workflows or users without reviewing the impact and obtaining approval.
 
-For workflows involving customer communication, orders, payments, or other consequential actions, maintain appropriate human review and approval.
+**Expected Output:** Real-world pilot observations and performance data.
 
-### Step 7 — Measure Results
+### Step 10 — Review Results and Feedback
 
-Evaluate the pilot using measurable indicators.
+At the end of the testing period:
 
-Possible KPIs include:
+- Compare baseline and pilot results.
+- Review technical reliability.
+- Calculate measured time savings.
+- Assess operating costs.
+- Review user feedback.
+- Identify remaining limitations.
+- Discuss whether the customer wants to continue.
+
+**Expected Output:** A documented pilot evaluation.
+
+### Step 11 — Make the Final Decision
+
+Choose one of the following outcomes:
+
+**Proceed**
+
+The pilot meets the agreed success criteria and there is a justified path to a paid implementation.
+
+**Improve**
+
+The solution demonstrates potential but needs specific corrections or improvements.
+
+**Expand**
+
+The customer wants additional functionality or workflows, subject to a separate scope and commercial agreement.
+
+**Extend Testing**
+
+The existing testing period was insufficient to collect reliable evidence. An extension may be approved with a revised plan.
+
+**Stop**
+
+The solution does not provide sufficient value, is technically unsuitable, or introduces unacceptable risks.
+
+Stopping an unsuccessful pilot is a valid business decision.
+
+## 9. Pilot Requirements and Technical Design
+
+Before implementation, convert the approved workflow into a clear technical specification.
+
+### 9.1 Functional Requirements
+
+Define what the solution must do.
+
+Examples:
+
+- Receive the approved input.
+- Validate required fields.
+- Process the information.
+- Store the expected output.
+- Notify the responsible employee.
+- Record execution status.
+- Escalate exceptions.
+
+### 9.2 Non-Functional Requirements
+
+Define how the solution must operate.
+
+Consider:
+
+- Reliability.
+- Processing time.
+- Availability expectations.
+- Access control.
+- Data privacy.
+- Logging.
+- Recovery behavior.
+- Maintainability.
+- Operating cost.
+
+### 9.3 Example: Order Information Capture
+
+The following example illustrates a limited pilot.
+
+| Component | Description |
+|---|---|
+| Trigger | Customer submits an approved order form |
+| Input | Customer and order information |
+| Validation | Check required fields and accepted formats |
+| Processing | Organize the submitted information |
+| Output | Save the order in an approved spreadsheet |
+| Notification | Notify the responsible employee |
+| Human Review | Employee verifies and confirms the order |
+| Failure Handling | Record the error and notify the responsible employee |
+
+The pilot does not automatically confirm orders, charge customers, or modify inventory unless those actions are explicitly approved and safely included in the scope.
+
+## 10. Baseline Measurement and Success Metrics
+
+A baseline is the measurement of the existing process before automation.
+
+Without a baseline, it may be difficult to determine whether the pilot creates meaningful improvement.
+
+### 10.1 Recommended KPIs
 
 | KPI | Measurement |
 |---|---|
-| Processing Time | Time required to complete one task |
-| Time Saved | Difference between manual and automated processing time |
-| Automation Success Rate | Successfully completed executions |
-| Error Rate | Failed or incorrect executions |
-| Manual Intervention | Number of cases requiring human correction |
-| Response Time | Time taken to respond to a request |
-| User Satisfaction | Feedback from employees and the client |
-| Operational Impact | Improvement in the selected business process |
+| Average Processing Time | Average time to complete the selected task |
+| Time Saved | Difference between baseline and pilot effort |
+| Automation Success Rate | Successful executions divided by total executions |
+| Error Rate | Failed or incorrect results divided by total processed cases |
+| Manual Intervention Rate | Cases requiring manual correction or intervention |
+| Processing Volume | Number of cases handled during the pilot |
+| Notification Reliability | Successful notifications divided by required notifications |
+| User Satisfaction | Feedback from participating employees |
+| Operating Cost | Infrastructure, AI usage, and integration costs |
+| Customer Satisfaction | Customer assessment of the improved workflow |
 
-#### Example: Time-Saving Calculation
+### 10.2 Useful Calculations
 
-Suppose:
+**Time Saved**
 
-- Manual processing takes 5 minutes per order.
-- Automated processing requires 1 minute of human review.
-- The business processes 100 orders.
+\[
+\text{Time Saved} =
+\text{Baseline Manual Effort} -
+\text{Pilot Human Effort}
+\]
 
-Manual effort:
+Pilot human effort should include review, correction, and exception handling.
 
-100 × 5 = 500 minutes.
+**Time Saved Percentage**
 
-Automated human effort:
+\[
+\text{Time Saved \%} =
+\frac{\text{Time Saved}}
+{\text{Baseline Manual Effort}} \times 100
+\]
 
-100 × 1 = 100 minutes.
+**Automation Success Rate**
+
+\[
+\text{Success Rate} =
+\frac{\text{Successful Executions}}
+{\text{Total Executions}} \times 100
+\]
+
+**Error Rate**
+
+\[
+\text{Error Rate} =
+\frac{\text{Failed or Incorrect Results}}
+{\text{Total Processed Cases}} \times 100
+\]
+
+The measurement definitions must remain consistent throughout the pilot.
+
+### 10.3 Illustrative Time-Saving Example
+
+Assume a business processes 100 orders.
+
+Before automation:
+
+- Average manual processing time: 5 minutes per order.
+- Total manual effort: 500 minutes.
+
+During the pilot:
+
+- Average employee review and correction time: 1 minute per order.
+- Total human effort: 100 minutes.
 
 Estimated time saved:
 
 500 − 100 = 400 minutes.
 
-This is an illustrative calculation. Actual results must be measured during the pilot.
+Estimated time saved percentage:
 
-### Step 8 — Collect Client Feedback
+\[
+\frac{400}{500} \times 100 = 80\%
+\]
 
-At the end of the pilot, arrange a feedback discussion.
+This example is illustrative only. Actual improvements must be calculated from measured pilot data.
 
-Ask:
+### 10.4 Define Pilot Targets Before Testing
 
-1. Did the automation solve the original problem?
-2. Was the workflow easy to understand and use?
-3. Did it reduce manual work?
-4. Did you experience any errors or unexpected behavior?
-5. Which part worked best?
-6. What needs improvement?
-7. Would you continue using this solution?
-8. Would you recommend similar automation for other business processes?
+There is no universal success percentage that applies to every automation project.
 
-Record positive feedback, complaints, and requested improvements.
+Before the pilot begins, agree on:
 
-Do not treat a successful technical demonstration as proof of business value. The client's actual experience matters.
+- Expected processing time.
+- Acceptable error rate.
+- Required workflow reliability.
+- Maximum acceptable manual intervention.
+- Expected business improvement.
+- Acceptable operating cost.
+- Minimum user acceptance requirements.
 
-### Step 9 — Final Evaluation and Decision
+These targets must reflect the workflow's risk, business importance, and technical characteristics.
 
-After reviewing the results, choose one of the following directions.
+## 11. Testing and Acceptance Criteria
 
-**Option A — Proceed**
+Testing must verify both expected functionality and failure behavior.
 
-The pilot meets its success criteria and the client wants to continue.
+### 11.1 Functional Testing
 
-Next action: Prepare a production implementation proposal.
+Confirm that:
 
-**Option B — Improve**
+- The correct trigger starts the workflow.
+- Valid information is processed correctly.
+- Expected outputs are produced.
+- Notifications reach the correct recipients.
+- Required data is stored correctly.
+- Approved business rules are followed.
 
-The solution shows potential but requires adjustments.
+### 11.2 Exception Testing
 
-Next action: Identify the main issues, prioritize improvements, and agree on another testing phase.
+Verify behavior when:
 
-**Option C — Expand**
+- Required information is missing.
+- Input data is invalid.
+- The same event is received more than once.
+- An external service is unavailable.
+- An API returns an error.
+- The workflow is interrupted.
+- AI output is uncertain or incomplete.
 
-The pilot works well and the client wants additional automation.
+### 11.3 Security Testing
 
-Next action: Evaluate the new requirements and prepare a separate scope.
+Check:
 
-**Option D — Stop**
+- Required access permissions.
+- Credential protection.
+- Data transmission security.
+- User access restrictions.
+- Sensitive information handling.
+- Appropriate logging.
+- Unauthorized action prevention.
 
-The solution does not provide enough value or is not technically practical.
+### 11.4 User Acceptance Testing
 
-Next action: Document the findings and avoid unnecessary further investment.
+Selected customer users should review the workflow and confirm whether it meets the agreed requirements.
 
-Stopping an unsuccessful pilot is also a valuable outcome because it prevents larger development costs.
+Record:
 
-## 6. Pilot Project Timeline
+- Test scenario.
+- Expected result.
+- Actual result.
+- Pass or fail status.
+- Issue description.
+- Responsible person.
+- Resolution status.
 
-An example two-week pilot schedule:
+### 11.5 Acceptance Decision
+
+The pilot should not be considered accepted simply because a demonstration works.
+
+Acceptance requires:
+
+- Completion of agreed test scenarios.
+- Resolution of critical defects.
+- Evidence that agreed requirements are met.
+- Customer review.
+- Confirmation of known limitations.
+- Documented approval or feedback.
+
+A pilot may be accepted for evaluation without being approved for unrestricted production use.
+
+## 12. Data Security and Operational Safety
+
+Customer data and system access must be handled responsibly during every pilot.
+
+### 12.1 Data Access
+
+- Obtain explicit customer approval before accessing systems.
+- Use the minimum required permissions.
+- Avoid unrestricted database access.
+- Use approved integration methods.
+- Keep credentials out of source code.
+- Store credentials securely.
+- Revoke access when no longer required.
+
+### 12.2 Data Handling
+
+- Use dummy data during development whenever possible.
+- Use only approved data during live testing.
+- Collect the minimum information required.
+- Protect sensitive data in logs and reports.
+- Define data retention and deletion arrangements.
+- Do not reuse customer data for unrelated purposes without permission.
+
+### 12.3 Human Approval
+
+Human approval should be required for consequential actions.
+
+Examples include:
+
+- Confirming customer orders.
+- Issuing refunds.
+- Making payments.
+- Changing important inventory records.
+- Sending sensitive external communications.
+- Modifying financial or business-critical records.
+
+### 12.4 Failure and Rollback Plan
+
+Before live testing, document:
+
+- How the automation will be stopped.
+- How employees can continue the manual process.
+- How failed records will be identified.
+- How incorrect updates will be corrected.
+- Who should be contacted during an incident.
+- How access can be disabled.
+
+The customer must have a practical way to return to the previous workflow if the automation creates unacceptable problems.
+
+## 13. Pilot Commercial Considerations
+
+A pilot should have clear commercial terms.
+
+### 13.1 Pilot Pricing Models
+
+Possible arrangements include:
+
+**Free Pilot**
+
+May be appropriate when:
+
+- The scope is very small.
+- The customer provides meaningful feedback.
+- The learning value is clear.
+- Development and third-party costs are limited.
+
+A free pilot must still have a defined scope and duration.
+
+**Low-Cost Pilot**
+
+May be suitable when the customer is willing to make a limited financial commitment while evaluating the solution.
+
+**Paid Pilot**
+
+Appropriate when the project requires meaningful development, integrations, testing, or implementation support.
+
+### 13.2 Commercial Agreement
+
+Before starting, confirm:
+
+- Pilot price, if applicable.
+- Included development work.
+- Included testing and support.
+- Third-party service charges.
+- AI API and infrastructure costs.
+- Payment schedule.
+- Scope exclusions.
+- Pilot duration.
+- Data handling arrangements.
+- Responsibilities of both parties.
+- What happens when the pilot ends.
+
+Do not imply that free pilot participation guarantees a future paid contract.
+
+### 13.3 Post-Pilot Commercial Options
+
+After evaluation, potential next steps include:
+
+- Paid implementation.
+- Monthly maintenance and support.
+- Additional development.
+- A separate expanded project.
+- Ongoing subscription, if a suitable product exists.
+
+Each commercial engagement must have separately agreed terms.
+
+## 14. Pilot Timeline
+
+The initial recommended pilot duration is approximately one to two weeks of controlled testing, excluding any additional development or customer onboarding time.
+
+The actual timeline depends on the workflow, integrations, availability of test data, and customer participation.
+
+### Example: Two-Week Pilot Schedule
 
 | Timeline | Activities |
 |---|---|
-| Day 1 | Client agreement and scope confirmation |
-| Day 2 | Document existing workflow |
-| Day 3–4 | Define requirements and build demo |
-| Day 5 | Internal testing and issue fixing |
-| Day 6 | Client review and pilot approval |
-| Day 7–12 | Controlled pilot run and monitoring |
-| Day 13 | Results analysis and feedback |
-| Day 14 | Final evaluation and next-step decision |
+| Before Week 1 | Scope agreement, workflow documentation, and baseline |
+| Day 1 | Pilot kickoff and access verification |
+| Day 2–3 | Final configuration and internal validation |
+| Day 4 | User acceptance testing and readiness approval |
+| Day 5–9 | Controlled pilot operation and monitoring |
+| Day 10 | Final performance review and feedback |
+| After Testing | Results report and next-step decision |
 
-The timeline may change depending on integration complexity, client availability, and the nature of the workflow.
+The schedule may be extended when additional evidence is required.
 
-## 7. Pilot Project Documentation Template
+No live pilot should begin merely to meet a planned date if critical readiness requirements remain incomplete.
 
-Create a separate record for every pilot.
+## 15. Pilot Communication and Monitoring
 
-### Project Information
+Clear communication is important throughout the pilot.
+
+### 15.1 Communication Schedule
+
+Recommended communication points:
+
+- Scope and kickoff confirmation.
+- Pilot readiness confirmation.
+- Initial testing update.
+- Progress and performance updates.
+- Critical issue notification.
+- Final review meeting.
+- Completion and next-step confirmation.
+
+The frequency should match the project's duration and operational risk.
+
+### 15.2 Progress Update Template
+
+**Subject:** Pilot Project Progress Update
+
+Hello [Client Name],
+
+The pilot is currently in progress.
+
+During this period, we are monitoring the agreed workflow, checking automation results, and recording any errors or exceptions.
+
+Current observations:
+
+- Completed activities: [Summary]
+- Successful test cases: [Summary]
+- Issues identified: [Summary]
+- Next activities: [Summary]
+
+We will share the next update according to the agreed schedule.
+
+Best regards,  
+AI Automation Startup
+
+### 15.3 Issue Reporting
+
+Every significant issue should be recorded with:
+
+- Issue ID.
+- Date and time.
+- Affected workflow.
+- Description.
+- Expected behavior.
+- Actual behavior.
+- Impact.
+- Severity.
+- Resolution status.
+- Responsible person.
+
+Critical operational or security issues must be communicated promptly.
+
+## 16. Pilot Documentation Template
+
+Create a separate record for each pilot project.
+
+### 16.1 Project Information
 
 | Field | Details |
 |---|---|
 | Pilot ID | Unique project identifier |
 | Client Name | Business or organization |
 | Industry | Business category |
-| Project Name | Automation project name |
+| Country | Country of operation |
+| Project Name | Name of the automation project |
+| Project Owner | Responsible person |
+| Customer Contact | Authorized contact person |
 | Start Date | Pilot start date |
 | End Date | Pilot end date |
-| Project Owner | Responsible team member |
-| Status | Planned, In Progress, Testing, Completed, or Stopped |
+| Project Status | Planned, In Progress, Testing, Completed, or Stopped |
+| Commercial Type | Free, Low-Cost, or Paid |
 
-### Problem Definition
+### 16.2 Problem Definition
 
 - What problem are we solving?
-- How does the client currently handle it?
-- Why is this problem important?
-- Who is affected by the problem?
-- What is the expected improvement?
+- How does the current workflow operate?
+- Who is affected?
+- How frequently does the problem occur?
+- What evidence supports the problem?
+- Why is it important to solve?
 
-### Scope Definition
+### 16.3 Scope and Requirements
 
 - What will be automated?
 - What will remain manual?
-- Which systems will be integrated?
-- What is explicitly excluded?
+- Which features are included?
+- Which features are excluded?
+- Which integrations are required?
+- What data is required?
+- What access permissions are needed?
 - What are the expected deliverables?
 
-### Success Criteria
+### 16.4 Baseline and Success Criteria
 
-- What results should the pilot achieve?
-- Which KPIs will be measured?
-- What is the acceptable error rate?
-- What level of human intervention is expected?
-- What would make the client consider the pilot successful?
+| KPI | Baseline | Target | Measurement Method |
+|---|---|---|---|
+| Processing Time | [Value] | [Target] | Time measurement |
+| Error Rate | [Value] | [Target] | Execution records |
+| Manual Intervention | [Value] | [Target] | Review logs |
+| Workflow Success Rate | Not applicable or [Value] | [Target] | Execution records |
+| User Satisfaction | [Value] | [Target] | User feedback |
 
-### Final Results
+Targets must be agreed before testing.
 
-- What worked successfully?
-- What problems occurred?
-- How much time was saved?
-- What feedback did the client provide?
-- What improvements are required?
+### 16.5 Testing and Results
+
+- Internal testing status.
+- Customer testing status.
+- Number of test cases.
+- Successful executions.
+- Failed executions.
+- Critical issues.
+- Resolved issues.
+- Remaining limitations.
+- Security review status.
+
+### 16.6 Final Evaluation
+
+- Was the original problem addressed?
+- Did the workflow perform reliably?
+- What measurable improvements occurred?
+- How much manual effort was saved?
+- What feedback did users provide?
+- What are the operating costs?
+- Does the customer want to continue?
+- Is further development justified?
 - What is the final decision?
 
-## 8. Client Responsibilities
+### 16.7 Post-Pilot Actions
 
-The client should:
+- Agreed next steps.
+- Responsible persons.
+- Required improvements.
+- Commercial proposal status.
+- Access and data cleanup.
+- Support arrangements.
+- Documentation updates.
 
-- Explain the existing workflow accurately.
-- Assign a contact person for the pilot.
-- Provide approved access to required systems.
-- Provide sample or necessary test data through an agreed secure method.
-- Participate in testing.
-- Report problems and unexpected behavior.
-- Review the results and provide feedback.
+## 17. Pilot Risks and Mitigation
 
-The client should never be expected to share unnecessary credentials or unrestricted access.
+| Risk | Potential Impact | Mitigation |
+|---|---|---|
+| Unclear Requirements | Incorrect implementation | Document and approve the workflow |
+| Scope Expansion | Delays and additional costs | Use written scope and change approval |
+| Poor Data Quality | Incorrect processing | Validate inputs and handle exceptions |
+| Integration Failure | Interrupted workflow | Test integrations before live use |
+| Unreliable AI Output | Incorrect results | Validate outputs and retain human review |
+| Duplicate Processing | Incorrect or repeated updates | Use appropriate duplicate-prevention controls |
+| Security Issues | Customer data exposure | Apply least-privilege access and secure credentials |
+| Customer Unavailability | Delayed testing | Assign a primary customer contact |
+| No Baseline | Unclear business impact | Measure the existing workflow before automation |
+| Unrealistic Expectations | Customer dissatisfaction | Agree on limitations and success criteria |
+| Unexpected Operating Costs | Poor project economics | Monitor AI, API, and infrastructure usage |
+| Live Workflow Disruption | Business interruption | Maintain manual fallback and rollback procedures |
 
-## 9. Our Responsibilities
+## 18. Pilot Success Criteria
 
-Our team should:
+A pilot should be considered successful when the agreed business and technical requirements are sufficiently demonstrated.
 
-- Understand the client's problem before implementation.
-- Define and communicate the pilot scope.
-- Develop the agreed automation.
-- Test the workflow before live use.
-- Protect client data and credentials.
-- Monitor performance during the pilot.
-- Communicate issues honestly.
-- Document results.
-- Provide a final recommendation based on evidence.
+Depending on the use case, success may include:
 
-## 10. Data Security and Reliability
+- The selected problem has been addressed.
+- The workflow operates reliably within the agreed scope.
+- Critical testing requirements have been completed.
+- Security and access requirements are satisfied.
+- Results can be compared against baseline measurements.
+- Human intervention remains appropriate.
+- Operating costs are understood.
+- Participating users find the solution useful.
+- The customer is willing to consider continued use or a commercial engagement.
 
-Customer trust is a critical part of every pilot.
+Not every pilot must demonstrate complete automation or eliminate all manual work.
 
-Follow these principles:
+A solution that reduces repetitive effort while keeping important decisions under human control may still deliver meaningful value.
 
-1. Obtain explicit permission before accessing business systems.
-2. Use the minimum required permissions.
-3. Prefer sample data during development.
-4. Never expose API keys or credentials in source code.
-5. Store credentials securely.
-6. Avoid collecting unnecessary customer information.
-7. Maintain appropriate logs without exposing sensitive data.
-8. Use human approval for consequential actions.
-9. Define how test data will be retained or deleted.
-10. Agree on data ownership and access responsibilities.
+## 19. Post-Pilot Review and Productization
 
-The pilot must not create additional security or operational risks for the client.
+A completed pilot should produce learning that improves future projects.
 
-## 11. Commercial Considerations
+### 19.1 Customer Review
 
-A pilot may be:
+Discuss:
 
-- Free, when there is a clear strategic reason and the scope is very limited.
-- Low-cost, to validate the client's willingness to pay.
-- Paid, when the solution requires meaningful development or integration work.
+- What worked well?
+- What did not work as expected?
+- What improvements are required?
+- Does the customer want to continue?
+- Are additional workflows worth exploring?
+- Is a paid implementation justified?
 
-Before starting, clarify:
+### 19.2 Internal Review
 
-- Whether the pilot is free or paid.
-- What is included.
-- What is excluded.
-- Whether third-party service charges apply.
-- Who pays for API or infrastructure usage.
-- What happens after the pilot ends.
+Evaluate:
 
-A free pilot should still have a written scope, timeline, responsibilities, and success criteria.
+- Development effort.
+- Technical complexity.
+- Integration stability.
+- Operating costs.
+- Support requirements.
+- Reusability.
+- Customer satisfaction.
+- Project profitability.
 
-Do not offer unlimited free development.
+### 19.3 Reusability Assessment
 
-## 12. Risks and Mitigation
+Determine whether the solution can be reused for similar customers.
 
-| Risk | Mitigation |
+Consider:
+
+- Common workflow requirements.
+- Shared data structures.
+- Reusable integrations.
+- Customer-specific configuration.
+- Security and tenant separation.
+- Maintenance requirements.
+
+Do not generalize a highly customized solution into a product without validating its repeatability.
+
+### 19.4 Documentation Updates
+
+Update relevant internal documentation:
+
+- Technical requirements.
+- Workflow design.
+- Integration notes.
+- Test cases.
+- Known limitations.
+- Deployment instructions.
+- Operating costs.
+- Customer feedback.
+- Reusable components.
+
+## 20. Immediate Pilot Execution Checklist
+
+Use this checklist before and during each pilot.
+
+### Before Development
+
+- [ ] Customer problem is documented.
+- [ ] Pilot opportunity is qualified.
+- [ ] Customer commitment is confirmed.
+- [ ] Scope and exclusions are written.
+- [ ] Responsibilities are assigned.
+- [ ] Required integrations are identified.
+- [ ] Data access requirements are approved.
+- [ ] Baseline measurements are recorded.
+- [ ] Success criteria are agreed.
+- [ ] Commercial terms are confirmed.
+
+### Before Live Testing
+
+- [ ] Automation demo is completed.
+- [ ] Internal testing is completed.
+- [ ] Critical issues are resolved.
+- [ ] Required permissions are configured.
+- [ ] Test data is approved.
+- [ ] Monitoring is available.
+- [ ] Human approval requirements are active.
+- [ ] Rollback or manual fallback is documented.
+- [ ] Customer users are briefed.
+- [ ] Pilot readiness is approved.
+
+### During the Pilot
+
+- [ ] Workflow execution is monitored.
+- [ ] Errors and exceptions are recorded.
+- [ ] Performance metrics are collected.
+- [ ] Customer feedback is captured.
+- [ ] Scope changes are controlled.
+- [ ] Critical issues are communicated.
+- [ ] Operating costs are monitored.
+
+### After the Pilot
+
+- [ ] Results are compared with baseline.
+- [ ] Success criteria are evaluated.
+- [ ] Customer feedback is documented.
+- [ ] Remaining limitations are recorded.
+- [ ] Final decision is documented.
+- [ ] Required data and access are reviewed.
+- [ ] Commercial next steps are agreed.
+- [ ] Reusable components are evaluated.
+
+## 21. Related Documents
+
+The following documents support the pilot project lifecycle.
+
+| Document | Purpose |
 |---|---|
-| Unclear requirements | Document the workflow before development |
-| Scope expansion | Keep the pilot scope limited and written |
-| Poor data quality | Validate inputs and handle missing information |
-| Integration failure | Test integrations before live deployment |
-| Incorrect AI output | Add validation and human review |
-| Low client participation | Agree on responsibilities in advance |
-| No measurable improvement | Define baseline KPIs before testing |
-| Security issues | Use least-privilege access and secure credentials |
-| Unrealistic expectations | Explain limitations and measurable objectives |
+| [01 — Business Planning](01-business-planning.md) | Defines business strategy, service model, and operating principles |
+| [02 — Market Research](02-market-research.md) | Provides the market evaluation and opportunity scoring framework |
+| [03 — Client Acquisition Playbook](03-client-acquisition-playbook.md) | Defines prospect qualification and customer acquisition |
+| [04 — Customer Discovery](04-customer-discovery.md) | Defines problem discovery, workflow mapping, and evidence collection |
+| [06 — Product Development Roadmap](06-product-development-roadmap.md) | Defines how validated automation solutions are developed and improved |
+| [07 — Business Growth Strategy](07-business-growth-strategy.md) | Defines service commercialization and business growth |
+| [08 — Client Handling Playbook](08-client-handling-playbook.md) | Defines customer communication and ongoing relationship management |
 
-## 13. Pilot Success Criteria
+Important strategic decisions are maintained in:
 
-A pilot should be considered successful when:
+`decisions/business-decisions.md`
 
-- The selected problem is addressed.
-- The agreed workflow operates reliably.
-- Results can be measured against the baseline.
-- The client finds the solution useful.
-- Critical security and operational issues are addressed.
-- The client is interested in continuing or expanding the solution.
+## 22. Final Principle
 
-Success does not necessarily mean complete automation.
+A pilot project is a controlled business experiment, not simply a small software development task.
 
-A solution that safely reduces manual work while keeping important decisions under human control can still deliver significant value.
+Its purpose is to determine whether a proposed solution addresses a real problem, works reliably in the customer's environment, and creates sufficient value to justify further investment.
 
-## 14. Post-Pilot Actions
+We will use every pilot to improve our understanding of customers, strengthen our technical capabilities, and identify repeatable automation opportunities.
 
-After a successful pilot:
+We will scale only when the results justify doing so.
 
-1. Prepare a pilot results report.
-2. Present the measured business impact.
-3. Collect final client feedback.
-4. Discuss production deployment requirements.
-5. Prepare a commercial proposal.
-6. Define ongoing support and maintenance.
-7. Document reusable workflow components.
-8. Evaluate whether the solution can serve similar businesses.
+**Our Pilot Strategy:**
 
-If the pilot is unsuccessful, document why it failed and what we learned.
-
-## 15. Final Principle
-
-**A pilot project is not just a small development project. It is a controlled experiment to prove business value.**
-
-We should not scale an automation idea simply because it works technically.
-
-We should scale it when it solves a real problem, performs reliably, earns customer trust, and demonstrates measurable value.
+**Select → Scope → Measure → Design → Build → Test → Deploy Carefully → Monitor → Evaluate → Decide**
 
 ---
 
-**Next Document:** `docs/06-product-development-roadmap.md`
+**Document ID:** 05  
+**Document Version:** 1.1  
+**Document Status:** Draft for Review  
+**Last Updated:** 2026-11-29
