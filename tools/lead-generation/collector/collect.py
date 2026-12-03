@@ -8,7 +8,7 @@ For every keyword in keywords.txt it:
   3. Skips pages that were already sent recently.
   4. Reads the page's public contact details (facebook-pages-scraper).
   5. Validates Bangladeshi phone numbers (phonenumbers / libphonenumber).
-  6. Sends one lead per page to the n8n webhook on the VPS (through the SSH tunnel).
+  6. Sends one lead per page to the n8n webhook on the VPS (its HTTPS domain, protected by LEAD_TOKEN).
 
 Usage:
   python collect.py                 # collect and send
@@ -232,7 +232,7 @@ def send_to_n8n(url: str, token: str, lead: dict) -> bool:
         with urllib.request.urlopen(request, timeout=30) as response:
             return 200 <= response.status < 300
     except urllib.error.URLError as exc:
-        log(f"  Could not reach n8n ({exc}). Is the SSH tunnel open?")
+        log(f"  Could not reach n8n ({exc}). Check N8N_WEBHOOK_URL and that the workflow is active.")
         return False
 
 
@@ -317,7 +317,7 @@ def main() -> None:
         else:
             failed += 1
             if failed >= 3:
-                sys.exit("Stopped after 3 failed sends. Check the SSH tunnel and n8n.")
+                sys.exit("Stopped after 3 failed sends. Check n8n and LEAD_TOKEN.")
 
         time.sleep(random.uniform(page_delay_min, page_delay_max))
 

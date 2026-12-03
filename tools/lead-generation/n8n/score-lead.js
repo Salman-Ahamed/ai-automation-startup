@@ -42,6 +42,12 @@ let status = 'Researching';                 // waits for the AI check
 if (hardReason !== null) status = 'Disqualified';
 else if (finalScore < 60) status = 'Low Priority';
 
+// Lead priority, as in the Client Acquisition Playbook (section 5.3)
+let priority = 'Low';
+if (hardReason !== null) priority = 'Disqualified';
+else if (finalScore >= 80) priority = 'High';
+else if (finalScore >= 60) priority = 'Medium';
+
 // Output ONLY columns that exist in the "leads" table, so the Postgres
 // "Insert or Update" node can map them automatically.
 return {
@@ -63,6 +69,7 @@ return {
     hard_filter_passed: hardReason === null,
     hard_filter_reason: hardReason,
     rule_score: finalScore,
+    lead_priority: priority,
     auto_status: status,
   },
 };

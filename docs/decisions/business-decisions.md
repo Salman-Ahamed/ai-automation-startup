@@ -373,6 +373,52 @@ Review if the tools fail the Week 1 test, if lead relevance stays below 85%, or 
 - [Facebook Business Lead Generation System](../operations/facebook-lead-generation-system.md)
 - [Client Acquisition & Lead Generation Playbook](../03-client-acquisition-playbook.md)
 
+### D-012: Run the Lead Pipeline's AI on the PC and Keep the VPS Minimal
+
+**Decision Date:** 2026-12-03  
+**Category:** Operations / Technology  
+**Status:** Provisional
+
+**Context:**
+
+The VPS (16 cores, 31 GB RAM, no GPU) already runs production projects (`www`, `api`, `support`, `dev`, `n8n`). The original D-011 setup placed PostgreSQL, a second n8n, Ollama with an 8B model, and NocoDB on that VPS, adding roughly 10–12 GB of memory use and slow CPU-only AI inference. Our PC has a GPU and runs Gemma 4 models well.
+
+**Decision:**
+
+- Run the AI model (Ollama + `gemma4:26b`) and the collector on the PC.
+- Keep only the lead database on the VPS: one PostgreSQL 16 container, capped at 1 GB RAM and 1 CPU, reachable on `127.0.0.1` only.
+- Use the n8n instance that already runs on the VPS, with three lead workflows.
+- The PC pulls AI work from n8n and posts the results back (`classify.py`), so the VPS never connects to the PC.
+- Run NocoDB on the PC and reach the database through an SSH tunnel.
+- Keep PostgreSQL (not MongoDB) for lead data.
+
+**Options Considered:**
+
+- AI on the VPS (original D-011 setup): rejected because of memory use and slow CPU inference next to production services.
+- n8n on the VPS calling Ollama on the PC: rejected because the PC is behind home NAT; a reverse tunnel would need sshd changes on the production VPS.
+- MongoDB for lead data: rejected. The status-protection trigger, NocoDB's direct database connection, and the existing tested schema all depend on PostgreSQL. MongoDB also cannot store n8n's own data. Cost is the same (both free to self-host).
+- Sharing a production PostgreSQL or MongoDB instance: rejected to keep lead data, backups, and upgrades isolated from production.
+
+**Reasoning:**
+
+The heavy work (collection and AI) runs where the GPU and the residential IP are. The VPS adds about 60–150 MB of typical memory use, with a hard limit of 1 GB.
+
+**Implications:**
+
+- Collection and AI classification only happen while the PC is on. Leads wait safely in the database until the next run.
+- The webhooks are on the existing n8n's public HTTPS domain, protected by a shared secret header.
+- Lead data now includes the CRM fields from the Client Acquisition Playbook (priority, contact channel, follow-up dates, next action).
+- Partially answers P-006 (standard technology stack) and P-007 (AI provider strategy) for internal tooling only; client projects are still decided per project.
+
+**Review Conditions:**
+
+Review if the PC cannot run daily, if the lead volume needs AI throughput the PC cannot provide, if several team members need a shared review screen (move NocoDB to the VPS), or if the production n8n should be separated from internal tooling.
+
+**Related Documents:**
+- [Facebook Business Lead Generation System](../operations/facebook-lead-generation-system.md)
+- [Lead Generation Installation Guide](../operations/lead-generation-installation-guide.md)
+- [Lead Generation Integration Guide](../operations/lead-generation-integration-guide.md)
+
 ## 5. Pending Decisions
 
 The following items require research, customer feedback, technical evaluation, or commercial validation before a final decision can be made.
@@ -453,6 +499,7 @@ Link to relevant documents.
 |---|---|---|
 | 2026-11-29 | Initial Draft | Created the central business decisions register and documented the current strategic direction. |
 | 2026-12-03 | New Decision | Added D-011: free, self-hosted Facebook business lead generation pipeline. |
+| 2026-12-03 | New Decision | Added D-012: AI and collection on the PC, only a capped PostgreSQL on the VPS, existing n8n reused. |
 
 Future updates should briefly describe new decisions, status changes, superseded decisions, and significant revisions.
 

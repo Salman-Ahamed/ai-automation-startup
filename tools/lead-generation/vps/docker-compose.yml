@@ -1,69 +1,60 @@
-# Lead generation stack for the VPS.
-# Every port is bound to 127.0.0.1, so nothing is reachable from the internet.
-# Reach the services from your own computer through an SSH tunnel
-# (see docs/operations/lead-generation-integration-guide.md).
+# Lead database for the VPS: ONE small PostgreSQL container, nothing else.
+# - The VPS also runs production projects, so this container is capped
+#   (memory, CPU, logs) and tuned for a small workload.
+# - The AI model (Ollama) runs on the PC, not here. NocoDB runs on the PC too.
+# - The existing n8n on the VPS reaches it inside Docker as  leadgen-postgres:5432
+#   over the "leadgen-net" network.
+# - The port is published on 127.0.0.1:5433 only (never the internet), for the
+#   PC's SSH tunnel (NocoDB, backups) and for an n8n that does not run in Docker.
 
 services:
-  postgres:
+  leadgen-postgres:
     image: postgres:16
+    container_name: leadgen-postgres
     restart: unless-stopped
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - effective_cache_size=256MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=32MB
+      - -c
+      - max_connections=40
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: n8n
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./init:/docker-entrypoint-initdb.d:ro
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d n8n"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-
-  n8n:
-    image: docker.n8n.io/n8nio/n8n
-    restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
-    ports:
-      - "127.0.0.1:5678:5678"
-    environment:
-      DB_TYPE: postgresdb
-      DB_POSTGRESDB_HOST: postgres
-      DB_POSTGRESDB_PORT: 5432
-      DB_POSTGRESDB_DATABASE: n8n
-      DB_POSTGRESDB_USER: ${POSTGRES_USER}
-      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD}
-      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
-      GENERIC_TIMEZONE: Asia/Dhaka
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD}
+      POSTGRES_DB: leads
+      LEADS_APP_USER: ${LEADS_APP_USER}
+      LEADS_APP_PASSWORD: ${LEADS_APP_PASSWORD}
       TZ: Asia/Dhaka
-      N8N_HOST: localhost
-      N8N_PROTOCOL: http
-      WEBHOOK_URL: http://localhost:5678/
-      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
-      N8N_RUNNERS_ENABLED: "true"
-    volumes:
-      - n8n_data:/home/node/.n8n
-
-  ollama:
-    image: ollama/ollama
-    restart: unless-stopped
     ports:
-      - "127.0.0.1:11434:11434"
+      - "127.0.0.1:5433:5432"
     volumes:
-      - ollama_data:/root/.ollama
-
-  nocodb:
-    image: nocodb/nocodb:latest
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:8080:8080"
-    volumes:
-      - nocodb_data:/usr/app/data
+      - leadgen_pg_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+    mem_limit: 1g
+    cpus: 1.0
+    shm_size: 128mb
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d leads"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    networks:
+      - leadgen-net
 
 volumes:
-  postgres_data:
-  n8n_data:
-  ollama_data:
-  nocodb_data:
+  leadgen_pg_data:
+
+networks:
+  leadgen-net:
+    name: leadgen-net
