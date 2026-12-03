@@ -5,7 +5,7 @@
 **Document Version:** 1.1  
 **Document Status:** Draft for Review  
 **Created:** 2026-11-29  
-**Last Updated:** 2026-11-29  
+**Last Updated:** 2026-12-03  
 **Acquisition Strategy:** Online-First, Global-Ready  
 **Primary Objective:** Acquire the First Paying Customer
 
@@ -229,6 +229,8 @@ Facebook can help us identify small and medium-sized businesses, particularly bu
 - Restaurants.
 - Local service providers.
 - Wholesale suppliers.
+
+**Detailed Procedure:** See the [Facebook Business Lead Generation System](operations/facebook-lead-generation-system.md) for the free, self-hosted pipeline used to find and qualify these businesses.
 
 **Outreach Approach:**
 
@@ -1071,6 +1073,7 @@ The following documents support the customer acquisition process.
 | [05 — Pilot Project Plan](05-pilot-project-plan.md) | Defines pilot implementation and evaluation |
 | [07 — Business Growth Strategy](07-business-growth-strategy.md) | Defines service growth, revenue, and customer retention |
 | [08 — Client Handling Playbook](08-client-handling-playbook.md) | Defines customer communication and relationship management |
+| [Facebook Business Lead Generation System](operations/facebook-lead-generation-system.md) | Defines the free, self-hosted Facebook lead pipeline |
 
 Important strategic decisions are maintained in:
 

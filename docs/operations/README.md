@@ -5,7 +5,7 @@
 **Document Version:** 1.0  
 **Document Status:** Initial Index  
 **Created:** 2026-11-29  
-**Last Updated:** 2026-11-29
+**Last Updated:** 2026-12-03
 
 ---
 
@@ -29,6 +29,12 @@ Operational documents may be added under the following areas as the business beg
 | Business Administration | Manage recurring internal business activities | Expense tracker, monthly business review |
 
 These are planned document areas, not claims that the procedures have already been implemented.
+
+### 2.1 Current Operational Documents
+
+| Document | Purpose |
+|---|---|
+| [Facebook Business Lead Generation System](facebook-lead-generation-system.md) | Free, self-hosted pipeline for finding and qualifying Facebook-based businesses |
 
 ## 3. Document Standards
 
