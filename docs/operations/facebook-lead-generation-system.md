@@ -2,7 +2,7 @@
 
 **Project:** AI Automation Startup  
 **Document Type:** Operational Procedure & Technical Specification  
-**Document Version:** 1.0  
+**Document Version:** 1.1  
 **Document Status:** Draft for Review — Tools Not Yet Tested by Us  
 **Created:** 2026-12-03  
 **Last Updated:** 2026-12-03  
@@ -67,14 +67,17 @@ All tools below are free to self-host. Licence notes matter if we ever redistrib
 | 2. Browser fallback | Playwright + Camoufox | Local machine | Fallback collection if the library breaks | Open source |
 | 3. Page details | A small open-source page-info scraper (e.g. [ssujitx/facebook-pages-scraper](https://github.com/ssujitx/facebook-pages-scraper)) | Local machine | Public phone, email, website, category | MIT |
 | 4. Website check | Crawl4AI | Local machine or VPS | Check business websites for existing chatbots and contact pages | Open source |
-| 5. Orchestration | n8n Community Edition | VPS | Schedule runs, deduplicate, connect all steps | Fair-code, free to self-host |
-| 6. AI classification | Ollama with a multilingual model (e.g. Qwen3-8B) | Machine with the most RAM | Read ad text, classify niche and business fit | Model-specific |
+| 5. Orchestration | n8n Community Edition (the instance already running) | VPS | Receive leads, score, hand out AI work, save results | Fair-code, free to self-host |
+| 6. AI classification | Ollama with `gemma4:26b` (fallback `gemma4:31b` / `gemma4:e4b`), driven by `classify.py` | PC (GPU) | Read ad text, classify niche and business fit | Apache 2.0 |
 | 7. Phone validation | Google libphonenumber (Python `phonenumbers`) + regex | Local machine | Validate Bangladeshi mobile numbers | Apache 2.0 |
-| 8. Storage | PostgreSQL + NocoDB or Baserow | VPS | Lead database, pipeline status, contact history | Open source / free self-host |
+| 8. Storage | PostgreSQL 16 (one capped container) | VPS | Lead database, pipeline status, contact history | Open source |
+| 9. Review screen | NocoDB (Docker Desktop, SSH tunnel to the database) | PC | Human check, pipeline, follow-ups | Free to self-host |
 
-### 4.1 Why Collection Runs on the Local Machine
+### 4.1 Why Collection and AI Run on the PC
 
-Residential internet connections are usually blocked less often than VPS (data-centre) IP addresses. The local collector sends results to the n8n webhook on the VPS. The webhook must be protected with a secret token.
+Residential internet connections are usually blocked less often than VPS (data-centre) IP addresses. The PC also has a GPU, while the VPS runs production projects and has none. The VPS therefore keeps only the lead database and the existing n8n ([D-012](../decisions/business-decisions.md)).
+
+Every connection starts from the PC: the collector posts leads to the n8n webhook, and `classify.py` asks n8n for leads waiting for the AI and posts the answers back. The VPS never connects to the PC. All webhooks are protected with a secret header token.
 
 ### 4.2 Tools Evaluated and Rejected
 
@@ -91,7 +94,7 @@ Residential internet connections are usually blocked less often than VPS (data-c
 ## 5. Pipeline Architecture
 
 ```
-[Local machine]
+[PC]
   MetaAdsCollector (keyword + country = BD)
         |
   Page details scraper (public contact info)
@@ -99,14 +102,16 @@ Residential internet connections are usually blocked less often than VPS (data-c
         |
         v  HTTPS webhook with secret token
 [VPS]
-  n8n
-   ├─ Deduplicate by page_id
+  existing n8n
    ├─ Layer 1: hard filters
-   ├─ Layer 2: rule-based score
-   ├─ Layer 3: Ollama classification (score >= 60 only)
-   └─ Save to PostgreSQL
+   ├─ Layer 2: rule-based score + priority
+   └─ Save to PostgreSQL (upsert by page_id; trigger protects status)
         |
-  NocoDB / Baserow view → Human check (score >= 70) → Personal outreach
+        v  AI queue (status Researching, score >= 60), pulled by the PC
+[PC]
+  classify.py + Ollama gemma4:26b  → Layer 3 → result posted back to n8n → PostgreSQL
+        |
+  NocoDB on the PC (SSH tunnel) → Human check (score >= 70 first) → Personal outreach
 ```
 
 ## 6. Data Collected per Lead
@@ -192,8 +197,8 @@ Bangladeshi mobile numbers must match `01[3-9]\d{8}` (local format) or `+8801[3-
 
 | Week | Activity | Exit Criteria |
 |---|---|---|
-| 1 | Run MetaAdsCollector locally for one niche (about 200 ads, country BD) | Bangladeshi pages are returned and required fields are confirmed |
-| 2 | Deploy n8n, PostgreSQL, and Ollama on the VPS; build Layer 1 and Layer 2 | Leads are stored, deduplicated, and scored |
+| 1 | Run MetaAdsCollector locally for one niche (about 200 ads, country BD); test `gemma4:26b` on 30 real ads | Bangladeshi pages are returned, required fields confirmed, AI right on 27 of 30 |
+| 2 | Start the PostgreSQL container on the VPS; build the three workflows in the existing n8n; set up NocoDB on the PC | Leads are stored, deduplicated, and scored |
 | 3 | Add page details, phone validation, and AI classification; human-check 100 leads | Relevance of qualified leads measured (target 85%+) |
 | 4 | Start 20–30 personalized outreach messages per day | Reply rates recorded; scoring weights adjusted |
 
@@ -212,7 +217,7 @@ These must be answered before the build specification is finalized:
 
 | Question | Why It Matters |
 |---|---|
-| VPS and local machine RAM, and whether a GPU is available | Determines which AI model can run and where |
+| ~~VPS and local machine RAM, and whether a GPU is available~~ | Answered: VPS 16 cores / 31 GB, no GPU, runs production; PC has a GPU. AI runs on the PC (D-012) |
 | First niche to target | Determines search keywords and filters |
 | First service to offer (Messenger chatbot, voice agent, order automation) | Changes the definition of a "wrong" lead |
 
@@ -229,7 +234,7 @@ These must be answered before the build specification is finalized:
 - [Installation Guide](lead-generation-installation-guide.md) — step-by-step setup of every tool
 - [Integration Guide](lead-generation-integration-guide.md) — connecting the tools and daily operation
 - [Client Acquisition & Lead Generation Playbook](../03-client-acquisition-playbook.md)
-- [Business Decisions Log](../decisions/business-decisions.md) — see D-011
+- [Business Decisions Log](../decisions/business-decisions.md) — see D-011 and D-012
 - [Operations Documentation Index](README.md)
 
 ---

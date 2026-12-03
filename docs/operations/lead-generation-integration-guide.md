@@ -2,346 +2,304 @@
 
 **Project:** AI Automation Startup  
 **Document Type:** Integration & Operating Guide  
-**Document Version:** 1.0  
+**Document Version:** 2.0  
 **Document Status:** Draft for Review  
 **Created:** 2026-12-03  
 **Last Updated:** 2026-12-03  
 **Responsible Role:** Lead Generation Owner  
 **Prerequisite:** Every item in the [Installation Guide](lead-generation-installation-guide.md) checklist is done.  
-**Specification:** [Facebook Business Lead Generation System](facebook-lead-generation-system.md)
+**Specification:** [Facebook Business Lead Generation System](facebook-lead-generation-system.md)  
+**Related Decision:** [D-012](../decisions/business-decisions.md)
 
 ---
 
 ## 1. How the Pieces Work Together
 
+Every connection starts from the PC. The VPS never connects to the PC, so nothing on the home network is opened.
+
 ```
-LOCAL COMPUTER (home internet)                         VPS (all ports on 127.0.0.1)
-─────────────────────────────                          ────────────────────────────
-keywords.txt                                           n8n workflow "FB Lead Pipeline"
-     │                                                   1 Webhook  (checks X-Lead-Token)
-collect.py                                               2 Filter and Score  (Layer 1 + 2)
- ├─ MetaAdsCollector  → active BD ads                    3 Save Lead  → PostgreSQL "leads"
- ├─ group ads by page, remove duplicates                 4 Needs AI?  (only auto_status = Researching)
- ├─ facebook-pages-scraper → phone, email, website       5 Build AI Request
- ├─ phonenumbers → valid +8801XXXXXXXXX only             6 Ask Ollama  (qwen3)
- └─ POST one lead per page ──── SSH tunnel ────────▶     7 Parse AI Result  (Layer 3)
-                                                         8 Save AI Result → PostgreSQL
-                                                                 │
-                                         NocoDB (through the tunnel) ◀┘
-                                         Human check (Layer 4) → personal outreach
+PC (home internet, GPU)                                    VPS (production + lead DB)
+───────────────────────                                    ──────────────────────────
+keywords.txt                                               existing n8n (HTTPS domain)
+     │                                                       Workflow 1 "FB Lead Intake"
+collect.py                                                     Webhook POST /fb-leads (X-Lead-Token)
+ ├─ MetaAdsCollector  → active BD ads                          Filter and Score (Layer 1 + 2)
+ ├─ group by page, remove duplicates                           Save Lead → leadgen-postgres
+ ├─ facebook-pages-scraper → phone, email, website           Workflow 2 "Lead AI Queue"
+ ├─ phonenumbers → valid +8801XXXXXXXXX only                   Webhook GET /lead-ai-queue
+ └─ POST one lead per page ───── HTTPS ─────────────▶          Get Queue → Respond (20 leads)
+                                                             Workflow 3 "Lead AI Result"
+classify.py                                                    Webhook POST /lead-ai-result
+ ├─ GET  /lead-ai-queue  ◀──────── HTTPS ───────────           Validate AI Result
+ ├─ Ollama gemma4:26b (localhost, Layer 3)                     Save AI Result → leadgen-postgres
+ └─ POST /lead-ai-result ───────── HTTPS ───────────▶
+                                                           leadgen-postgres (127.0.0.1:5433)
+NocoDB (Docker Desktop) ◀─── SSH tunnel :5433 ──────────     leads, do_not_contact, trigger
+Human check (Layer 4) → personal outreach
 ```
 
 | Layer | Where It Happens | File |
 |---|---|---|
-| Collection, de-duplication, phone validation | Local computer | `tools/lead-generation/collector/collect.py` |
-| Layer 1 hard filters + Layer 2 score | n8n Code node | `tools/lead-generation/n8n/score-lead.js` |
-| Layer 3 AI classification | n8n + Ollama | `tools/lead-generation/n8n/build-ollama-request.js`, `parse-ai-result.js` |
-| Layer 4 human check | NocoDB | — |
-| Status protection, do-not-contact | PostgreSQL trigger | `tools/lead-generation/vps/init/01-leads.sql` |
+| Collection, de-duplication, phone validation | PC | `tools/lead-generation/collector/collect.py` |
+| Layer 1 hard filters + Layer 2 score + priority | n8n Code node | `tools/lead-generation/n8n/score-lead.js` |
+| Layer 3 AI classification | PC (Ollama) | `tools/lead-generation/collector/classify.py` |
+| AI result checking | n8n Code node | `tools/lead-generation/n8n/validate-ai-result.js` |
+| Layer 4 human check, CRM fields, follow-ups | NocoDB on the PC | — |
+| Status protection, do-not-contact, AI re-queue | PostgreSQL trigger | `tools/lead-generation/vps/init/01-leads.sql` |
 
 ### 1.1 Lead Status Flow
 
-n8n writes only the `auto_status` column. A database trigger copies it into `status` **only while the lead is still in an automatic stage**. Once a person sets `status` to something like `Contacted`, the automation can refresh the data but can never change that status.
+Automation writes only `auto_status`. A database trigger copies it into `status` **only while the lead is still in an automatic stage**. Once a person sets `status` to `Contacted` or later, automation can refresh the data but never changes that status.
 
 ```
 New Lead → Disqualified        (failed a hard filter, or AI says suspicious / not a seller)
          → Low Priority        (passed filters, score below 60)
-         → Researching         (score 60+, waiting for AI; also if the AI answer was unreadable)
+         → Researching         (score 60+, waiting for the AI on the PC;
+                                also stays here if the AI answer was unclear → a person checks it)
          → Qualified           (AI says genuine seller, not suspicious) → human check
-                                    → Contacted → Replied → ... (set by people)
-Any page in do_not_contact → Do Not Contact (always)
+                                    → Contacted → Replied → ... (set by people, playbook 6.2)
+Page in do_not_contact → never inserted again; an existing row is marked Do Not Contact
 ```
+
+The trigger also clears `ai_checked_at` when a lead returns to `Researching` (for example, collected again after 30 days with new ads), so the AI checks it again.
+
+### 1.2 Columns
+
+| Group | Columns | Written By |
+|---|---|---|
+| Page data | `page_id`, `page_name`, `page_url`, `category`, `followers`, `phone`, `email`, `website`, `intro`, `active_ads`, `max_running_days`, `message_cta`, `sample_ad_text`, `keyword`, `country`, `lead_source` | n8n (from the collector) |
+| Layer 1 + 2 | `hard_filter_passed`, `hard_filter_reason`, `rule_score`, `lead_priority` | n8n |
+| Layer 3 | `ai_niche`, `ai_is_seller`, `ai_suspicious`, `ai_reason`, `ai_model`, `ai_checked_at` | `classify.py` through n8n |
+| Status | `auto_status` (automation), `status` (people, via the trigger for automatic stages) | — |
+| CRM (playbook 6.1) | `human_relevant`, `contact_channel`, `last_contact_at`, `next_followup_at`, `next_action`, `notes` | People only, in NocoDB |
+| Time | `first_seen_at`, `updated_at` | Database |
 
 ---
 
-## 2. Step 1 — Open the Tunnel
+## 2. Step 1 — Create the Shared Secret Token
 
-On the local computer, keep this running while you work in n8n or NocoDB:
+The collector and the classifier prove they are ours with a secret header. Generate one value:
 
-```bash
-ssh -N -L 5678:127.0.0.1:5678 -L 8080:127.0.0.1:8080 root@YOUR_VPS_IP
+```powershell
+python -c "import secrets; print(secrets.token_hex(32))"
 ```
-
----
-
-## 3. Step 2 — Create the Shared Secret Token
-
-The collector proves it is ours by sending a secret header. Generate one value and use it in two places.
-
-```bash
-openssl rand -hex 32
-```
-
-(Windows without OpenSSL: `python -c "import secrets; print(secrets.token_hex(32))"`)
 
 Save it in your password manager. It is called **LEAD_TOKEN** below.
 
 ---
 
-## 4. Step 3 — Create the n8n Credentials
+## 3. Step 2 — Create the n8n Credentials
 
-Open http://localhost:5678 → **Credentials** (left menu, or **Overview → Credentials**) → **Add credential**.
+Open your n8n → **Credentials** → **Add credential**.
 
-### 4.1 Header Auth (for the webhook)
+### 3.1 Header Auth (for the webhooks)
 
 | Field | Value |
 |---|---|
 | Credential type | Header Auth |
-| Name (credential name) | `Lead Collector Token` |
+| Credential name | `Lead Collector Token` |
 | Name (header) | `X-Lead-Token` |
 | Value | your LEAD_TOKEN |
 
-### 4.2 Postgres (for the leads database)
+### 3.2 Postgres (for the leads database)
 
 | Field | Value |
 |---|---|
 | Credential type | Postgres |
 | Credential name | `Leads DB` |
-| Host | `postgres` |
+| Host | `leadgen-postgres` (the container name on `leadgen-net`) |
 | Database | `leads` |
-| User | value of `POSTGRES_USER` in the VPS `.env` (default `leadgen`) |
-| Password | value of `POSTGRES_PASSWORD` in the VPS `.env` |
+| User | `leadgen_app` (value of `LEADS_APP_USER` in the VPS `.env`) |
+| Password | value of `LEADS_APP_PASSWORD` in the VPS `.env` |
 | Port | `5432` |
 | SSL | Disable |
 
-The host is `postgres` (the Docker service name), not `localhost`. Inside the n8n container, `localhost` means n8n itself.
+If n8n does not run in Docker, use Host `127.0.0.1` and Port `5433`.
 
-Click **Save**. **Check:** n8n reports the connection test as successful.
-
----
-
-## 5. Step 4 — Build the n8n Workflow
-
-Create a new workflow named **FB Lead Pipeline**. Add the nodes below in order and connect each one to the next. Node names matter: two Code nodes refer to `Filter and Score` by name.
-
-### Node 1 — Webhook
-
-| Setting | Value |
-|---|---|
-| HTTP Method | POST |
-| Path | `fb-leads` |
-| Authentication | Header Auth → `Lead Collector Token` |
-| Respond | Immediately |
-
-### Node 2 — Code, named `Filter and Score`
-
-| Setting | Value |
-|---|---|
-| Mode | Run Once for Each Item |
-| Language | JavaScript |
-| Code | paste the whole of `tools/lead-generation/n8n/score-lead.js` |
-
-### Node 3 — Postgres, named `Save Lead`
-
-| Setting | Value |
-|---|---|
-| Credential | `Leads DB` |
-| Operation | Insert or Update |
-| Schema / Table | `public` / `leads` |
-| Mapping Column Mode | Map Automatically |
-| Column to match on | `page_id` |
-
-### Node 4 — If, named `Needs AI?`
-
-Condition (String → is equal to):
-
-- Value 1 (expression): `{{ $('Filter and Score').item.json.auto_status }}`
-- Value 2: `Researching`
-
-Connect only the **true** output to Node 5. Leave the false output empty.
-
-### Node 5 — Code, named `Build AI Request`
-
-Mode: Run Once for Each Item. Paste `tools/lead-generation/n8n/build-ollama-request.js`.  
-If you pulled a model other than `qwen3:8b`, change the `MODEL` line at the top.
-
-### Node 6 — HTTP Request, named `Ask Ollama`
-
-| Setting | Value |
-|---|---|
-| Method | POST |
-| URL | `http://ollama:11434/api/chat` |
-| Authentication | None |
-| Send Body | On |
-| Body Content Type | JSON |
-| Specify Body | Using JSON |
-| JSON | `{{ $json.ollama_body }}` (expression) |
-| Options → Timeout | `180000` |
-
-### Node 7 — Code, named `Parse AI Result`
-
-Mode: Run Once for Each Item. Paste `tools/lead-generation/n8n/parse-ai-result.js`.
-
-### Node 8 — Postgres, named `Save AI Result`
-
-Same settings as Node 3 (Insert or Update, table `leads`, Map Automatically, match on `page_id`).
-
-### 5.1 Test the Workflow Before Activating
-
-1. Open Node 1 and copy its **Test URL** (it contains `/webhook-test/fb-leads`).
-2. Click **Execute workflow** (n8n now waits for one test call).
-3. In a second terminal on the local computer (tunnel open), send a fake lead:
-
-**macOS / Linux**
-
-```bash
-curl -X POST http://localhost:5678/webhook-test/fb-leads \
-  -H "Content-Type: application/json" -H "X-Lead-Token: YOUR_LEAD_TOKEN" \
-  -d '{"page_id":"test-001","page_name":"Test Glow BD","category":"Health/beauty","followers":12000,"phone":"+8801712345678","active_ads":3,"max_running_days":45,"message_cta":true,"sample_ad_text":"অরিজিনাল কোরিয়ান স্কিনকেয়ার। অর্ডার করতে ইনবক্স করুন।","keyword":"test"}'
-```
-
-**Windows (PowerShell)**
-
-```powershell
-$body = '{"page_id":"test-001","page_name":"Test Glow BD","category":"Health/beauty","followers":12000,"phone":"+8801712345678","active_ads":3,"max_running_days":45,"message_cta":true,"sample_ad_text":"Original Korean skincare. Inbox to order.","keyword":"test"}'
-Invoke-RestMethod -Method Post -Uri http://localhost:5678/webhook-test/fb-leads -ContentType 'application/json; charset=utf-8' -Headers @{ 'X-Lead-Token' = 'YOUR_LEAD_TOKEN' } -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
-```
-
-**Check:** every node turns green; `Filter and Score` shows `rule_score: 100` and `auto_status: Researching`; `Parse AI Result` shows `auto_status: Qualified`.
-
-Also test the security: send the same request with a wrong token. **Check:** n8n rejects it (HTTP 403 or 401) and no execution runs.
-
-4. Delete the test row afterwards (Section 9.3) or keep it as an example.
-
-### 5.2 Activate
-
-Turn the workflow **Active** (the toggle at the top; newer n8n versions call this **Publish**). The collector uses the **Production URL**: `http://localhost:5678/webhook/fb-leads` (without `-test`).
+**Check:** n8n reports the connection test as successful.
 
 ---
 
-## 6. Step 5 — Configure the Collector
+## 4. Step 3 — Build the Three n8n Workflows
 
-On the local computer, in `tools/lead-generation/collector`:
+Node names matter: Code nodes refer to other nodes by name.
 
-```bash
-cp .env.example .env          # Windows: copy .env.example .env
+### 4.1 Workflow 1 — `FB Lead Intake`
+
+| # | Node (Name) | Settings |
+|---|---|---|
+| 1 | Webhook | HTTP Method POST; Path `fb-leads`; Authentication Header Auth → `Lead Collector Token`; Respond Immediately |
+| 2 | Code — `Filter and Score` | Mode Run Once for Each Item; paste the whole of `tools/lead-generation/n8n/score-lead.js` |
+| 3 | Postgres — `Save Lead` | Credential `Leads DB`; Operation Insert or Update; Schema/Table `public` / `leads`; Mapping Column Mode Map Automatically; Column to match on `page_id` |
+
+That is all. Do-not-contact, status protection and the AI re-queue are handled by the database trigger.
+
+### 4.2 Workflow 2 — `Lead AI Queue`
+
+| # | Node (Name) | Settings |
+|---|---|---|
+| 1 | Webhook | HTTP Method **GET**; Path `lead-ai-queue`; Header Auth → `Lead Collector Token`; Respond: Using 'Respond to Webhook' Node |
+| 2 | Postgres — `Get Queue` | Operation Execute Query; query below; **Settings → Always Output Data: ON** |
+| 3 | Respond to Webhook | Respond With: All Incoming Items |
+
+```sql
+SELECT page_id, page_name, category, sample_ad_text
+FROM leads
+WHERE status = 'Researching' AND ai_checked_at IS NULL
+ORDER BY rule_score DESC
+LIMIT 20;
 ```
 
-Edit `.env`:
+When the queue is empty, n8n answers `[{}]`; `classify.py` treats that as "nothing to do".
+
+### 4.3 Workflow 3 — `Lead AI Result`
+
+| # | Node (Name) | Settings |
+|---|---|---|
+| 1 | Webhook | HTTP Method POST; Path `lead-ai-result`; Header Auth → `Lead Collector Token`; Respond Immediately |
+| 2 | Code — `Validate AI Result` | Mode Run Once for Each Item; paste `tools/lead-generation/n8n/validate-ai-result.js` |
+| 3 | Postgres — `Save AI Result` | Operation **Update**; Table `public` / `leads`; Map Automatically; Column to match on `page_id` |
+
+`Validate AI Result` keeps only the AI columns and accepts only `Qualified`, `Disqualified` or `Researching` as `auto_status`. Even with the token, a request cannot change `status`, notes or contact details.
+
+### 4.4 Keep n8n Light and Get Told About Failures
+
+- In each of the three workflows: **Settings → Save successful production executions: Do not save**. Failed executions are still saved for debugging, and the production n8n database does not grow by hundreds of rows a day.
+- Optional (Product Development Roadmap 10.4): create a workflow `Lead Errors` with an **Error Trigger** node followed by a Telegram or Email node, and select it under **Settings → Error Workflow** in the three workflows.
+
+### 4.5 Activate
+
+Turn the three workflows **Active** (newer n8n versions call this **Publish**). Production URLs:
+
+- `https://n8n.YOUR_DOMAIN/webhook/fb-leads`
+- `https://n8n.YOUR_DOMAIN/webhook/lead-ai-queue`
+- `https://n8n.YOUR_DOMAIN/webhook/lead-ai-result`
+
+---
+
+## 5. Step 4 — Configure the PC and Test End to End
+
+### 5.1 Fill in `collector/.env`
 
 | Setting | Value |
 |---|---|
-| `N8N_WEBHOOK_URL` | `http://localhost:5678/webhook/fb-leads` (leave as is) |
+| `N8N_WEBHOOK_URL`, `N8N_AI_QUEUE_URL`, `N8N_AI_RESULT_URL` | the three production URLs above |
 | `LEAD_TOKEN` | your LEAD_TOKEN, exactly the same as in n8n |
-| `VPS_SSH` | `root@YOUR_VPS_IP` |
-| `MAX_PAGES_PER_RUN` | keep `150` or lower at the start |
+| `OLLAMA_MODEL` | `gemma4:26b` (or the model chosen in the Week 1 test) |
+| `MAX_PAGES_PER_RUN` | `20` for the first run, later `150` or lower |
 | `PAGE_DELAY_MIN` / `PAGE_DELAY_MAX` | keep `6` / `12` seconds or slower |
 
-Edit `keywords.txt`: one niche only at the start. Mix Bangla, English, and Banglish words that real sellers use in their ads.
+Edit `keywords.txt`: one niche only at the start, mixing Bangla, English and Banglish words that real sellers use.
 
-### 6.1 Dry Run (Nothing Is Sent)
+### 5.2 Fake Lead Test
 
-```bash
-python collect.py --dry-run        # macOS/Linux: python3, with .venv active
+```powershell
+$url = 'https://n8n.YOUR_DOMAIN/webhook/fb-leads'; $token = 'YOUR_LEAD_TOKEN'
+$body = '{"page_id":"test-001","page_name":"Test Glow BD","category":"Health/beauty","followers":12000,"phone":"+8801712345678","active_ads":3,"max_running_days":45,"message_cta":true,"sample_ad_text":"Original Korean skincare. Inbox to order.","keyword":"test"}'
+Invoke-RestMethod -Method Post -Uri $url -ContentType 'application/json; charset=utf-8' -Headers @{ 'X-Lead-Token' = $token } -Body ([Text.Encoding]::UTF8.GetBytes($body))
 ```
 
-**Check:** leads are printed as JSON. Look at a few: do the page names, phone numbers, and `message_cta` values match what you see on Facebook?
+1. In NocoDB (Step 6): `test-001` has `rule_score` 100, `lead_priority` High, `status` Researching.
+2. Run `python classify.py`. **Check:** the log shows `Qualified    Test Glow BD`; NocoDB shows `status` Qualified and `ai_model` gemma4:26b.
+3. Set `status` to `Contacted` in NocoDB, then send the same POST again. **Check:** `status` stays `Contacted`.
+4. Send the POST with a wrong token. **Check:** HTTP 401 or 403 and nothing changes.
+5. Delete the test row.
 
-### 6.2 First Real Run
+### 5.3 First Real Run
 
-With the tunnel open (Step 1):
-
-```bash
+```powershell
+python collect.py --dry-run     # prints leads, sends nothing
 python collect.py
+python classify.py
 ```
 
-**Check:** the log shows `Sent: <page name>` lines, and n8n → **Executions** shows successful runs.
+**Check:** `Sent: <page name>` lines, then classification lines; n8n shows no failed executions.
 
 ---
 
-## 7. Step 6 — Connect NocoDB to the Leads Database
+## 6. Step 5 — Connect NocoDB to the Leads Database
 
-1. Open http://localhost:8080.
-2. Create a new base and choose to connect an **external data source** (PostgreSQL). The menu wording depends on the NocoDB version.
-3. Enter: Host `postgres`, Port `5432`, Database `leads`, User and Password from the VPS `.env`, SSL off. Test the connection, then save.
-4. Open the `leads` table and create these views:
+With the SSH tunnel open (Installation Guide C2):
+
+1. Open http://localhost:8080 → create a base → connect an **external data source** (PostgreSQL). Menu wording depends on the NocoDB version.
+2. Host `host.docker.internal`, Port `5433`, Database `leads`, User `leadgen_app`, Password from the VPS `.env`, SSL off. Test, then save.
+3. Create these views on the `leads` table:
 
 | View Name | Filter | Sort |
 |---|---|---|
-| To Check | `status` = `Qualified` and `human_relevant` is empty | `rule_score` descending |
-| Waiting for AI | `status` = `Researching` | `updated_at` ascending |
-| My Pipeline | `status` is not in New Lead, Researching, Low Priority, Qualified, Disqualified | `updated_at` descending |
+| To Check | `status` = Qualified; `human_relevant` is blank; `rule_score` ≥ 70 | `rule_score` descending |
+| Next Batch (60–69) | `status` = Qualified; `human_relevant` is blank; `rule_score` < 70 | `rule_score` descending |
+| AI Unsure | `status` = Researching; `ai_checked_at` is not blank | `updated_at` ascending |
+| Waiting for AI | `status` = Researching; `ai_checked_at` is blank | `updated_at` ascending |
+| Follow-up Due | `status` = Contacted; `next_followup_at` ≤ today | `next_followup_at` ascending |
+| My Pipeline | `status` is not New Lead, Researching, Low Priority, Qualified, Disqualified | `updated_at` descending |
 
-Hide long columns (`sample_ad_text`, `intro`) in the grid and open a row to read them.
+Hide long columns (`sample_ad_text`, `intro`, `ai_reason`) in the grid and open a row to read them.
+
+Type `status` values exactly as in the [Client Acquisition Playbook](../03-client-acquisition-playbook.md), section 6.2 (for example `Contacted`, `Replied`, `Interested`, `Discovery Scheduled`, `Won`, `Lost`, `On Hold`, `Not Interested`). A misspelt value drops out of the views.
 
 ---
 
-## 8. Step 7 — The Human Check (Layer 4)
+## 7. Step 6 — The Human Check and Outreach (Layer 4)
 
 For each lead in **To Check**:
 
 1. Open the `page_url`. Spend about 30 seconds.
-2. Confirm: real business, sells to customers, takes orders by message, still advertising (open the Ad Library link if unsure).
-3. Set `human_relevant` to true or false. Add a short note if false (why it was wrong).
-4. If relevant, contact the business personally, following Section 7 of the [Client Acquisition Playbook](../03-client-acquisition-playbook.md). Then set `status` to `Contacted`.
-5. If a business asks not to be contacted, add it to the do-not-contact list (Section 9.2) the same day.
+2. Confirm: real business, sells to customers, takes orders by message, still advertising.
+3. Set `human_relevant` to true or false. If false, write why in `notes`.
+4. If relevant, contact the business personally, following Section 7 of the [Client Acquisition Playbook](../03-client-acquisition-playbook.md).
+5. Immediately set `status` = `Contacted`, `contact_channel`, `last_contact_at` = today, `next_followup_at` = today + 4 days, and `next_action`.
+6. No reply: one follow-up on day 4–5, a final one on day 9–10, then stop (`Not Interested` or `Lost`), as in playbook 9.1.
+7. If a business asks not to be contacted, add it to the do-not-contact list the same day (Section 8.2).
 
 Never bulk-send messages. Never copy one message to many pages without personalising it.
 
+When a prospect shows interest, continue with the [Customer Discovery Playbook](../04-customer-discovery.md) and the [Customer Discovery Template](../templates/customer-discovery-template.md).
+
 ---
 
-## 9. Step 8 — Daily Routine and Maintenance
+## 8. Step 7 — Daily Routine and Maintenance
 
-### 9.1 Run the Collector Every Day
+### 8.1 Run Everything Every Day
 
-The scripts open the tunnel, run the collector, and close the tunnel. They need SSH key login (Installation Guide, B7).
+`run-daily.ps1` runs `collect.py`, then `classify.py`, and unloads the model from the GPU at the end. No tunnel is needed.
 
-**macOS / Linux**
-
-```bash
-chmod +x run-daily.sh
-./run-daily.sh
-```
-
-To run automatically every day at 10:30, add this line with `crontab -e` (change the path):
-
-```
-30 10 * * * /home/YOU/ai-automation-startup/tools/lead-generation/collector/run-daily.sh >> /home/YOU/collector.log 2>&1
-```
-
-**Windows**
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\run-daily.ps1
-```
-
-To schedule it: **Task Scheduler** → **Create Basic Task** → Daily → Action **Start a program**:
+**Task Scheduler** → **Create Basic Task** → Daily (for example 10:30) → **Start a program**:
 
 - Program: `powershell.exe`
 - Arguments: `-ExecutionPolicy Bypass -File "C:\path\to\collector\run-daily.ps1"`
 
-The computer must be on and connected at that time.
+If the PC is off at that time, nothing is lost: leads wait in the database and are classified on the next run. (macOS/Linux: `run-daily.sh` with `cron`.)
 
-### 9.2 Add a Page to the Do-Not-Contact List
+### 8.2 Add a Page to the Do-Not-Contact List
 
-On the VPS:
+On the VPS, in `/opt/leadgen/repo/tools/lead-generation/vps` (or add the row to `do_not_contact` in NocoDB):
 
 ```bash
-cd /opt/ai-automation-startup/tools/lead-generation/vps
-docker compose exec postgres psql -U leadgen -d leads -c \
-  "INSERT INTO do_not_contact (page_id, reason) VALUES ('PAGE_ID_HERE', 'asked not to be contacted') ON CONFLICT DO NOTHING;
-   UPDATE leads SET status = 'Do Not Contact' WHERE page_id = 'PAGE_ID_HERE';"
+source .env
+docker exec -e PGPASSWORD="$LEADS_APP_PASSWORD" leadgen-postgres psql -h 127.0.0.1 -U "$LEADS_APP_USER" -d leads -c "
+INSERT INTO do_not_contact (page_id, reason) VALUES ('PAGE_ID_HERE', 'asked not to be contacted') ON CONFLICT DO NOTHING;
+UPDATE leads SET status = 'Do Not Contact' WHERE page_id = 'PAGE_ID_HERE';"
 ```
 
-The trigger also keeps this page marked `Do Not Contact` if the collector finds it again.
+### 8.3 Delete a Lead (Removal Request)
 
-### 9.3 Delete a Lead (for Example, a Removal Request)
+Add the page to `do_not_contact` first (8.2), then:
 
 ```bash
-docker compose exec postgres psql -U leadgen -d leads -c "DELETE FROM leads WHERE page_id = 'PAGE_ID_HERE';"
+docker exec -e PGPASSWORD="$LEADS_APP_PASSWORD" leadgen-postgres psql -h 127.0.0.1 -U "$LEADS_APP_USER" -d leads -c "DELETE FROM leads WHERE page_id = 'PAGE_ID_HERE';"
 ```
 
-Keep the page in `do_not_contact` so it is not collected again as a new lead.
+The trigger blocks any later insert of that page, so it is never collected again.
 
-### 9.4 Measure Lead Quality (Every Batch)
+### 8.4 Measure Lead Quality (Every Batch)
 
-```bash
-docker compose exec postgres psql -U leadgen -d leads -c "
+```sql
 SELECT count(*) FILTER (WHERE human_relevant)                        AS relevant,
        count(*) FILTER (WHERE human_relevant IS NOT NULL)            AS checked,
        round(100.0 * count(*) FILTER (WHERE human_relevant)
              / NULLIF(count(*) FILTER (WHERE human_relevant IS NOT NULL), 0), 1) AS relevance_pct
-FROM leads;"
+FROM leads;
 ```
 
 Target: **85% or higher**. If it is lower, read the notes on the wrong leads and adjust:
@@ -352,59 +310,60 @@ Target: **85% or higher**. If it is lower, read the notes on the wrong leads and
 | Big brands getting through | `MAX_FOLLOWERS` in `score-lead.js` |
 | Pages that do not take orders by message | `MESSAGE_WORDS` / `MESSAGE_LINK_PARTS` in `collect.py` |
 | Good pages scored too low | Points and thresholds in `score-lead.js` |
-| AI wrong on niche or seller | The system text in `build-ollama-request.js`, or a larger model |
+| AI wrong on niche or seller | `SYSTEM_PROMPT` in `classify.py`, or a larger model (`OLLAMA_MODEL`) |
 
-After editing a Code node file, paste the new version into the matching n8n node and save. Record significant rule changes in the [Business Decisions Log](../decisions/business-decisions.md).
+After editing a Code node file, paste the new version into the matching n8n node and save. To re-run the AI on all Researching leads after a model change, set `ai_checked_at` to empty for them. Record significant rule changes in the [Business Decisions Log](../decisions/business-decisions.md).
 
-### 9.5 Weekly Health Check
+### 8.5 Weekly Health Check
 
-- [ ] Run a small collection (`-n 20`) and confirm ads still come back.
-- [ ] Check n8n **Executions** for errors.
+- [ ] Run a small collection (`meta-ads-collector ... -n 20`) and confirm ads still come back.
+- [ ] Check n8n **Executions** for failed runs of the three workflows.
 - [ ] Update the Python tools: `pip install -U -r requirements.txt`.
 - [ ] Back up the database (Installation Guide, F3).
 
 ---
 
-## 10. End-to-End Troubleshooting
+## 9. End-to-End Troubleshooting
 
 | Symptom | Where to Look | Fix |
 |---|---|---|
-| Collector: "Could not reach n8n" | Tunnel | Open the tunnel; check port 5678 is not used by another tunnel |
-| Collector: "Stopped after 3 failed sends" | n8n | Workflow not active, wrong URL, or wrong LEAD_TOKEN |
-| n8n returns 403 / 401 | Header Auth | LEAD_TOKEN in `.env` and in the n8n credential must match exactly |
-| Leads arrive but `Save Lead` fails with an unknown column | Code node | Paste the current `score-lead.js`; it outputs only existing columns |
-| `Ask Ollama` times out | Ollama | Model too large for the VPS; use `qwen3:4b`; check `docker compose logs ollama` |
-| `Ask Ollama` says model not found | Model name | `MODEL` in `build-ollama-request.js` must match `ollama list` |
-| Many leads stay `Researching` | AI step | Check `Parse AI Result` output; the AI answer could not be read |
-| Status changed back by automation | Trigger | Should not happen; check that `01-leads.sql` ran (the trigger exists): `\d leads` shows `leads_protect_status` |
+| Collector: "Could not reach n8n" | URL / n8n | Check `N8N_WEBHOOK_URL`; workflow active; production URL uses `/webhook/`, not `/webhook-test/` |
+| Collector or classifier: HTTP 401 / 403 | Header Auth | LEAD_TOKEN in `.env` and in the n8n credential must match exactly |
+| Classifier: "Could not get the AI queue" | Workflow 2 | Active? Webhook method GET? Respond to Webhook node present? |
+| Classifier: "returned only leads already handled" | Workflow 3 | `Save AI Result` must be Update matched on `page_id`; `ai_checked_at` must reach the database |
+| `Save Lead` fails with an unknown column | Code node | Paste the current `score-lead.js` |
+| n8n: "getaddrinfo ENOTFOUND leadgen-postgres" | Docker network | Installation Guide B4 |
+| Many leads stay in Waiting for AI | PC | `classify.py` not running daily, or Ollama not started |
+| Many leads in AI Unsure | AI answers unreadable | Run `classify.py --test` on one of them; consider another model |
+| Status changed back by automation | Trigger | Should not happen; check `\d leads` shows `leads_protect_status` |
 | All `phone` values empty | Page scraper | Login wall or layout change; update the package; contact through Messenger meanwhile |
-| Same page sent again | State file | `state.sqlite3` was deleted or `RESEND_AFTER_DAYS` passed; the database upsert prevents duplicate rows |
 
 ---
 
-## 11. Phase 2 (Later, Optional)
+## 10. Phase 2 (Later, Optional)
 
-- **Website check with Crawl4AI:** for leads with a `website`, crawl the home page and look for chat widgets. Add the result as a new column and a score rule.
+- **Website check with Crawl4AI:** for leads with a `website`, crawl the home page and look for chat widgets; add the result as a new column and a score rule.
 - **Weekly "still active?" check:** re-run MetaAdsCollector for `Qualified` pages (`--page-ids`) before outreach.
 - **Browser fallback:** if MetaAdsCollector breaks for more than a few days, build a Playwright + Camoufox collector that produces the same JSON as `collect.py`, so nothing on the VPS changes.
+- **Shared review screen:** if several people review leads daily, move NocoDB to the VPS (about 300 MB more, capped) and reach it through the tunnel.
 
 ---
 
-## 12. Testing Status
+## 11. Testing Status
 
 | Part | Status |
 |---|---|
-| `collect.py` logic (grouping, de-duplication, phone validation, sending with token, skip already-sent) | Tested with mocked data |
-| n8n Code node scripts | Tested with Node.js and mocked n8n inputs |
-| Database schema and status-protection trigger | Tested on PostgreSQL 16 |
-| `run-daily.sh` | Tested with a stub SSH and Python |
-| `run-daily.ps1` | Not yet run on Windows |
-| Live collection from Facebook / Meta Ad Library | **Not yet tested** — Installation Guide B4 is the first live test |
-| n8n node settings in Section 5 | Written from the n8n documentation; confirm in your n8n version |
+| Database schema, status-protection trigger, do-not-contact blocking, AI re-queue, least-privilege app user | Tested on PostgreSQL 16 (nine scenarios) |
+| `collect.py` logic (grouping, de-duplication, phone validation, sending with token, skip already-sent) | Tested with mocked data (version 1.0) |
+| `classify.py` (queue, Ollama call, unreadable answer, result posting, `--test`) | Tested with a mocked n8n and a mocked Ollama |
+| n8n Code nodes `score-lead.js`, `validate-ai-result.js` | Tested with Node.js and mocked n8n inputs |
+| `vps/docker-compose.yml` | YAML validated; not yet started on the VPS |
+| n8n node settings, NocoDB connection, `run-daily.ps1` on Windows | **Not yet tested** — Sections 4–5 are the first live test |
+| Live collection from Facebook, Gemma 4 on Bangladeshi ads | **Not yet tested** — Installation Guide Part A is the first live test |
 
-## 13. Related Documents
+## 12. Related Documents
 
 - [Installation Guide](lead-generation-installation-guide.md)
 - [Facebook Business Lead Generation System](facebook-lead-generation-system.md)
 - [Client Acquisition & Lead Generation Playbook](../03-client-acquisition-playbook.md)
-- [Business Decisions Log](../decisions/business-decisions.md)
+- [Business Decisions Log](../decisions/business-decisions.md) — D-011, D-012

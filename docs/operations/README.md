@@ -35,8 +35,8 @@ These are planned document areas, not claims that the procedures have already be
 | Document | Purpose |
 |---|---|
 | [Facebook Business Lead Generation System](facebook-lead-generation-system.md) | Free, self-hosted pipeline for finding and qualifying Facebook-based businesses |
-| [Lead Generation Installation Guide](lead-generation-installation-guide.md) | Step-by-step installation of every lead generation tool |
-| [Lead Generation Integration Guide](lead-generation-integration-guide.md) | Connecting the tools into one pipeline and operating it daily |
+| [Lead Generation Installation Guide](lead-generation-installation-guide.md) | Step-by-step installation: AI and collector on the PC, one PostgreSQL container on the VPS |
+| [Lead Generation Integration Guide](lead-generation-integration-guide.md) | The three n8n workflows, NocoDB views, human check, and daily operation |
 
 ## 3. Document Standards
 
