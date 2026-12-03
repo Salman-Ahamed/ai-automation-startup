@@ -5,7 +5,7 @@
 **Document Version:** 1.0  
 **Document Status:** Draft for Review  
 **Created:** 2026-11-29  
-**Last Updated:** 2026-11-29  
+**Last Updated:** 2026-12-03  
 **Primary Objective:** Maintain a clear, traceable record of important business, strategic, operational, and technical decisions.
 
 ---
@@ -335,6 +335,44 @@ Prematurely building a complex technical platform can increase cost and slow dow
 **Related Document:**
 - [Product Development Roadmap](../06-product-development-roadmap.md)
 
+### D-011: Use a Free, Self-Hosted Pipeline for Facebook Business Lead Generation
+
+**Decision Date:** 2026-12-03  
+**Category:** Operations / Technology  
+**Status:** Provisional
+
+**Context:**
+
+Our primary lead source is businesses that sell through Facebook. We need accurate leads without paying third-party tools or data vendors.
+
+**Decision:**
+
+Build a lead generation pipeline using only free tools running on our local machine or VPS, with the public Meta Ad Library as the primary data source.
+
+**Options Considered:**
+
+- Paid lead databases and scrapers (Apify, Store Leads, BuiltWith, Apollo): rejected because of cost and weak coverage of F-commerce businesses.
+- Official Meta Ad Library API: rejected because it does not return commercial ads delivered only in Bangladesh.
+- Google Maps as the primary source: rejected because many F-commerce businesses have no physical shop.
+
+**Reasoning:**
+
+Pages currently running ads are active, have a marketing budget, and are likely to receive customer messages, which matches our automation services.
+
+**Implications:**
+
+- We maintain the scripts ourselves and fix them when Facebook changes.
+- Lead quality is controlled by a four-layer filter and measured on every batch.
+- Outreach remains manual and personalized.
+
+**Review Conditions:**
+
+Review if the tools fail the Week 1 test, if lead relevance stays below 85%, or if paid tools become justified by revenue.
+
+**Related Documents:**
+- [Facebook Business Lead Generation System](../operations/facebook-lead-generation-system.md)
+- [Client Acquisition & Lead Generation Playbook](../03-client-acquisition-playbook.md)
+
 ## 5. Pending Decisions
 
 The following items require research, customer feedback, technical evaluation, or commercial validation before a final decision can be made.
@@ -414,6 +452,7 @@ Link to relevant documents.
 | Date | Change | Description |
 |---|---|---|
 | 2026-11-29 | Initial Draft | Created the central business decisions register and documented the current strategic direction. |
+| 2026-12-03 | New Decision | Added D-011: free, self-hosted Facebook business lead generation pipeline. |
 
 Future updates should briefly describe new decisions, status changes, superseded decisions, and significant revisions.
 

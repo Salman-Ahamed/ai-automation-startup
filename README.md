@@ -187,6 +187,9 @@ Reusable working templates are maintained separately from the strategy documents
 ### Operations
 
 - [Operations Documentation Index](docs/operations/README.md)
+- [Facebook Business Lead Generation System](docs/operations/facebook-lead-generation-system.md)
+- [Lead Generation Installation Guide](docs/operations/lead-generation-installation-guide.md)
+- [Lead Generation Integration Guide](docs/operations/lead-generation-integration-guide.md)
 
 ## 9. Current Business Stage
 
