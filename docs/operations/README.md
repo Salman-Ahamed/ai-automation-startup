@@ -35,6 +35,8 @@ These are planned document areas, not claims that the procedures have already be
 | Document | Purpose |
 |---|---|
 | [Facebook Business Lead Generation System](facebook-lead-generation-system.md) | Free, self-hosted pipeline for finding and qualifying Facebook-based businesses |
+| [Lead Generation Installation Guide](lead-generation-installation-guide.md) | Step-by-step installation of every lead generation tool |
+| [Lead Generation Integration Guide](lead-generation-integration-guide.md) | Connecting the tools into one pipeline and operating it daily |
 
 ## 3. Document Standards
 

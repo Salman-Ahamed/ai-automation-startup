@@ -1,0 +1,6 @@
+# One search keyword per line. Lines starting with # are ignored.
+# Start with ONE niche. Mix Bangla, English and Banglish words customers actually use.
+cosmetics
+skincare
+কসমেটিকস
+ইনবক্স করুন

@@ -69,7 +69,7 @@ All tools below are free to self-host. Licence notes matter if we ever redistrib
 | 4. Website check | Crawl4AI | Local machine or VPS | Check business websites for existing chatbots and contact pages | Open source |
 | 5. Orchestration | n8n Community Edition | VPS | Schedule runs, deduplicate, connect all steps | Fair-code, free to self-host |
 | 6. AI classification | Ollama with a multilingual model (e.g. Qwen3-8B) | Machine with the most RAM | Read ad text, classify niche and business fit | Model-specific |
-| 7. Phone validation | Google libphonenumber + regex | VPS | Validate Bangladeshi mobile numbers | Apache 2.0 |
+| 7. Phone validation | Google libphonenumber (Python `phonenumbers`) + regex | Local machine | Validate Bangladeshi mobile numbers | Apache 2.0 |
 | 8. Storage | PostgreSQL + NocoDB or Baserow | VPS | Lead database, pipeline status, contact history | Open source / free self-host |
 
 ### 4.1 Why Collection Runs on the Local Machine
@@ -95,6 +95,7 @@ Residential internet connections are usually blocked less often than VPS (data-c
   MetaAdsCollector (keyword + country = BD)
         |
   Page details scraper (public contact info)
+  Phone validation (libphonenumber)
         |
         v  HTTPS webhook with secret token
 [VPS]
@@ -103,7 +104,6 @@ Residential internet connections are usually blocked less often than VPS (data-c
    ├─ Layer 1: hard filters
    ├─ Layer 2: rule-based score
    ├─ Layer 3: Ollama classification (score >= 60 only)
-   ├─ Phone validation (libphonenumber)
    └─ Save to PostgreSQL
         |
   NocoDB / Baserow view → Human check (score >= 70) → Personal outreach
@@ -226,6 +226,8 @@ These must be answered before the build specification is finalized:
 
 ## 13. Related Documents
 
+- [Installation Guide](lead-generation-installation-guide.md) — step-by-step setup of every tool
+- [Integration Guide](lead-generation-integration-guide.md) — connecting the tools and daily operation
 - [Client Acquisition & Lead Generation Playbook](../03-client-acquisition-playbook.md)
 - [Business Decisions Log](../decisions/business-decisions.md) — see D-011
 - [Operations Documentation Index](README.md)

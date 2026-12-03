@@ -46,3 +46,9 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# lead generation collector (local data)
+tools/lead-generation/collector/out/
+tools/lead-generation/collector/state.sqlite3
+tools/lead-generation/collector/.venv/
+__pycache__/
